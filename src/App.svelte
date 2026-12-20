@@ -11,6 +11,7 @@
   import { byId, editionsOf } from "$lib/catalog";
   import { prefs, type Mode } from "$lib/prefs.svelte";
   import { play } from "$lib/audio";
+  import { count } from "$lib/count";
   import Berg from "$berg/Berg.svelte";
   import InfoSheet from "$berg/InfoSheet.svelte";
   import SimShell from "$sim/SimShell.svelte";
@@ -40,6 +41,10 @@
   // The cursed look is for the iceberg and its card only: a running browser keeps its own fonts.
   $effect(() => { if (prefs.cursed && route.view === "berg") document.documentElement.dataset.look = "cursed"; else delete document.documentElement.dataset.look; });
   $effect(() => { document.documentElement.lang = prefs.lang; });
+
+  count("open");
+  const running = $derived(route.view === "run" ? route.id : null);
+  $effect(() => { if (running) count(`run ${running}`); });
 
   const VT = "browser-window";
   const shellEl = () => document.querySelector<HTMLElement>(".shell");
