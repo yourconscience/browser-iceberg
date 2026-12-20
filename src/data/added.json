@@ -2159,5 +2159,71 @@
    "Z",
    "s"
   ]
+ },
+ {
+  "id": "seamonkey",
+  "name": "SeaMonkey",
+  "born": "2006-01-30",
+  "died": null,
+  "status": "alive",
+  "engine": "gecko",
+  "engineName": "Gecko",
+  "parents": [
+   {
+    "id": "netscape",
+    "kind": "code"
+   }
+  ],
+  "maker": "SeaMonkey Project (volunteers)",
+  "makerRu": "SeaMonkey Project (добровольцы)",
+  "os": "Windows, macOS, Linux",
+  "osRu": "Windows, macOS, Linux",
+  "url": "https://www.seamonkey-project.org/",
+  "bracket": 1,
+  "evidence": "Users unmeasured: the project publishes no counts. Version 2.53.24 came out on 28 July 2026 in 24 languages.",
+  "evidenceSource": "https://www.seamonkey-project.org/releases/",
+  "ru": {
+   "h": "Пакет «всё в одном» из эпохи Netscape, который не сдаётся.",
+   "s": [
+    "В марте 2005 года Mozilla объявила, что больше не выпускает новые версии Mozilla Suite, прямого потомка Netscape Communicator, и займётся Firefox и Thunderbird. Сообщество забрало пакет себе, и 30 января 2006 года вышел SeaMonkey 1.0.",
+    "В одной программе живут браузер, почта, редактор страниц Composer, адресная книга и IRC-чат ChatZilla. Версия 2.53.24 вышла 28 июля 2026 года, а окно всё ещё похоже на Netscape."
+   ],
+   "f": [
+    "Имя Seamonkey придумало руководство Netscape: разработчики проголосовали за кодовое имя Buttmonkey, и его пришлось заменить на приличное.",
+    "Логотип выбирали из 197 вариантов, которые прислало сообщество.",
+    "Debian до 2013 года распространял SeaMonkey под именем Iceape, «ледяная обезьяна»: так обошли вопрос с товарным знаком."
+   ]
+  },
+  "en": {
+   "h": "The all-in-one suite from the Netscape era that refuses to die.",
+   "s": [
+    "In March 2005 Mozilla announced it would ship no new versions of the Mozilla Suite, a direct descendant of Netscape Communicator, and focus on Firefox and Thunderbird. The community took the suite over, and SeaMonkey 1.0 came out on 30 January 2006.",
+    "One program holds a browser, mail, the Composer page editor, an address book and the ChatZilla IRC client. Version 2.53.24 came out on 28 July 2026, and the window still looks like Netscape."
+   ],
+   "f": [
+    "Netscape's management came up with the name Seamonkey: the developers had voted for the code name Buttmonkey, and it needed a polite replacement.",
+    "The logo was picked from 197 designs sent in by the community.",
+    "Until 2013 Debian shipped SeaMonkey as Iceape, which settled a trademark question."
+   ]
+  },
+  "sources": [
+   "https://www.seamonkey-project.org/news",
+   "https://www.seamonkey-project.org/about",
+   "https://www.seamonkey-project.org/releases/",
+   "https://en.wikipedia.org/wiki/SeaMonkey"
+  ],
+  "sim": {
+   "skin": "SeaMonkey",
+   "desk": "win11",
+   "ver": "SeaMonkey",
+   "year": 2026,
+   "caps": "modern"
+  },
+  "mk": [
+   "linear-gradient(160deg, #5f9bff, #15239c)",
+   "#fff",
+   "Sm",
+   "c"
+  ]
  }
 ]

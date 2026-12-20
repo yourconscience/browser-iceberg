@@ -5,9 +5,9 @@ import { byId, type Browser, type Form } from "$lib/catalog";
 export interface Tier { depth: number; ids: string[]; ru: { n: string; d: string }; en: { n: string; d: string } }
 
 const DESKTOP: Tier[] = [
-  { depth: 0, ids: ["chrome", "safari", "firefox", "edge", "yandex", "ie"],
+  { depth: 0, ids: ["chrome", "safari", "firefox", "edge", "opera", "ie"],
     ru: { n: "Над водой", d: "Хотя бы одним из них пользовался почти каждый." }, en: { n: "Above the water", d: "Nearly everyone has used at least one of these." } },
-  { depth: -10, ids: ["opera", "brave", "netscape", "arc", "tor", "duckduckgo", "vivaldi", "operagx"],
+  { depth: -10, ids: ["yandex", "brave", "netscape", "arc", "tor", "duckduckgo", "vivaldi", "operagx"],
     ru: { n: "Поверхность", d: "Знакомые имена: о них слышали все, многие пробовали." },
     en: { n: "The surface", d: "Familiar names: everyone has heard of them, many have tried them." } },
   { depth: -60, ids: ["comet", "atlas", "ladybird", "operaneon", "orion", "amigo", "atom", "qqbrowser", "se360", "coccoc", "whale"],
@@ -16,7 +16,7 @@ const DESKTOP: Tier[] = [
   { depth: -100, ids: ["zen", "dia", "ardia", "ora", "nook", "crest", "zephium", "cra"],
     ru: { n: "Наследники Arc", d: "Последний день Arc: 22 декабря 2026 года. Код закрыт, форкнуть нечего, поэтому его собирают заново." },
     en: { n: "Arc's heirs", d: "Arc's last day is 22 December 2026. Its code is closed and cannot be forked, so people are building it again." } },
-  { depth: -200, ids: ["presto", "palemoon", "librewolf", "waterfox", "helium", "ungoogled", "floorp", "mullvad", "konqueror", "qutebrowser", "epiphany", "supermium", "basilisk", "servo", "netsurf", "flow"],
+  { depth: -200, ids: ["presto", "palemoon", "seamonkey", "librewolf", "waterfox", "helium", "ungoogled", "floorp", "mullvad", "konqueror", "qutebrowser", "epiphany", "supermium", "basilisk", "servo", "netsurf", "flow"],
     ru: { n: "Глубина", d: "Форки, альтернативы, свои движки и любимцы гиков." },
     en: { n: "The deep", d: "Forks, alternatives, home-grown engines and geek favourites." } },
   { depth: -1000, ids: ["mosaic", "lynx", "links"],
@@ -28,9 +28,9 @@ const DESKTOP: Tier[] = [
 ];
 
 const MOBILE: Tier[] = [
-  { depth: 0, ids: ["safari-ios", "chrome-android", "samsung", "chrome-ios", "yandex-mobile"],
+  { depth: 0, ids: ["safari-ios", "chrome-android", "samsung", "chrome-ios", "opera-android"],
     ru: { n: "Над водой", d: "Скорее всего, один из них уже в вашем телефоне." }, en: { n: "Above the water", d: "One of these is probably on your phone already." } },
-  { depth: -10, ids: ["operamini", "ucbrowser", "opera-android", "brave-mobile", "firefox-android", "duckduckgo-mobile", "edge-mobile"],
+  { depth: -10, ids: ["operamini", "ucbrowser", "yandex-mobile", "brave-mobile", "firefox-android", "duckduckgo-mobile", "edge-mobile"],
     ru: { n: "Поверхность", d: "Знакомые имена, которые ставят сами." }, en: { n: "The surface", d: "Familiar names that people install themselves." } },
   { depth: -60, ids: ["arc-search", "focus", "dolphin", "puffin", "kiwi", "kaios", "cromite"],
     ru: { n: "Под водой", d: "Жесты, облака, расширения и одна большая кнопка «Стереть»: браузеры со своей идеей." },

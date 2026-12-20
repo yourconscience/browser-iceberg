@@ -26,7 +26,7 @@ const CAPS = {
   text: { ...BASE, forms: 1, uni: 1 },
 };
 const OVERRIDE = {
-  seamonkey: { blink: 1 }, netsurf: { js: 0, marquee: 0 }, amaya: { js: 0 }, cello: { forms: 0 },
+  netsurf: { js: 0, marquee: 0 }, amaya: { js: 0 }, cello: { forms: 0 },
   erwise: { img: 0 }, links: { tables: 1 }, linemode: { forms: 0, uni: 0 }, hotjava: { img: 1 },
 };
 export function capsOf(b) {

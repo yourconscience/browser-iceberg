@@ -10,7 +10,7 @@ import type { Browser } from "$lib/catalog";
 import { BROWSERS, nameOf } from "$lib/catalog";
 import { prefs as sitePrefs } from "$lib/prefs.svelte";
 
-export type Kind = "firefox" | "librewolf" | "waterfox" | "mullvad" | "tor" | "zen" | "floorp" | "palemoon" | "basilisk";
+export type Kind = "firefox" | "librewolf" | "waterfox" | "mullvad" | "tor" | "zen" | "floorp" | "palemoon" | "basilisk" | "seamonkey";
 export type PV = boolean | number | string;
 
 export interface Brand {
@@ -55,20 +55,21 @@ export const BRANDS: Record<Kind, Brand> = {
   floorp: { kind: "floorp", name: "Floorp", os: "win", account: true, sync: true, translations: true, bundled: [], home: "newtab" },
   palemoon: { kind: "palemoon", name: "Pale Moon", os: "win", bundled: [], home: "about:logopage" },
   basilisk: { kind: "basilisk", name: "Basilisk", os: "win", sync: true, bundled: [], home: "newtab" },
+  seamonkey: { kind: "seamonkey", name: "SeaMonkey", os: "win", bundled: [], home: "home.ice/" },
 };
 
 // ---------- about:config ----------
 /** Prefs shown in about:config. The ones with an effect are wired below (applyCaps, readers of gk.pref). */
 export function prefDefaults(k: Kind): Record<string, PV> {
-  const classic = k === "palemoon" || k === "basilisk";
+  const classic = k === "palemoon" || k === "basilisk" || k === "seamonkey";
   const tb = k === "tor" || k === "mullvad";
   const p: Record<string, PV> = {
-    "browser.startup.homepage": k === "tor" ? "about:tor" : classic ? (k === "palemoon" ? "home.ice/" : "about:home") : "about:home",
+    "browser.startup.homepage": k === "tor" ? "about:tor" : classic ? (k === "basilisk" ? "about:home" : "home.ice/") : "about:home",
     "browser.startup.page": 1,
     "browser.newtabpage.enabled": true,
     "browser.tabs.closeWindowWithLastTab": true,
     "browser.tabs.warnOnClose": false,
-    "browser.urlbar.trimURLs": k !== "palemoon",
+    "browser.urlbar.trimURLs": k !== "palemoon" && k !== "seamonkey",
     "browser.search.suggest.enabled": !tb,
     "permissions.default.image": 1,
     "javascript.enabled": true,
@@ -81,6 +82,7 @@ export function prefDefaults(k: Kind): Record<string, PV> {
   if (classic) {
     p["browser.tabs.onTop"] = k === "basilisk";
     if (k === "palemoon") p["browser.newtab.url"] = "about:logopage";
+    if (k === "seamonkey") { p["browser.newtab.url"] = "about:blank"; p["browser.tabs.autoHide"] = true; }
     return p;
   }
   Object.assign(p, {
@@ -220,7 +222,7 @@ export const EXT_INFO: Record<string, { name: string; ru: string; en: string; ic
   stylem: { name: "Stylem", ru: "Пользовательские стили: тёмное оформление для любых сайтов.", en: "User styles: a dark look for any site.", icon: "paint-brush", color: "#3b6ea5" },
 };
 /** The extensions each browser's add-ons page offers. */
-export const EXT_FOR = (k: Kind): string[] => (k === "palemoon" || k === "basilisk" ? ["abl", "stylem"] : k === "tor" || k === "mullvad" ? ["noscript", "ublock"] : ["ublock", "darkreader", "noscript"]);
+export const EXT_FOR = (k: Kind): string[] => (k === "palemoon" || k === "basilisk" ? ["abl", "stylem"] : k === "seamonkey" ? ["ublock"] : k === "tor" || k === "mullvad" ? ["noscript", "ublock"] : ["ublock", "darkreader", "noscript"]);
 
 let nextWin = 1;
 let nextDl = 1;
@@ -351,7 +353,7 @@ export class Gk {
     if (brand.kind === "tor") this.connected = false;
     if (brand.alwaysPrivate) this.priv = false;
 
-    sim.start = this.newTabUrl;
+    sim.start = this.startUrl;
     sim.homeUrl = this.homeUrl;
 
     // Capabilities follow prefs, the security level and the site (Safer blocks scripts on HTTP).
@@ -371,7 +373,7 @@ export class Gk {
       });
     });
     // Home and new tab follow the settings.
-    $effect(() => { this.sim.homeUrl = this.homeUrl; this.sim.start = this.newTabUrl; });
+    $effect(() => { this.sim.homeUrl = this.homeUrl; this.sim.start = this.startUrl; });
     // The engine loads one tab at a time: a background tab whose load was cut short finishes here.
     $effect(() => {
       const cur = this.sim.tab;
@@ -447,8 +449,8 @@ export class Gk {
   get level(): 1 | 2 | 4 { return (this.brand.security ? this.pref<number>("browser.security_level.security_slider") : 4) as 1 | 2 | 4; }
   setLevel(v: 1 | 2 | 4) { this.setPref("browser.security_level.security_slider", v); this.refreshPage(); }
   get letterbox() { return !this.compact && !!this.pref("privacy.resistFingerprinting.letterboxing"); }
-  /** Pale Moon and Basilisk: the XUL interface from before Proton. */
-  get classic() { return this.brand.kind === "palemoon" || this.brand.kind === "basilisk"; }
+  /** Pale Moon, Basilisk and SeaMonkey: the XUL interface from before Proton. */
+  get classic() { return ["palemoon", "basilisk", "seamonkey"].includes(this.brand.kind); }
   get groupsOn() { return !this.classic && this.pref("browser.tabs.groups.enabled") !== false; }
   get vertical() { return !!this.pref("sidebar.verticalTabs"); }
   get density() { return this.compact ? 0 : Number(this.pref("browser.uidensity") ?? 0); }
@@ -458,9 +460,12 @@ export class Gk {
   }
   get newTabUrl() {
     if (this.brand.kind === "palemoon") return String(this.pref("browser.newtab.url") || "about:logopage");
+    if (this.brand.kind === "seamonkey") return String(this.pref("browser.newtab.url") || "about:blank");
     if (this.pref("browser.newtabpage.enabled") === false) return "about:blank";
     return this.brand.home;
   }
+  /** What a window opens with. SeaMonkey starts with the home page, though its new tabs are blank. */
+  get startUrl() { return this.brand.kind === "seamonkey" ? this.homeUrl : this.newTabUrl; }
   get noHistory() {
     return this.priv || this.privTabActive || !this.pref("places.history.enabled") || !!this.pref("browser.privatebrowsing.autostart");
   }
@@ -635,7 +640,7 @@ export class Gk {
     sim.tabs = [];
     sim.ti = 0;
     this.minimized = false;
-    sim.boot(this.priv ? "about:privatebrowsing" : this.newTabUrl);
+    sim.boot(this.priv ? "about:privatebrowsing" : this.startUrl);
   }
   focusWindow(id: number) {
     const w = this.wins.find((x) => x.id === id);

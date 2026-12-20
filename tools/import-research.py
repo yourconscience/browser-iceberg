@@ -20,7 +20,7 @@ SKIN = {
     "waterfox": ("Firefox", "win11", "Wf", "c"), "floorp": ("Floorp", "win11", "Fl", "c"),
     "mullvad": ("Firefox", "win11", "Mv", "s"), "basilisk": ("Basilisk", "win11", "Bs", "c"),
     "focus": ("FirefoxFocus", "android", "Fo", "c"), "servo": ("Servo", "linux", "Sv", "s"),
-    "flow": ("Flow", "linux", "Fw", "s"),
+    "flow": ("Flow", "linux", "Fw", "s"), "seamonkey": ("SeaMonkey", "win11", "Sm", "c"),
     # Arc's heirs share its skin (src/sim/skins/ai/arc/kin.ts says how each one differs).
     "ardia": ("Arc", "macos", "Ar", "s"), "cra": ("Arc", "macos", "C", "s"), "crest": ("Arc", "macos", "Cr", "s"),
     "nook": ("Arc", "macos", "N", "s"), "ora": ("Arc", "macos", "O", "c"), "zephium": ("Arc", "macos", "Z", "s"),
@@ -28,7 +28,8 @@ SKIN = {
 # Monogram colours where the palette's accent is not the icon's colour: background, letters.
 MARK = {"ora": ("linear-gradient(160deg, #3a3a3c, #0c0c0d)", "#fff"), "zephium": ("linear-gradient(160deg, #4a4b4f, #1b1c1f)", "#fff"),
         "nook": ("#f2f1ea", "#17442f"), "cra": ("linear-gradient(135deg, #f2e3c4, #e8d3aa)", "#3b5bea"),
-        "ardia": ("linear-gradient(170deg, #a9c6e2, #24566f)", "#fff"), "crest": ("linear-gradient(160deg, #2b4a6b, #101b2e)", "#fff")}
+        "ardia": ("linear-gradient(170deg, #a9c6e2, #24566f)", "#fff"), "crest": ("linear-gradient(160deg, #2b4a6b, #101b2e)", "#fff"),
+        "seamonkey": ("linear-gradient(160deg, #5f9bff, #15239c)", "#fff")}
 SCREEN = {"supermium": [1366, 768]}
 ENGINE = {"own": "flow"}
 # Engine history beyond the first engine, where it matters for the map.

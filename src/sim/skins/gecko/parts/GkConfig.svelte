@@ -11,7 +11,7 @@
   // svelte-ignore state_referenced_locally
   const sim = gk.sim;
   // svelte-ignore state_referenced_locally
-  const classic = gk.brand.kind === "palemoon" || gk.brand.kind === "basilisk";
+  const classic = gk.classic;
 
   let ask = $state(true);
   let q = $state("");

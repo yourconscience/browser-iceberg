@@ -1953,6 +1953,93 @@
         "https://github.com/zephium-browser/Zephium",
         "https://github.com/zephium-browser/Zephium/releases"
       ]
+    },
+    {
+      "id": "seamonkey",
+      "name": "SeaMonkey",
+      "born": "2006-01-30",
+      "died": null,
+      "status": "alive",
+      "engine": "gecko",
+      "engineName": "Gecko",
+      "parents": [
+        {
+          "id": "netscape",
+          "kind": "code"
+        }
+      ],
+      "maker": "SeaMonkey Project (volunteers)",
+      "makerRu": "SeaMonkey Project (добровольцы)",
+      "os": "Windows, macOS, Linux",
+      "osRu": "Windows, macOS, Linux",
+      "url": "https://www.seamonkey-project.org/",
+      "bracket": 1,
+      "evidence": "Users unmeasured: the project publishes no counts. Version 2.53.24 came out on 28 July 2026 in 24 languages.",
+      "evidenceSource": "https://www.seamonkey-project.org/releases/",
+      "ru": {
+        "h": "Пакет «всё в одном» из эпохи Netscape, который не сдаётся.",
+        "s": [
+          "В марте 2005 года Mozilla объявила, что больше не выпускает новые версии Mozilla Suite, прямого потомка Netscape Communicator, и займётся Firefox и Thunderbird. Сообщество забрало пакет себе, и 30 января 2006 года вышел SeaMonkey 1.0.",
+          "В одной программе живут браузер, почта, редактор страниц Composer, адресная книга и IRC-чат ChatZilla. Версия 2.53.24 вышла 28 июля 2026 года, а окно всё ещё похоже на Netscape."
+        ],
+        "f": [
+          "Имя Seamonkey придумало руководство Netscape: разработчики проголосовали за кодовое имя Buttmonkey, и его пришлось заменить на приличное.",
+          "Логотип выбирали из 197 вариантов, которые прислало сообщество.",
+          "Debian до 2013 года распространял SeaMonkey под именем Iceape, «ледяная обезьяна»: так обошли вопрос с товарным знаком."
+        ]
+      },
+      "en": {
+        "h": "The all-in-one suite from the Netscape era that refuses to die.",
+        "s": [
+          "In March 2005 Mozilla announced it would ship no new versions of the Mozilla Suite, a direct descendant of Netscape Communicator, and focus on Firefox and Thunderbird. The community took the suite over, and SeaMonkey 1.0 came out on 30 January 2006.",
+          "One program holds a browser, mail, the Composer page editor, an address book and the ChatZilla IRC client. Version 2.53.24 came out on 28 July 2026, and the window still looks like Netscape."
+        ],
+        "f": [
+          "Netscape's management came up with the name Seamonkey: the developers had voted for the code name Buttmonkey, and it needed a polite replacement.",
+          "The logo was picked from 197 designs sent in by the community.",
+          "Until 2013 Debian shipped SeaMonkey as Iceape, which settled a trademark question."
+        ]
+      },
+      "ui": {
+        "platform": "windows",
+        "layout": "Classic XUL window: menu bar, a tall navigation toolbar with labelled picture buttons (Back, Forward, Reload, Stop), a wide location bar, Search and Print, the throbber at the right end, the personal toolbar with Home and Bookmarks, a sidebar with stacked panels, the tab bar only with two or more tabs, a status bar that starts with the component bar.",
+        "palette": {
+          "bg": "#ffffff",
+          "tool": "#f0f0f0",
+          "accent": "#1b2aa6",
+          "ink": "#000000"
+        },
+        "newTab": "Blank page.",
+        "features": [
+          {
+            "name": "Component bar",
+            "what": "Five small icons in the lower left corner open the browser, Mail, Composer, the Address Book and ChatZilla."
+          },
+          {
+            "name": "Collapsible toolbars",
+            "what": "The grip at the left end of every toolbar folds it into a thin strip."
+          },
+          {
+            "name": "Composer",
+            "what": "WYSIWYG page editor with Normal, HTML Tags, Source and Preview tabs."
+          },
+          {
+            "name": "Two themes",
+            "what": "Default (Classic) and Modern."
+          }
+        ],
+        "refs": [
+          "https://www.seamonkey-project.org/doc/screenshots",
+          "https://www.seamonkey-project.org/doc/features",
+          "https://www.seamonkey-project.org/releases/seamonkey2.53.24/"
+        ]
+      },
+      "sources": [
+        "https://www.seamonkey-project.org/news",
+        "https://www.seamonkey-project.org/about",
+        "https://www.seamonkey-project.org/releases/",
+        "https://en.wikipedia.org/wiki/SeaMonkey"
+      ]
     }
   ]
 }

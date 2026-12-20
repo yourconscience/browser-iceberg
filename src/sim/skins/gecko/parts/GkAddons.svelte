@@ -13,7 +13,7 @@
   // svelte-ignore state_referenced_locally
   const sim = gk.sim;
   // svelte-ignore state_referenced_locally
-  const classic = gk.brand.kind === "palemoon" || gk.brand.kind === "basilisk";
+  const classic = gk.classic;
   const cats = $derived([
     { id: "discover", icon: "star-four", label: classic ? T("Получить дополнения", "Get Add-ons") : T("Рекомендации", "Recommendations") },
     { id: "extensions", icon: "puzzle-piece", label: T("Расширения", "Extensions") },
