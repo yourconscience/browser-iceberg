@@ -4,6 +4,7 @@
   import { play } from "$lib/audio";
   import Icon from "$lib/Icon.svelte";
   import ModeSwitch from "./ModeSwitch.svelte";
+  import { REPO } from "./text";
 
   interface Props { depth: string; tier: string; onsearch: () => void; onrandom: () => void; onhome: () => void; onmode: (m: Mode) => void }
   let { depth, tier, onsearch, onrandom, onhome, onmode }: Props = $props();
@@ -33,6 +34,7 @@
     <button class="ib" class:playing={prefs.music} onclick={toggleMusic} aria-pressed={prefs.music} title={prefs.music ? tr("Музыка глубины: играет", "Music of the depths: on") : tr("Музыка глубины: выключена", "Music of the depths: off")} aria-label={tr("Музыка глубины", "Music of the depths")}><Icon name="music-notes" size="20px" /></button>
     <button class="ib lang" onclick={toggleLang} title={prefs.lang === "ru" ? "English" : "Русский"} aria-label={prefs.lang === "ru" ? "Switch to English" : "Переключить на русский"}>{prefs.lang === "ru" ? "EN" : "RU"}</button>
     <button class="ib" onclick={cycleTheme} title={themeLabel} aria-label={themeLabel}><Icon name={themeIcon} size="20px" /></button>
+    <a class="ib" href={REPO} target="_blank" rel="noopener" title={tr("Исходный код на GitHub", "Source code on GitHub")} aria-label={tr("Исходный код на GitHub", "Source code on GitHub")}><Icon name="github-logo" size="20px" /></a>
   </div>
 </header>
 
@@ -49,15 +51,17 @@
   .depth { display: flex; align-items: baseline; gap: 8px; height: 36px; padding: 0 14px; margin-right: 6px; border-radius: 999px; background: var(--chip); font-size: 13px; white-space: nowrap; }
   .depth b { font: 600 13px/36px var(--font-m); font-variant-numeric: tabular-nums; }
   .depth span { color: var(--muted); }
-  button { width: 44px; height: 44px; display: grid; place-items: center; flex: none; border: 0; border-radius: 999px; background: transparent; color: inherit; cursor: pointer; transition: background .2s, transform .15s; }
-  button:hover { background: var(--hover); }
-  button:active { transform: scale(.95); }
+  button, a.ib { width: 44px; height: 44px; display: grid; place-items: center; flex: none; border: 0; border-radius: 999px; background: transparent; color: inherit; cursor: pointer; transition: background .2s, transform .15s; }
+  :is(button, a.ib):hover { background: var(--hover); }
+  :is(button, a.ib):active { transform: scale(.95); }
   button[aria-pressed="true"] { color: var(--link); }
-  button:focus-visible, .brand:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 999px; }
+  button:focus-visible, a.ib:focus-visible, .brand:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 999px; }
   .playing { background: color-mix(in srgb, var(--accent) 16%, transparent); }
   .lang { font: 700 13px/1 var(--font-m); letter-spacing: .04em; }
   @media (max-width: 1320px) { .depth span { display: none; } }
-  @media (max-width: 1080px) { .depth { display: none; } }
+  @media (max-width: 1180px) { .depth { display: none; } }
+  /* On narrow screens this link stands with the buttons of the first screen. */
+  @media (max-width: 820px) { a.ib { display: none; } }
   @media (max-width: 700px) {
     .top { padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(6px, env(safe-area-inset-right)); gap: 6px; }
     .brand { font-size: 13.5px; flex: 0 1 auto; }

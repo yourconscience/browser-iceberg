@@ -26,7 +26,7 @@
   button[aria-checked="true"] { color: var(--panel); }
   button:not([aria-checked="true"]):hover { color: var(--ink); }
   button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  @media (max-width: 900px) and (min-width: 701px) { button { padding: 0 14px; } button span { display: none; } }
+  @media (max-width: 1040px) and (min-width: 701px) { button { padding: 0 14px; } button span { display: none; } }
   @media (max-width: 700px) {
     /* The header's blur makes it the containing block, so this is measured from the header. */
     .ms { position: absolute; top: calc(100dvh - 62px - env(safe-area-inset-bottom)); height: 50px; background: color-mix(in srgb, var(--panel) 94%, transparent); box-shadow: 0 0 0 1px var(--line-soft), var(--shadow-l);

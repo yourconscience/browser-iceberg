@@ -5,6 +5,8 @@ import { tr } from "$lib/prefs.svelte";
 export const statusText = (b: Browser) =>
   b.status === "alive" ? tr("жив", "alive") : b.status === "sunset" ? tr("закрывается", "shutting down") : tr("закрыт", "discontinued");
 
+export const REPO = "https://github.com/yourconscience/browser-iceberg";
+
 /** Popularity brackets as defined in research/catalog-notes.md. */
 export const bracketText = (n: number) =>
   [

@@ -15,7 +15,7 @@
   import Icon from "$lib/Icon.svelte";
   import { carve, type Ice } from "./ice";
   import { tiersOf } from "./tiers";
-  import { browsersCount } from "./text";
+  import { browsersCount, REPO } from "./text";
   import Header from "./Header.svelte";
   import Search from "./Search.svelte";
   import Video from "./Video.svelte";
@@ -303,6 +303,7 @@
                 <button class="cta two" onclick={random}><Icon name="shuffle" size="20px" /><span>{tr("Случайный", "Random")}</span></button>
                 <button class="cta two" onclick={() => { play("click"); video.open(); }}><Icon name="play" size="20px" /><span>{tr("Видео", "Video")}</span></button>
                 {#if look}<a class="cta two" href="/cursed/{prefs.mode}-{L}.jpg" download="browser-iceberg.jpg"><Icon name="arrow-down" size="20px" /><span>{tr("Картинка", "Image")}</span></a>{/if}
+                <a class="cta two gh" href={REPO} target="_blank" rel="noopener" title={tr("Исходный код на GitHub", "Source code on GitHub")} aria-label={tr("Исходный код на GitHub", "Source code on GitHub")}><Icon name="github-logo" size="22px" /></a>
               </div>
               <p class="hint">{tr("Наведите на браузер, чтобы увидеть родню", "Hover a browser to see its relatives")}</p>
             </div>
@@ -348,7 +349,7 @@
         <button class="cta two" onclick={curse}><Icon name={look ? "sun" : "skull"} size="20px" /><span>{look ? tr("Вернуть как было", "Make it normal") : tr("Ещё глубже", "Go deeper")}</span></button>
         <p>{tr("Интерфейсы воссозданы упрощённо по скриншотам и описаниям, логотипы заменены монограммами. Сайты внутри вымышленные, факты по открытым источникам на декабрь 2026 года.", "Interfaces are simplified recreations based on screenshots and descriptions; logos are replaced with monograms. The sites inside are fictional; facts come from public sources as of December 2026.")}</p>
         <p>{tr("Шрифт терминалов: PxPlus IBM VGA 8x16, автор VileR,", "Terminal font: PxPlus IBM VGA 8x16 by VileR,")} <a href="https://int10h.org/oldschool-pc-fonts/">int10h.org</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
-        <p><a href="https://gamrevinu.com/">gamrevinu.com</a></p>
+        <p><a href={REPO} target="_blank" rel="noopener">{tr("Исходный код на GitHub", "Source code on GitHub")}</a> · <a href="https://gamrevinu.com/">gamrevinu.com</a></p>
       </div>
     </section>
 
@@ -399,7 +400,7 @@
   /* ---------- water ---------- */
   .tier { position: relative; color: var(--deep-ink); --sub: var(--deep-muted); }
   .in { position: relative; z-index: 4; max-width: 1320px; margin: 0 auto; padding: 88px 32px; display: grid; grid-template-columns: minmax(250px, 5fr) 7fr; gap: 40px; align-items: start; pointer-events: none; }
-  .in button, .in p, .in h1, .in h2 { pointer-events: auto; }
+  .in button, .in a, .in p, .in h1, .in h2 { pointer-events: auto; }
   .tier:not(.t0) { background: linear-gradient(var(--a), var(--b)); }
   .t1 { color: #072131; --sub: #123a51; }
   :global([data-theme="dark"]) .t1 { color: var(--deep-ink); --sub: var(--deep-muted); }
@@ -449,6 +450,9 @@
   .cta:hover { transform: translateY(-2px); }
   .cta:active { transform: scale(.98); }
   .two { background: var(--panel); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-soft), var(--shadow-s); }
+  /* On wide screens this link is in the header. */
+  .gh { display: none; width: 50px; padding: 0; text-decoration: none; }
+  @media (max-width: 820px) { .gh { display: inline-flex; } }
   .hint { margin: 18px 0 0; font-size: 13px; color: var(--muted); }
   @media (hover: none) { .hint { display: none; } }
   .tag { display: flex; gap: 10px; align-items: baseline; width: fit-content; margin: 0 auto 8px; padding: 6px 14px; border-radius: 999px; font-size: 14px; background: var(--chip-bg); color: var(--chip-sub); box-shadow: inset 0 0 0 1px var(--chip-line); }
