@@ -10,6 +10,7 @@
   import { browsersOf, byId, childrenOf, nameOf, parentsOf, years } from "$lib/catalog";
   import { prefs, tr, type Mode } from "$lib/prefs.svelte";
   import { play } from "$lib/audio";
+  import { music, type SceneId } from "$lib/music";
   import { mark } from "$lib/icons.js";
   import Icon from "$lib/Icon.svelte";
   import { carve, type Ice } from "./ice";
@@ -18,6 +19,9 @@
   import Header from "./Header.svelte";
   import Search from "./Search.svelte";
   import Video from "./Video.svelte";
+  import Light from "./Light.svelte";
+  import CURSED from "./cursed.json";
+  import "./cursed.css";
 
   interface Props { selected: string | null; paused?: boolean; onselect: (id: string | null) => void; onlaunch: (id: string) => void; onmode: (m: Mode) => void }
   let { selected, paused = false, onselect, onlaunch, onmode }: Props = $props();
@@ -33,6 +37,41 @@
   const lead = $derived(prefs.mode === "mobile"
     ? tr(`${browsersCount(total)} для телефонов от 1996 года до наших дней. Ныряйте глубже, читайте истории и запускайте любой прямо здесь.`, `${total} phone browsers from 1996 to today. Dive deeper, read their stories and launch any of them right here.`)
     : tr(`${browsersCount(total)} от 1990 года до наших дней. Ныряйте глубже, читайте истории и запускайте любой прямо здесь.`, `${total} browsers from 1990 to today. Dive deeper, read their stories and launch any of them right here.`));
+  // ---------- the cursed look: the same tiers as a meme chart ----------
+  const look = $derived(prefs.cursed ? CURSED[prefs.mode] : null);
+  const rnd = (n: number) => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
+  /** Browsers and lore lines of one tier in one scattered order, always the same one. */
+  const labels = $derived(tiers.map((t, i) => {
+    const bs = t.list.map((b) => ({ b, lore: "" })), ls = (look?.[i].lore ?? []).map(([id, ru, en]) => ({ b: byId[id], lore: tr(ru, en) }));
+    // Spread the lore evenly between the browsers.
+    const n = ls.length, all = bs.map((x, k) => [(k + 0.5) / bs.length, x] as const).concat(ls.map((x, k) => [(k + 0.72) / n, x] as const));
+    return all.sort((p, q) => p[0] - q[0]).map((p) => p[1]);
+  }));
+  const scatter = (i: number, k: number, lore: boolean) => {
+    const a = rnd(i * 31 + k * 7 + 1), b = rnd(i * 17 + k * 13 + 5), c = rnd(i * 5 + k * 29 + 3);
+    return `--dx:${((a - 0.5) * (wide ? 26 : 6)).toFixed(0)}px;--dy:${((b - 0.5) * (wide ? 26 : 6)).toFixed(0)}px;--fs:${(lore ? 15 + c * 4 : i === tiers.length - 1 ? 30 : 20 + c * 11).toFixed(0)}px`;
+  };
+  const UP = "\u030d\u0351\u0343\u0311\u0357", DOWN = "\u0316\u0332\u0347\u0359\u0323";
+  const zalgo = (s: string) => [...s].map((ch, k) => ch + (k % 2 ? UP[(k * 3) % 5] + DOWN[(k * 2 + 1) % 5] : UP[(k * 7 + 1) % 5] + (k % 4 ? "" : DOWN[k % 5]))).join("");
+  const LINE = ["#a04fa2", "#a04fa2", "#8a408d", "#6c3070", "#4f2253", "#331537", "#1c0b1f"];
+  /** The photo's parts in page coordinates: the water's edge, the width of the ice, where the last tier starts. */
+  let photo = $state({ water: 700, h: 3000, deep: 2400 });
+  let eye = $state([0, 0]);
+  function watch(e: PointerEvent) { if (look) { const x = e.clientX / innerWidth * 2 - 1, y = e.clientY / innerHeight * 2 - 1; eye = [x, y]; } }
+
+  // ---------- music and light ----------
+  /** The seven depths by number; the phones' iceberg has no tier for Arc's heirs. */
+  const kind = (i: number) => i + (i > 2 ? 7 - tiers.length : 0);
+  const kinds = $derived(tiers.map((_, i) => kind(i)));
+  let light = $state<{ tops: number[]; peak: [number, number, number] }>({ tops: [], peak: [0, 0, 1] });
+  let sceneTimer = 0;
+  $effect(() => {
+    const id = prefs.music && !paused ? (`${prefs.cursed ? "c" : "n"}${kind(tierNow)}` as SceneId) : null;
+    clearTimeout(sceneTimer);
+    // A fast scroll passes several depths: only the one where it stops gets its music.
+    if (id) sceneTimer = window.setTimeout(() => music(id), 220); else music(null);
+  });
+
   const metres = (d: number) => `${d < 0 ? "\u2212" : ""}${Math.abs(d).toLocaleString(L === "ru" ? "ru-RU" : "en-US")} ${tr("м", "m")}`;
 
   $effect(() => { document.title = title; });
@@ -63,7 +102,9 @@
     marks = secs.map((s, i) => { const r = s.getBoundingClientRect(); return { top: r.top - r0.top + page, mid: (r.top + r.bottom) / 2 - r0.top + page, depth: tiers[i].depth }; });
     marks.push({ top: page + r0.height - 1, mid: page + r0.height, depth: tiers[tiers.length - 1].depth });
     wide = r0.width > 820;
+    { const b = boxes[0], half = prefs.cursed ? Math.max(r0.width * 0.36, 300) : b.w / 2 + 20, high = prefs.cursed ? half * 1.2 : b.bot - b.top + (wide ? 210 : 72); light = { tops: [...secs.map((s) => s.getBoundingClientRect().top - r0.top + page), page + r0.height], peak: [prefs.cursed ? r0.width * 0.54 : b.x, water - high, half] }; }
     ice = carve(boxes, water, r0.width, r0.height);
+    photo = { water, h: r0.height, deep: secs[secs.length - 1].getBoundingClientRect().top - r0.top - water };
     gauge();
   }
   let queued = 0;
@@ -71,7 +112,7 @@
   // The other version or language: new chips, so a new iceberg, and the same tier stays in view.
   let shown = "";
   $effect(() => {
-    const key = `${prefs.mode} ${prefs.lang}`;
+    const key = `${prefs.mode} ${prefs.lang} ${prefs.cursed}`;
     tiers;
     if (key === shown) return;
     const at = shown ? tierNow : 0, m = marks[at], within = m ? scrollY - m.top : 0;
@@ -145,6 +186,7 @@
   }
   function top() { void glide(0); }
   function home() { play("click"); if (selected) onselect(null); top(); }
+  function curse() { play("chime"); if (selected) onselect(null); prefs.setTheme(prefs.cursed ? "auto" : "cursed"); void tick().then(() => scrollTo({ top: 0, behavior: "instant" })); }
   function dive() { play("click"); void glide(marks[1].top - HDR() + 1, 900); }
 
   // ---------- relatives ----------
@@ -236,15 +278,15 @@
   const bubbles = (i: number) => Array.from({ length: 5 }, (_, k) => `--x:${(k * 23 + i * 11) % 97}%;--s:${4 + ((k + i) % 4) * 3}px;--d:${11 + ((k * 5 + i) % 8)}s;--w:${-((k * 3 + i) % 11)}s`);
 </script>
 
-<svelte:window onscroll={gauge} onwheel={stop} ontouchstart={stop} {onkeydown} />
+<svelte:window onscroll={gauge} onwheel={stop} ontouchstart={stop} onpointermove={watch} {onkeydown} />
 
 <div class="page" class:paused inert={paused}>
   <Header depth={metres(depthNow)} tier={tiers[tierNow][L].n} onsearch={() => (searchOpen = true)} onrandom={random} onhome={home} {onmode} />
 
   <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
-  <main class="ocean" bind:this={root} class:hl={!!hoverId && rel.size > 0 && !swim} class:open={!!selected} onclick={onbg}>
+  <main class="ocean" bind:this={root} class:hl={!!hoverId && rel.size > 0 && !swim} class:open={!!selected} class:cursed={!!look} onclick={onbg}>
     {#each tiers as t, i (t.depth)}
-      <section class="tier t{i}" aria-label={t[L].n} style:--a={water[i - 1]} style:--b={water[i]}>
+      <section class="tier t{i}" class:last={i === tiers.length - 1} class:sel={!!selected && t.ids.includes(selected)} aria-label={t[L].n} style:--a={water[i - 1]} style:--b={water[i]} style:--ln={LINE[Math.max(0, i + 7 - tiers.length)]}>
         {#if i === 0}
           <div class="sky" aria-hidden="true"></div>
           <div class="wave back" aria-hidden="true"></div>
@@ -260,6 +302,7 @@
                 <button class="cta" onclick={dive}><Icon name="arrow-down" size="20px" /><span>{tr("Нырнуть", "Dive in")}</span></button>
                 <button class="cta two" onclick={random}><Icon name="shuffle" size="20px" /><span>{tr("Случайный", "Random")}</span></button>
                 <button class="cta two" onclick={() => { play("click"); video.open(); }}><Icon name="play" size="20px" /><span>{tr("Видео", "Video")}</span></button>
+                {#if look}<a class="cta two" href="/cursed/{prefs.mode}-{L}.jpg" download="browser-iceberg.jpg"><Icon name="arrow-down" size="20px" /><span>{tr("Картинка", "Image")}</span></a>{/if}
               </div>
               <p class="hint">{tr("Наведите на браузер, чтобы увидеть родню", "Hover a browser to see its relatives")}</p>
             </div>
@@ -274,16 +317,21 @@
           <div class="r">
             {#if i === 0}<div class="tag"><b>{metres(0)}</b><span>{t[L].n}</span></div>{/if}
             <div class="chips">
-              {#each t.list as b (b.id)}
+              {#each labels[i] as { b, lore }, k (lore + b.id)}
                 {@const r = rel.get(b.id)}
-                <button class="chip" data-id={b.id} class:on={hot === b.id || swim?.to === b.id} class:rel={!!r} data-rel={r === "p" ? tr("родитель", "parent") : r === "c" ? tr("потомок", "child") : null}
+                {#if lore}<button class="lore" style={scatter(i, k, true)} title={nameOf(b, L)} onclick={() => pick(b.id)}>{lore}</button>{:else}
+                <button class="chip" data-id={b.id} style={look ? scatter(i, k, false) : null} class:on={hot === b.id || swim?.to === b.id} class:rel={!!r} data-rel={r === "p" ? tr("родитель", "parent") : r === "c" ? tr("потомок", "child") : null}
                   onclick={() => pick(b.id)} ondblclick={() => onlaunch(b.id)} onpointerenter={(e) => over(b.id, e)} onpointerleave={out} onfocusin={(e) => focusin(b.id, e)} onfocusout={out}>
-                  {@html mark(b)}<span><b>{nameOf(b, L)}</b><small>{years(b)}</small></span>
+                  {@html mark(b)}<span><b>{nameOf(b, L)}</b><small>{years(b)}</small>{#if look && i === tiers.length - 1 && k === 0}<span class="zal" aria-hidden="true">{zalgo(nameOf(b, L))}</span><span class="no">({look[i][L]})</span>{/if}</span>
                   {#if b.status === "sunset"}<i class="sun" title={tr("закрывается", "shutting down")}></i>{/if}
-                </button>
+                </button>{/if}
               {/each}
             </div>
           </div>
+          {#if look}
+            <div class="rx"><img src="/cursed/r{kind(i)}.webp" alt="" width="236" height="236" />
+              <div>{#if i}<h2>{look[i][L]}</h2>{:else}<b>{look[i][L]}</b>{/if}<small>{metres(t.depth)}, {browsersCount(t.list.length)}</small></div></div>
+          {/if}
         </div>
       </section>
     {/each}
@@ -293,18 +341,28 @@
         <path class="f1" d="M0 96C160 40 300 120 470 88S760 20 930 70s330 60 510 4V220H0Z" />
         <path class="f2" d="M0 150c200-46 380 22 560-6s320-70 520-30 240 40 360 14V220H0Z" />
       </svg>
+      {#if look}<div class="eyes" aria-hidden="true" style:--ex={eye[0]} style:--ey={eye[1]}><i></i><i></i></div>{/if}
       <div class="sb">
-        <h2>{tr("Дно. Глубже браузеров нет.", "The seabed. No browsers go deeper.")}</h2>
+        <h2>{look ? tr("Дно. Здесь только ты.", "The seabed. Nothing here but you.") : tr("Дно. Глубже браузеров нет.", "The seabed. No browsers go deeper.")}</h2>
         <button class="cta" onclick={home}><Icon name="arrow-up" size="20px" /><span>{tr("Всплыть", "Surface")}</span></button>
+        <button class="cta two" onclick={curse}><Icon name={look ? "sun" : "skull"} size="20px" /><span>{look ? tr("Вернуть как было", "Make it normal") : tr("Ещё глубже", "Go deeper")}</span></button>
         <p>{tr("Интерфейсы воссозданы упрощённо по скриншотам и описаниям, логотипы заменены монограммами. Сайты внутри вымышленные, факты по открытым источникам на декабрь 2026 года.", "Interfaces are simplified recreations based on screenshots and descriptions; logos are replaced with monograms. The sites inside are fictional; facts come from public sources as of December 2026.")}</p>
         <p>{tr("Шрифт терминалов: PxPlus IBM VGA 8x16, автор VileR,", "Terminal font: PxPlus IBM VGA 8x16 by VileR,")} <a href="https://int10h.org/oldschool-pc-fonts/">int10h.org</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
         <p><a href="https://gamrevinu.com/">gamrevinu.com</a></p>
       </div>
     </section>
 
+    {#if look}
+      <img class="photo p-sky" src="/cursed/sky.webp" alt="" style:height="{photo.water}px" />
+      <div class="photo p-water" style:top="{photo.water}px"></div>
+      <img class="photo p-tip" src="/cursed/tip.webp" alt="" style:bottom="{photo.h - photo.water}px" />
+      <img class="photo p-ice" src="/cursed/{wide ? "ice" : "long"}.webp" alt="" style:top="{photo.water}px" style:--deep="{photo.deep}px" />
+      <div class="photo p-dark" style:top="{photo.water}px"></div>
+    {/if}
+    <Light tops={light.tops} {kinds} peak={light.peak} {paused} />
     {#if ice}
       <div class="rays" style:top="{ice.water}px" aria-hidden="true"></div>
-      <svg class="ice" viewBox="0 0 {ice.W} {ice.H}" width={ice.W} height={ice.H} aria-hidden="true">
+      {#if !look}<svg class="ice" viewBox="0 0 {ice.W} {ice.H}" width={ice.W} height={ice.H} aria-hidden="true">
         <defs>
           <linearGradient id="ice-fill" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2={ice.H}>
             <stop offset="0" stop-color="var(--ice-hi)" />
@@ -317,7 +375,7 @@
         {#each ice.lit as [s, d]}<path {d} fill="var(--ice-hi)" fill-opacity={s * 0.5} />{/each}
         {#each ice.shade as [s, d]}<path {d} fill="var(--ice-shade)" fill-opacity={s * 0.42} />{/each}
         <path d={ice.cracks} fill="none" stroke="var(--ice-crack)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
+      </svg>{/if}
       <div class="wave front" style:top="{ice.water - 14}px" aria-hidden="true"></div>
       <svg class="links" viewBox="0 0 {ice.W} {ice.H}" width={ice.W} height={ice.H} aria-hidden="true">
         {#each links as d}<path class="lk" {d} />{/each}
@@ -325,6 +383,7 @@
       </svg>
     {/if}
   </main>
+  {#if look}<div class="gloom" aria-hidden="true" style:opacity={(tierNow / (tiers.length - 1)) * 0.55}></div>{/if}
 </div>
 
 <Video bind:this={video} />
@@ -344,14 +403,21 @@
   .tier:not(.t0) { background: linear-gradient(var(--a), var(--b)); }
   .t1 { color: #072131; --sub: #123a51; }
   :global([data-theme="dark"]) .t1 { color: var(--deep-ink); --sub: var(--deep-muted); }
-  .t2 { color: #fff; --sub: #eaf6fc; }
-  :global([data-theme="dark"]) .t2 { color: var(--deep-ink); --sub: var(--deep-muted); }
+  .t2, .t3, .t4 { color: #fff; --sub: #eaf6fc; }
+  :global([data-theme="dark"]) :is(.t2, .t3, .t4) { color: var(--deep-ink); --sub: var(--deep-muted); }
 
   .l { position: sticky; top: 96px; }
   .dep { display: block; font: 600 clamp(2.4rem, 4.6vw, 4rem)/1 var(--font-d); letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .th h2 { margin: 14px 0 0; font: 500 clamp(1.25rem, 2vw, 1.6rem)/1.2 var(--font-d); }
   .th p { margin: 10px 0 0; max-width: 38ch; line-height: 1.55; color: var(--sub); }
   .th small { display: inline-block; margin-top: 14px; font: 500 13px/1 var(--font-m); color: var(--sub); }
+
+  /* Mid-blue water in the light theme is too bright for white text: the side where texts stand is in the shade. */
+  @media (min-width: 821px) {
+    :global([data-theme="light"]) :is(.t2, .t3, .t4)::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, color-mix(in srgb, var(--w4) 62%, transparent) 24%, transparent 50%); }
+    :global([data-theme="light"]) .t2::before { top: -150px; -webkit-mask: linear-gradient(transparent, #000 250px); mask: linear-gradient(transparent, #000 250px); }
+    :global([data-theme="light"]) .t4::before { -webkit-mask: linear-gradient(#000 40%, transparent); mask: linear-gradient(#000 40%, transparent); }
+  }
 
   /* The card opens over this column, so the texts step aside. */
   .l { transition: opacity .25s; }

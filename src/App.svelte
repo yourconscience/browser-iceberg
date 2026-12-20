@@ -37,6 +37,8 @@
   let pushedRun = false;
 
   $effect(() => { document.documentElement.dataset.theme = prefs.dark ? "dark" : "light"; });
+  // The cursed look is for the iceberg and its card only: a running browser keeps its own fonts.
+  $effect(() => { if (prefs.cursed && route.view === "berg") document.documentElement.dataset.look = "cursed"; else delete document.documentElement.dataset.look; });
   $effect(() => { document.documentElement.lang = prefs.lang; });
 
   const VT = "browser-window";

@@ -1,0 +1,66 @@
+{
+  "desktop": [
+    { "ru": "обычные люди", "en": "normal people", "lore": [
+      ["chrome", "динозавр умеет прыгать", "the dinosaur can jump"],
+      ["firefox", "firefox это красная панда", "a firefox is a red panda"],
+      ["edge", "edge://surf", "edge://surf"],
+      ["chrome", "Chrome вышел вместе с комиксом", "Chrome launched with a comic book"]] },
+    { "ru": "есть мнение о вкладках", "en": "has opinions about tabs", "lore": [
+      ["netscape", "JavaScript написали за 10 дней", "JavaScript was written in 10 days"],
+      ["tor", "твой трафик несут три незнакомца", "three strangers carry your traffic"],
+      ["brave", "35 млн долларов за 30 секунд", "$35M in 30 seconds"]] },
+    { "ru": "ты это не ставил", "en": "you did not install this", "lore": [
+      ["amigo", "никто не помнит, как ставил Амиго", "nobody remembers installing Amigo"],
+      ["ie", "у IE есть могила в Корее", "IE has a gravestone in Korea"],
+      ["coccoc", "тук-тук", "knock knock"],
+      ["edge", "IE ещё живёт внутри Edge", "IE still lives inside Edge"],
+      ["comet", "CometJacking", "CometJacking"],
+      ["atom", "Атом рассказывал детям сказки", "Atom told children bedtime stories"]] },
+    { "ru": "все заново собирают Arc", "en": "everyone is rebuilding Arc", "lore": [
+      ["ardia", "«Touch grass»", "\"Touch grass.\""],
+      ["arc", "код Arc закрыт, форкнуть нечего", "Arc is closed source. nothing to fork"],
+      ["cra", "Little Arc теперь Little Window", "Little Arc is now Little Window"]] },
+    { "ru": "собирает браузер из исходников", "en": "compiles their own browser", "lore": [
+      ["seamonkey", "его чуть не назвали Buttmonkey", "it was nearly named Buttmonkey"],
+      ["konqueror", "дедушка Chrome был файловым менеджером", "Chrome's grandfather was a file manager"],
+      ["supermium", "свежий Chromium на Windows XP", "modern Chromium on Windows XP"],
+      ["presto", "в Opera был свой BitTorrent", "Opera had BitTorrent inside"],
+      ["mullvad", "тебя выдаёт размер окна", "your window size gives you away"],
+      ["palemoon", "там до сих пор 2013 год", "it is still 2013 in there"]] },
+    { "ru": "ни мыши, ни картинок, ни сна", "en": "no mouse, no pictures, no sleep", "lore": [
+      ["ie", "внутри IE был Mosaic", "IE was Mosaic inside"],
+      ["lynx", "человек из Lynx придумал cookie", "the Lynx guy invented the cookie"],
+      ["netscape", "about:mozilla", "about:mozilla"],
+      ["lynx", "старейший из живых", "the oldest one still alive"]] },
+    { "ru": "НЕ ГУГЛИТЬ", "en": "DO NOT RESEARCH", "lore": [
+      ["www", "«This machine is a server. DO NOT POWER IT DOWN!!»", "\"This machine is a server. DO NOT POWER IT DOWN!!\""],
+      ["linemode", "его написала практикантка", "an intern wrote this"]] }
+  ],
+  "mobile": [
+    { "ru": "обычные люди", "en": "normal people", "lore": [
+      ["chrome-ios", "внутри айфонного Chrome живёт Safari", "Chrome on iPhone is Safari inside"],
+      ["chrome-android", "дизайн, в котором люди терялись", "the design people got lost in"]] },
+    { "ru": "однажды сменил браузер по умолчанию", "en": "changed the default once", "lore": [
+      ["ucbrowser", "запрещён в Индии", "banned in India"],
+      ["duckduckgo-mobile", "кнопка, которая сжигает всё", "the button that burns everything"],
+      ["yandex-mobile", "адрес внизу с 2013 года", "address bar at the bottom since 2013"]] },
+    { "ru": "трясёт телефон, чтобы искать", "en": "shakes the phone to search", "lore": [
+      ["kiwi", "миллион загрузок в месяц. слишком много", "1M downloads a month. too many"],
+      ["puffin", "страница открыта на чужом сервере", "your page is open on someone else's server"],
+      ["arc-search", "прочёл шесть сайтов за тебя", "it read six sites for you"],
+      ["kaios", "Firefox OS вернулась с кнопками", "Firefox OS came back with buttons"]] },
+    { "ru": "помнит первый айфон", "en": "remembers the first iPhone", "lore": [
+      ["android-browser", "его звали просто Браузер", "its name was just Browser"],
+      ["safari-2007", "скопировать ссылку нельзя", "you cannot copy a link"],
+      ["iemobile", "адрес внизу. 2010 год", "address bar at the bottom. 2010"]] },
+    { "ru": "до сих пор хранит стилус", "en": "still keeps the stylus", "lore": [
+      ["blackberry", "жми G", "press G"],
+      ["s60browser", "WebKit раньше айфона", "WebKit before the iPhone"],
+      ["opera-mobile", "версия 9 исчезла", "version 9 disappeared"],
+      ["pocketie", "кнопка, которая залипала", "the button that got stuck"]] },
+    { "ru": "НЕ ГУГЛИТЬ", "en": "DO NOT RESEARCH", "lore": [
+      ["upbrowser", "четыре строки, две кнопки", "four lines, two buttons"],
+      ["netfront", "внутри миллиарда устройств", "inside a billion devices"],
+      ["upbrowser", "в комплекте гороскоп", "horoscope included"]] }
+  ]
+}

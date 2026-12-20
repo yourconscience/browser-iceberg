@@ -9,13 +9,14 @@
   let { depth, tier, onsearch, onrandom, onhome, onmode }: Props = $props();
 
   const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
-  const themes = ["auto", "light", "dark"] as const;
-  const themeIcon = $derived(prefs.theme === "auto" ? "circle-half" : prefs.theme === "light" ? "sun" : "moon");
+  const themes = ["auto", "light", "dark", "cursed"] as const;
+  const themeIcon = $derived(prefs.theme === "auto" ? "circle-half" : prefs.theme === "light" ? "sun" : prefs.cursed ? "skull" : "moon");
   const themeLabel = $derived(
-    prefs.theme === "auto" ? tr("Тема: как в системе", "Theme: system") : prefs.theme === "light" ? tr("Тема: светлая", "Theme: light") : tr("Тема: тёмная", "Theme: dark"),
+    prefs.theme === "auto" ? tr("Тема: как в системе", "Theme: system") : prefs.theme === "light" ? tr("Тема: светлая", "Theme: light") : prefs.cursed ? tr("Тема: проклятая", "Theme: cursed") : tr("Тема: тёмная", "Theme: dark"),
   );
   function cycleTheme() { prefs.setTheme(themes[(themes.indexOf(prefs.theme) + 1) % themes.length]); play("click"); }
   function toggleSound() { prefs.setSound(!prefs.sound); play("chime"); }
+  function toggleMusic() { prefs.setMusic(!prefs.music); }
   function toggleLang() { prefs.setLang(prefs.lang === "ru" ? "en" : "ru"); play("click"); }
 </script>
 
@@ -29,6 +30,7 @@
     <button class="search" onclick={onsearch} aria-label={tr("Найти браузер", "Find a browser")} title={tr("Найти браузер", "Find a browser") + (mac ? " (⌘K)" : " (Ctrl K)")} aria-keyshortcuts={mac ? "Meta+K /" : "Control+K /"}><Icon name="magnifying-glass" size="20px" /></button>
     <button class="ib wide" onclick={onrandom} title={tr("Случайный браузер", "Random browser")} aria-label={tr("Случайный браузер", "Random browser")}><Icon name="shuffle" size="20px" /></button>
     <button class="ib wide" onclick={toggleSound} aria-pressed={prefs.sound} title={prefs.sound ? tr("Звуки включены", "Sounds on") : tr("Звуки выключены", "Sounds off")} aria-label={tr("Звуки", "Sounds")}><Icon name={prefs.sound ? "speaker-high" : "speaker-slash"} size="20px" /></button>
+    <button class="ib" class:playing={prefs.music} onclick={toggleMusic} aria-pressed={prefs.music} title={prefs.music ? tr("Музыка глубины: играет", "Music of the depths: on") : tr("Музыка глубины: выключена", "Music of the depths: off")} aria-label={tr("Музыка глубины", "Music of the depths")}><Icon name="music-notes" size="20px" /></button>
     <button class="ib lang" onclick={toggleLang} title={prefs.lang === "ru" ? "English" : "Русский"} aria-label={prefs.lang === "ru" ? "Switch to English" : "Переключить на русский"}>{prefs.lang === "ru" ? "EN" : "RU"}</button>
     <button class="ib" onclick={cycleTheme} title={themeLabel} aria-label={themeLabel}><Icon name={themeIcon} size="20px" /></button>
   </div>
@@ -52,11 +54,14 @@
   button:active { transform: scale(.95); }
   button[aria-pressed="true"] { color: var(--link); }
   button:focus-visible, .brand:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 999px; }
+  .playing { background: color-mix(in srgb, var(--accent) 16%, transparent); }
   .lang { font: 700 13px/1 var(--font-m); letter-spacing: .04em; }
-  @media (max-width: 1180px) { .depth { display: none; } }
+  @media (max-width: 1320px) { .depth span { display: none; } }
+  @media (max-width: 1080px) { .depth { display: none; } }
   @media (max-width: 700px) {
     .top { padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(6px, env(safe-area-inset-right)); gap: 6px; }
-    .brand { font-size: 13.5px; }
+    .brand { font-size: 13.5px; flex: 0 1 auto; }
+    .bt { white-space: normal; max-width: 8.2em; }
     .wide { display: none; }
   }
   @media (max-width: 380px) { .brand { font-size: 12px; gap: 7px; } }

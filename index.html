@@ -23,8 +23,10 @@
 <script>
   try {
     var t = localStorage.getItem("theme") || "auto";
-    var d = t === "dark" || (t === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
+    if (/[?&]cursed(&|=|$)/.test(location.search)) t = "cursed";
+    var d = t === "dark" || t === "cursed" || (t === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
     document.documentElement.dataset.theme = d ? "dark" : "light";
+    if (t === "cursed" && location.hash.indexOf("#/run/") !== 0) document.documentElement.dataset.look = "cursed";
     var q = /[?&]lang=(en|ru)(&|$)/.exec(location.search);
     var l = (q && q[1]) || localStorage.getItem("lang") || ((navigator.language || "").toLowerCase().indexOf("ru") === 0 ? "ru" : "en");
     document.documentElement.lang = l;

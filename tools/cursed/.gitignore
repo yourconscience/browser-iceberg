@@ -1,0 +1,6 @@
+*.raw
+*.npy
+*.png
+berg
+peng
+__pycache__/

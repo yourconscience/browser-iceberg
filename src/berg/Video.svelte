@@ -1,13 +1,15 @@
-<!-- The 23 second video about the site. open() is called from the click itself, so phones let it start with sound. -->
+<!-- The 25 second video about the site. open() is called from the click itself, so phones let it start with sound. -->
 <script lang="ts">
   import { tr } from "$lib/prefs.svelte";
   import Icon from "$lib/Icon.svelte";
+  import { hush } from "$lib/music";
 
   let dialog: HTMLDialogElement;
   let video: HTMLVideoElement;
 
   export function open() {
     if (!video.src) { video.poster = "/video.jpg"; video.src = "/video.mp4"; }
+    hush(true);
     dialog.showModal();
     video.currentTime = 0;
     video.play().catch(() => { /* the player's own button is on screen */ });
@@ -15,7 +17,7 @@
 </script>
 
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
-<dialog bind:this={dialog} aria-label={tr("Видео об айсберге", "Video about the iceberg")} onclose={() => video.pause()} onkeydown={(e) => e.stopPropagation()}
+<dialog bind:this={dialog} aria-label={tr("Видео об айсберге", "Video about the iceberg")} onclose={() => { video.pause(); hush(false); }} onkeydown={(e) => e.stopPropagation()}
   onclick={(e) => { e.stopPropagation(); if (e.target === dialog) dialog.close(); }}>
   <!-- svelte-ignore a11y_media_has_caption -->
   <video bind:this={video} controls playsinline preload="none" width="1920" height="1080"></video>

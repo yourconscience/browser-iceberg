@@ -11,7 +11,7 @@ a browser tells its story and links its parents and children.
 
 Two icebergs with a switch in the header: desktop browsers and mobile browsers. Phones and tablets
 open the mobile one by default; the choice is remembered. Light and dark, Russian and English,
-optional period sounds (synthesized, off by default), a CRT effect for screens before 2000.
+optional period sounds and music (synthesized, off by default), a CRT effect for screens before 2000.
 
 ```bash
 npm install
@@ -25,10 +25,18 @@ npm run build      # static site in dist/
   `tools/import-mobile.py` (mobile) from `research/`, where every fact has its source.
 - `src/berg/`: the iceberg (`tiers.ts` says who sits how deep, `ice.ts` draws the ice around the
   browsers), the browser card, search, the switch.
+- `src/lib/music.ts`: music for every depth, synthesised while it plays. One theme sinks through the seven modes, Lydian at
+  the surface to Locrian on the seabed; the cursed look has a stock jingle that rots like a tape.
+- `src/berg/light.ts`, `Light.svelte`: the light of every depth in one shader, from polar lights to a submarine's lamp.
 - `src/sim/`: the simulator shell, `skins/<family>/<Skin>.svelte` (browsers),
   `desktops/<Desk>.svelte` (operating systems and phones).
 - `src/lib/sim.svelte.ts`, `src/lib/web/`: the browser engine all skins drive, and the `.ice` web.
 - `docs/SIMULATIONS.md`: the rules and the contracts for skins and devices.
+
+**Cursed look** ([browsers.gamrevinu.com/cursed](https://browsers.gamrevinu.com/cursed/), or the theme button until it shows a skull): the
+same iceberg as a meme chart with scattered labels, a penguin that gets worse with every depth, and lore lines that are all true
+and open the browser they are about. `src/berg/cursed.css`, `src/berg/cursed.json`; the photo and the penguin are ray marched by
+`tools/cursed/make.sh`, so there is nothing borrowed in them.
 
 Two audits open every simulation in a real browser. They drive it through the Aside CLI, so they need
 [Aside](https://aside.com) and a running dev server:
