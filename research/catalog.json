@@ -1,0 +1,1958 @@
+{
+  "asOf": "2026-12-17",
+  "bracketScale": "5: >500M users, 4: 50-500M, 3: 5-50M, 2: 0.5-5M, 1: <0.5M or unmeasured. StatCounter shares are page-view shares, not users; where they are turned into a user estimate the proxy is share x 6.0 billion people online (ITU Facts and Figures 2025, https://www.itu.int/en/mediacentre/Pages/PR-2025-11-17-Facts-and-Figures.aspx). App-store installs and GitHub downloads are not users and are labelled as such.",
+  "existing": {
+    "chrome": {"bracket": 5, "evidence": "StatCounter worldwide, all platforms, Nov 2026: 69.6% of page views. Google said at I/O 2026 (May 2026) that Chrome has more than 3 billion monthly users (reported by Neowin: https://www.neowin.net/news/these-13-google-products-now-have-more-than-1-billion-users-each/).", "source": "https://gs.statcounter.com/browser-market-share"},
+    "safari": {"bracket": 5, "evidence": "StatCounter worldwide, all platforms, Nov 2026: 16.24% (21.25% of mobile). Proxy: about 1 billion people.", "source": "https://gs.statcounter.com/browser-market-share"},
+    "firefox": {"bracket": 4, "evidence": "Mozilla Firefox Public Data Report: about 223 million monthly active clients (desktop plus mobile apps) in the 28 days to 2026-11-30; StatCounter worldwide Nov 2026: 2.48%.", "source": "https://data.firefox.com/dashboard/user-activity"},
+    "edge": {"bracket": 4, "evidence": "StatCounter Nov 2026: 5.02% worldwide all platforms, 12.67% of desktop. Proxy: about 300 million people.", "source": "https://gs.statcounter.com/browser-market-share/desktop/worldwide"},
+    "opera": {"bracket": 4, "evidence": "Opera Limited Q3 2026: 279 million average MAU across all products (Opera One, GX, Mini and others counted separately). StatCounter worldwide Nov 2026: 1.8%.", "source": "https://investor.opera.com/news-releases/news-release-details/opera-reports-third-quarter-2026-results-top-end-guidance-ranges/"},
+    "yandex": {"bracket": 4, "evidence": "Yandex: 104 million monthly active devices in Sep 2026 (devices, not people). StatCounter Russia Nov 2026: 29.68%, second after Chrome (https://gs.statcounter.com/browser-market-share/all/russian-federation).", "source": "https://browser.yandex.ru/c/for_media"},
+    "brave": {"bracket": 4, "evidence": "Brave transparency feed: 133.7 million monthly active users and 56.4 million daily, as of 2026-11-30.", "source": "https://brave.com/transparency/"},
+    "tor": {"bracket": 2, "evidence": "Tor Metrics, Nov 2026: about 2.9 million directly connecting users plus about 0.23 million bridge users on an average day. This is an average of concurrent clients, distinct monthly users are not measured. Google Play shows 50M+ installs.", "source": "https://metrics.torproject.org/userstats-relay-country.html"},
+    "samsung": {"bracket": 4, "evidence": "StatCounter Nov 2026: 2.01% worldwide, 3.03% of mobile, 8.53% in South Korea. Proxy: about 120 million people. Google Play: 1B+ installs (preinstalled on Galaxy phones).", "source": "https://gs.statcounter.com/browser-market-share/mobile/worldwide"},
+    "vivaldi": {"bracket": 2, "evidence": "Vivaldi download page: 4,600,000+ active users (Dec 2026); Vivaldi posted 4.5 million on 2026-10-14.", "source": "https://vivaldi.com/download/"},
+    "arc": {"bracket": 1, "evidence": "Unmeasured: The Browser Company never published Arc user counts. Arc stops working on Mac and Windows on 2026-12-22 and new accounts were closed on 2026-10-22.", "source": "https://arc.net/"},
+    "dia": {"bracket": 1, "evidence": "Unmeasured: no public user counts from The Browser Company or Atlassian; not listed by StatCounter.", "source": "https://techcrunch.com/2026/10/22/arc-browser-sunsets-december-22-as-the-browser-company-doubles-down-on-dia/"},
+    "amigo": {"bracket": 1, "evidence": "Dead since 2018. At closure Vedomosti put its share at 0.5%; Mail.ru Group never published active users.", "source": "https://www.vedomosti.ru/technology/articles/2019/02/05/793290-mailru-atom"},
+    "operamini": {"bracket": 4, "evidence": "Opera, April 2025: Opera Mini has over 100 million users and more than a billion downloads. Google Play: 500M+ installs.", "source": "https://investor.opera.com/news-releases/news-release-details/fully-integrated-browser-ai-aria-now-available-millions-opera/"},
+    "ucbrowser": {"bracket": 3, "evidence": "StatCounter Nov 2026: 0.58% worldwide (proxy about 35 million people), 5.44% in China, 2.32% in Vietnam. Google Play: 1B+ installs.", "source": "https://gs.statcounter.com/browser-market-share"},
+    "ladybird": {"bracket": 1, "evidence": "No public release builds yet (GitHub release downloads: 0 on 2026-12-17). 72,018 GitHub stars show interest, not users.", "source": "https://github.com/LadybirdBrowser/ladybird"},
+    "palemoon": {"bracket": 1, "evidence": "StatCounter Nov 2026: 0.01% worldwide, 0.03% of desktop page views. No vendor user count.", "source": "https://gs.statcounter.com/browser-market-share/desktop/worldwide"},
+    "zen": {"bracket": 1, "evidence": "Users unmeasured. GitHub: 46,396 stars and about 33.5 million release-asset downloads (includes updates); Flathub: 1.55 million installs. Not listed by StatCounter.", "source": "https://github.com/zen-browser/desktop"},
+    "qutebrowser": {"bracket": 1, "evidence": "Users unmeasured. GitHub: 11,806 stars; Flathub: about 32 thousand installs.", "source": "https://github.com/qutebrowser/qutebrowser"},
+    "konqueror": {"bracket": 1, "evidence": "Unmeasured: not listed in StatCounter's Nov 2026 worldwide table, no KDE user count.", "source": "https://gs.statcounter.com/browser-market-share"},
+    "lynx": {"bracket": 1, "evidence": "Unmeasured: text browsers do not show up in StatCounter, no maintainer user count.", "source": "https://gs.statcounter.com/browser-market-share"},
+    "links": {"bracket": 1, "evidence": "Unmeasured: not listed in StatCounter's Nov 2026 worldwide table, no user count.", "source": "https://gs.statcounter.com/browser-market-share"},
+    "netsurf": {"bracket": 1, "evidence": "Unmeasured: not listed in StatCounter's Nov 2026 worldwide table, no user count.", "source": "https://gs.statcounter.com/browser-market-share"}
+  },
+  "added": [
+    {
+      "id": "operagx", "name": "Opera GX",
+      "born": "2019-06-11", "died": null, "status": "alive",
+      "engine": "blink", "engineName": "Blink",
+      "parents": [{"id": "opera", "kind": "fork"}, {"id": "chrome", "kind": "engine"}],
+      "maker": "Opera", "makerRu": "Opera",
+      "os": "Windows, macOS, Android, iOS", "osRu": "Windows, macOS, Android, iOS",
+      "url": "https://www.opera.com/gx",
+      "bracket": 3, "evidence": "Opera Limited Q3 2026: Opera GX averaged 37 million MAU across PC and mobile, up 13% year over year. Google Play: 50M+ installs.",
+      "evidenceSource": "https://investor.opera.com/news-releases/news-release-details/opera-reports-third-quarter-2026-results-top-end-guidance-ranges/",
+      "ru": {
+        "h": "Браузер для геймеров, который сам себе урезает память.",
+        "s": [
+          "Opera показала GX 11 июня 2019 года на выставке E3 в Лос-Анджелесе и сразу выпустила раннюю версию для Windows. Идея простая: игроки закрывали браузер перед игрой, потому что он съедал ресурсы, и Opera дала им ползунки, которые ограничивают процессор и память.",
+          "Вокруг этого выросла целая эстетика: тёмный интерфейс с красными акцентами, звуки при запуске, обои, моды, Twitch и Discord в боковой панели. К третьему кварталу 2026 года у GX было 37 миллионов активных пользователей в месяц, и Opera называет его своим самым доходным продуктом в пересчёте на пользователя."
+        ],
+        "f": [
+          "Звуки запуска и музыкальный логотип сделали саунд-дизайнер Рубен Ринкон и группа Berlinist, номинанты BAFTA за музыку к игре GRIS.",
+          "В 2019 году сборки нумеровали не версиями, а уровнями: первая называлась Level 1.",
+          "Цвет подсветки браузера мог синхронизироваться с клавиатурой и мышью Razer через Razer Chroma."
+        ]
+      },
+      "en": {
+        "h": "A gaming browser that rations its own memory.",
+        "s": [
+          "Opera unveiled GX on 11 June 2019 at E3 in Los Angeles and opened early access for Windows the same day. The pitch was simple: gamers closed their browser before playing because it ate resources, so Opera gave them sliders that cap CPU and RAM.",
+          "A whole aesthetic grew around that: a dark UI with red accents, startup sounds, wallpapers, mods, Twitch and Discord in the sidebar. By Q3 2026 GX had 37 million monthly active users, and Opera calls it its highest-ARPU product."
+        ],
+        "f": [
+          "The startup sounds and sonic logo came from sound designer Rubén Rincón and the band Berlinist, BAFTA nominees for the GRIS soundtrack.",
+          "In 2019 releases were called levels, not versions: the first early access build was Level 1.",
+          "The highlight colour could sync to Razer keyboards and mice through Razer Chroma."
+        ]
+      },
+      "ui": {
+        "platform": "windows",
+        "layout": "Dark by default. Tabs on top, address bar below them, a narrow vertical icon sidebar on the left (GX Control, GX Corner, Twitch, Discord, messengers, player). Thin accent lines and glowing highlights in the chosen colour (red out of the box). Light mode exists but is opt-in.",
+        "palette": {"bg": "#121019", "tool": "#1c1925", "accent": "#fa1e4e", "ink": "#e8e6ef"},
+        "newTab": "Speed Dial tiles over a dark animated wallpaper, with gaming shortcuts (Discord, YouTube, Reddit, Twitch) preloaded and a search box on top.",
+        "features": [
+          {"name": "GX Control", "what": "Sidebar panel with RAM and CPU limiter toggles and sliders plus a network limiter. Simulate with local state: a fake RAM gauge driven by open tab count, clamped by the slider; tabs above the cap get a 'throttled' badge."},
+          {"name": "GX Corner", "what": "A page of game deals, free games, a release calendar and gaming news. Simulate as a static local page with a date-sorted release list and a 'free this week' card."},
+          {"name": "Twitch and Discord in the sidebar", "what": "Clicking the sidebar icon opens a narrow web panel next to the page. Simulate with a mock follow list where streamers toggle between live and offline on a timer and fire a toast."},
+          {"name": "Colour and sound theming", "what": "Pick a highlight colour from presets or a full colour picker; the UI accents and a startup sound change. Simulate by writing the colour to a CSS variable stored in localStorage and playing a short WebAudio chime on window open."},
+          {"name": "Video pop-out", "what": "A button over playing videos detaches them into a floating always-on-top player. Simulate by moving a looping video element into a draggable overlay."}
+        ],
+        "refs": ["https://www.opera.com/gx", "https://blogs.opera.com/desktop/2019/06/opera-gx-early-access-lvl1/"]
+      },
+      "sources": [
+        "https://investor.opera.com/news-releases/news-release-details/opera-opens-early-access-worlds-first-gaming-browser-opera-gx/",
+        "https://blogs.opera.com/desktop/2019/06/opera-gx-early-access-lvl1/",
+        "https://investor.opera.com/news-releases/news-release-details/opera-reports-third-quarter-2026-results-top-end-guidance-ranges/",
+        "https://opera.gcs-web.com/static-files/d5229078-a9c5-4c9e-af9d-e5c0a5296c69",
+        "https://www.opera.com/gx",
+        "https://play.google.com/store/apps/details?id=com.opera.gx"
+      ]
+    },
+    {
+      "id": "operaneon", "name": "Opera Neon",
+      "born": "2025-09-30", "died": null, "status": "alive",
+      "engine": "blink", "engineName": "Blink",
+      "parents": [{"id": "opera", "kind": "fork"}, {"id": "chrome", "kind": "engine"}],
+      "maker": "Opera", "makerRu": "Opera",
+      "os": "Windows, macOS", "osRu": "Windows, macOS",
+      "url": "https://www.operaneon.com/",
+      "bracket": 1, "evidence": "Unmeasured: Opera does not break out Neon users. Subscription-only until it opened to everyone on 2025-12-11; since August 2026 the browser is a free download and the agent features cost $19.90 a month.",
+      "evidenceSource": "https://press.opera.com/2025/12/11/opera-opens-public-access-to-opera-neon-its-experimental-agentic-ai-browser/",
+      "ru": {
+        "h": "Браузер Opera, в котором вкладками управляет агент.",
+        "s": [
+          "Первая Opera Neon вышла 12 января 2017 года как концепт: стартовая страница на фоне обоев рабочего стола, вертикальные вкладки справа, которые всплывали и тонули по частоте использования. Часть идей Opera собиралась перенести в обычный браузер.",
+          "В 2025 году Opera вернула имя для совсем другого продукта. 30 сентября 2025 года первые приглашённые получили агентный браузер: задачи (Tasks) собирают вкладки по теме, а Neon Do сам открывает, закрывает и нажимает. С 11 декабря 2025 года подписаться может любой, а с августа 2026 года сам браузер бесплатный: платить 19,90 доллара в месяц нужно только за агентов."
+        ],
+        "f": [
+          "Имя Neon Opera использовала дважды: в 2017 году для концепта и в 2025 году для агентного браузера.",
+          "Neon подключает внешних агентов через MCP и командную строку, то есть браузер становится инструментом для других программ.",
+          "Opera прямо называет Neon полигоном: новые модели и функции появляются здесь раньше, чем в обычных браузерах компании."
+        ]
+      },
+      "en": {
+        "h": "Opera's browser where an agent drives the tabs.",
+        "s": [
+          "The first Opera Neon shipped on 12 January 2017 as a concept: a start page on your desktop wallpaper and vertical tabs on the right that floated up or sank by use. Opera planned to move some of its ideas into regular Opera.",
+          "In 2025 Opera reused the name for a different product. On 30 September 2025 the first invitees got an agentic browser: Tasks group tabs by job and Neon Do opens, closes and clicks for you. Since 11 December 2025 anyone can subscribe, and since August 2026 the browser itself is free: only the agent features cost $19.90 a month."
+        ],
+        "f": [
+          "Opera has used the Neon name twice: for a 2017 concept and for the 2025 agentic browser.",
+          "Neon lets outside agents connect through MCP and a CLI, so the browser becomes a tool other programs can drive.",
+          "Opera describes Neon as a testing ground: new models and features land here before its mainstream browsers."
+        ]
+      },
+      "ui": {
+        "platform": "macos",
+        "layout": "Opera-style window with a left sidebar for messengers and services, tabs grouped inside Tasks, and an agent chat area for Neon Do and Cards. Exact default colours not verified from official screenshots: treat as dark.",
+        "palette": {"bg": "#0e0e12", "tool": "#18181f", "accent": "#7cf7d4", "ink": "#ececf1"},
+        "newTab": "A prompt box for the agent with suggested Cards (reusable prompts) instead of a speed dial; exact default not verified.",
+        "features": [
+          {"name": "Tasks", "what": "Workspaces that hold tabs and the agent's context for one job. Simulate as named groups in local state; switching a Task swaps the visible tab strip."},
+          {"name": "Neon Do", "what": "The agent acts inside the current Task: opens tabs, closes others, clicks. Simulate with a scripted step list that animates a fake cursor over a mock page and logs each step."},
+          {"name": "Cards", "what": "Saved, repeatable prompts. Simulate as editable cards in localStorage that prefill the agent box."},
+          {"name": "Built-in VPN and ad blocker", "what": "Toggles in the address bar. Simulate by hiding elements marked as ads in mock pages and showing a VPN badge."}
+        ],
+        "refs": ["https://www.operaneon.com/", "https://www.operaneon.com/news/opera-ships-the-opera-neon-ai-agentic-browser", "https://blogs.opera.com/desktop/2017/01/opera-neon-concept-browser/"]
+      },
+      "sources": [
+        "https://www.operaneon.com/news/opera-ships-the-opera-neon-ai-agentic-browser",
+        "https://press.opera.com/2025/12/11/opera-opens-public-access-to-opera-neon-its-experimental-agentic-ai-browser/",
+        "https://www.operaneon.com/",
+        "https://blogs.opera.com/desktop/2017/01/opera-neon-concept-browser/",
+        "https://www.theverge.com/news/787707/opera-neon-ai-browser-launch-monthly-cost",
+        "https://techcrunch.com/2025/09/30/opera-launches-its-ai-centric-neon-browser/",
+        "https://www.operaneon.com/faq",
+        "https://www.operaneon.com/news/your-ai-agents-can-use-opera-neon-free-of-charge"
+      ]
+    },
+    {
+      "id": "comet", "name": "Comet", "nameRu": "Comet",
+      "born": "2025-07-09", "died": null, "status": "alive",
+      "engine": "blink", "engineName": "Blink",
+      "parents": [{"id": "chrome", "kind": "fork"}],
+      "maker": "Perplexity AI", "makerRu": "Perplexity AI",
+      "os": "Windows, macOS, Android, iOS", "osRu": "Windows, macOS, Android, iOS",
+      "url": "https://www.perplexity.ai/comet",
+      "bracket": 2, "evidence": "Perplexity publishes no Comet user counts. Google Play shows 1M+ installs for the Android app (Dec 2026); desktop and iOS unmeasured.",
+      "evidenceSource": "https://play.google.com/store/apps/details?id=ai.perplexity.comet",
+      "ru": {
+        "h": "Поисковик Perplexity, который стал браузером.",
+        "s": [
+          "Perplexity выпустила Comet для Windows и macOS 9 июля 2025 года. Сначала он был доступен только подписчикам самого дорогого тарифа, а в октябре 2025 года стал бесплатным для всех. Потом появились версии для Android (ноябрь 2025) и iPhone (март 2026).",
+          "Внутри обычный Chromium с расширениями Chrome, но поиск по умолчанию идёт через Perplexity, а справа живёт ассистент. Он читает открытую страницу, сравнивает вкладки, пишет письма и может сам пройти по сайту, чтобы что-то заказать."
+        ],
+        "f": [
+          "Осенью 2025 года исследователи LayerX показали атаку CometJacking: одна ссылка заставляла ассистента выдать личные данные.",
+          "Comet поддерживает все расширения Chrome и импортирует настройки в один клик.",
+          "У Comet есть корпоративная версия с журналом каждого шага агента и запретом доменов."
+        ]
+      },
+      "en": {
+        "h": "Perplexity's search engine, turned into a browser.",
+        "s": [
+          "Perplexity released Comet for Windows and macOS on 9 July 2025. At first only subscribers on its most expensive tier could use it; in October 2025 it became free for everyone. Android followed in November 2025 and iPhone in March 2026.",
+          "Underneath it is ordinary Chromium with Chrome extensions, but search defaults to Perplexity and an assistant lives on the right. It reads the open page, compares tabs, drafts emails and can walk through a site on its own to buy something."
+        ],
+        "f": [
+          "In autumn 2025 LayerX researchers showed CometJacking: a single link could make the assistant leak personal data.",
+          "Comet runs all Chrome extensions and imports settings in one click.",
+          "There is an enterprise edition that logs every agent step and can block domains."
+        ]
+      },
+      "ui": {
+        "platform": "macos",
+        "layout": "Chromium window with horizontal tabs and an Assistant side panel docked on the right next to the page (as in the official screenshot). Default theme and exact colours not verified: palette is an approximation.",
+        "palette": {"bg": "#fbfaf7", "tool": "#f1efe9", "accent": "#20808d", "ink": "#13343b"},
+        "newTab": "A Perplexity search box that answers with cited sources (Perplexity is the default engine); exact layout not verified.",
+        "features": [
+          {"name": "Assistant side panel", "what": "Ask about the current page or all open tabs; answers cite the tabs. Simulate by indexing mock page text in memory and returning canned, source-linked summaries."},
+          {"name": "Agent tasks", "what": "Tell the assistant to do something (fill a form, add to cart) and it clicks through the page. Simulate with scripted DOM actions on a local mock shop page, step by step with a stop button."},
+          {"name": "Perplexity search in the omnibox", "what": "Typing a question gives an answer page with sources instead of ten links. Simulate with a few canned answer pages keyed by query keywords."},
+          {"name": "Tab summarise and compare", "what": "One click summarises a page or builds a comparison table across tabs. Simulate from structured mock data stored per tab."}
+        ],
+        "refs": ["https://www.perplexity.ai/comet", "https://en.wikipedia.org/wiki/Comet_(browser)"]
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Comet_(browser)",
+        "https://www.perplexity.ai/comet",
+        "https://play.google.com/store/apps/details?id=ai.perplexity.comet",
+        "https://www.aioptimist.org/p/if-a-human-can-see-it-so-can-an-ai-agent"
+      ]
+    },
+    {
+      "id": "atlas", "name": "ChatGPT Atlas",
+      "born": "2025-10-21", "died": "2026-08-09", "status": "dead",
+      "engine": "blink", "engineName": "Blink",
+      "parents": [{"id": "chrome", "kind": "fork"}],
+      "maker": "OpenAI", "makerRu": "OpenAI",
+      "os": "macOS", "osRu": "macOS",
+      "url": "https://openai.com/index/introducing-chatgpt-atlas/",
+      "bracket": 1, "evidence": "Unmeasured: OpenAI never published Atlas user counts; macOS only; retired on 2026-08-09.",
+      "evidenceSource": "https://help.openai.com/en/articles/20001371-chatgpt-atlas-retirement",
+      "ru": {
+        "h": "Браузер с ChatGPT внутри, проживший меньше года.",
+        "s": [
+          "OpenAI выпустила Atlas 21 октября 2025 года, только для macOS. Справа на каждой странице был ChatGPT, который видел страницу, помнил прошлые сайты (если включить «память браузера») и в платных тарифах мог сам ходить по сайтам в режиме агента.",
+          "9 июля 2026 года OpenAI объявила, что закрывает Atlas: его функции переехали в настольное приложение ChatGPT и в расширение для Chrome. 9 августа 2026 года Atlas перестал работать. Браузер стал функцией, а не отдельным продуктом."
+        ],
+        "f": [
+          "Анил Дэш назвал Atlas «анти-веб-браузером»: по запросу «Taylor Swift» тот не показал ни одной ссылки на её сайт.",
+          "В ноябре 2025 года в Atlas появились вертикальные вкладки, в январе 2026 года группы вкладок.",
+          "Обещанные версии для Windows, iOS и Android так и не вышли."
+        ]
+      },
+      "en": {
+        "h": "A browser with ChatGPT inside that lived less than a year.",
+        "s": [
+          "OpenAI released Atlas on 21 October 2025, for macOS only. ChatGPT sat on the right of every page, could see it, could remember earlier sites if you turned on browser memories, and on paid plans could browse on its own in agent mode.",
+          "On 9 July 2026 OpenAI said it would sunset Atlas and move its features into the ChatGPT desktop app and a Chrome extension. Atlas stopped working on 9 August 2026. The browser became a feature, not a product."
+        ],
+        "f": [
+          "Anil Dash called Atlas an 'anti-web browser': a search for Taylor Swift showed no link to her own website.",
+          "Vertical tabs arrived in November 2025 and tab groups in January 2026.",
+          "The promised Windows, iOS and Android versions never shipped."
+        ]
+      },
+      "ui": {
+        "platform": "macos",
+        "layout": "Native-feeling macOS window with horizontal tabs (optional vertical tabs from Nov 2025), an 'Ask ChatGPT' button in the toolbar that opens a ChatGPT sidebar on the right, and a blue-highlighted UI when agent mode takes over. Light by default.",
+        "palette": {"bg": "#ffffff", "tool": "#f4f4f5", "accent": "#0a84ff", "ink": "#0d0d0d"},
+        "newTab": "A ChatGPT prompt box: typing gives a ChatGPT answer; from Jan 2026 an Auto mode switched between ChatGPT answers and Google results.",
+        "features": [
+          {"name": "Ask ChatGPT sidebar", "what": "Chat about the current page. Simulate with a sidebar that quotes the mock page text back and keeps the chat in localStorage per URL."},
+          {"name": "Agent mode", "what": "ChatGPT gets a cursor and the window glows blue while it works. Simulate with a scripted cursor animation over a local mock booking page and a stop button."},
+          {"name": "Cursor chat", "what": "Select text in a field and ask ChatGPT to rewrite it in place. Simulate with a small popover that swaps the selection for canned rewrites."},
+          {"name": "Browser memories", "what": "Optional memory of visited sites, viewable and deletable in settings. Simulate as a list built from local history with per-item delete and a visibility toggle in the address bar."},
+          {"name": "Retirement notice", "what": "For the post-August 2026 state show a retirement page with export instructions, as OpenAI's help centre describes."}
+        ],
+        "refs": ["https://openai.com/index/introducing-chatgpt-atlas/", "https://help.openai.com/en/articles/20001371-chatgpt-atlas-retirement"]
+      },
+      "sources": [
+        "https://openai.com/index/introducing-chatgpt-atlas/",
+        "https://en.wikipedia.org/wiki/ChatGPT_Atlas",
+        "https://www.theverge.com/ai-artificial-intelligence/963654/openai-chatgpt-atlas-ai-browser-shut-down-sunset",
+        "https://9to5mac.com/2026/07/09/openai-is-discontinuing-chatgpt-atlas-its-standalone-desktop-browser/",
+        "https://www.theregister.com/ai-and-ml/2026/07/10/openais-atlas-browser-doesnt-make-it-to-its-first-birthday/5269818",
+        "https://help.openai.com/en/articles/20001371-chatgpt-atlas-retirement"
+      ]
+    },
+    {
+      "id": "helium", "name": "Helium",
+      "born": "2025-05-04", "died": null, "status": "alive",
+      "engine": "blink", "engineName": "Blink",
+      "parents": [{"id": "ungoogled", "kind": "fork"}],
+      "maker": "imput", "makerRu": "imput",
+      "os": "Windows, macOS, Linux", "osRu": "Windows, macOS, Linux",
+      "url": "https://helium.computer/",
+      "bracket": 1, "evidence": "Users unmeasured. GitHub: 23,924 stars on imputnet/helium; about 4.4 million release-asset downloads across the macOS, Windows and Linux repos (includes updates).",
+      "evidenceSource": "https://github.com/imputnet/helium",
+      "ru": {
+        "h": "Chromium без Google от авторов загрузчика cobalt.",
+        "s": [
+          "Helium делает imput, крошечная команда, известная по загрузчику видео cobalt. Разработка началась в феврале 2025 года, первые тестовые сборки появились на GitHub 4 мая 2025 года, а публичная бета вышла в сентябре 2025 года.",
+          "Основа: ungoogled-chromium, из которого вырезано всё, что ходит к Google. Сверху imput добавила свой uBlock Origin, вертикальные вкладки, разделённый экран и !bang-команды, которые обрабатываются прямо в браузере. Обещание звучит так: при первом запуске Helium не делает ни одного сетевого запроса."
+        ],
+        "f": [
+          "Даже запросы к Chrome Web Store идут через прокси Helium, чтобы Google не видел, кто ставит расширения.",
+          "Widevine для Netflix не стоит по умолчанию: Helium предлагает поставить его, когда сайт впервые попросит.",
+          "Все серверные части Helium открыты, вплоть до плейбуков Ansible, и их можно поднять у себя."
+        ]
+      },
+      "en": {
+        "h": "Chromium without Google, from the makers of cobalt.",
+        "s": [
+          "Helium is made by imput, a tiny team known for the cobalt media downloader. Work started in February 2025, the first test builds appeared on GitHub on 4 May 2025, and the public beta followed in September 2025.",
+          "It is built on ungoogled-chromium, which strips everything that talks to Google. On top imput added its own uBlock Origin build, vertical tabs, split view and !bang shortcuts that resolve locally. The promise: Helium makes zero network requests on first launch."
+        ],
+        "f": [
+          "Even Chrome Web Store requests go through a Helium proxy, so Google cannot see who installs which extension.",
+          "Widevine for Netflix is not preinstalled: Helium offers to fetch it the first time a site asks.",
+          "All Helium services are open source down to the Ansible playbooks and can be self-hosted."
+        ]
+      },
+      "ui": {
+        "platform": "macos",
+        "layout": "Compact Chromium window: one slim row with tabs and a small address field, minimal buttons, no Google services. Four layout options including vertical tabs and a frameless mode. Follows the system light or dark theme.",
+        "palette": {"bg": "#1b1b1d", "tool": "#242427", "accent": "#8ab4f8", "ink": "#e6e6e9"},
+        "newTab": "A plain, nearly empty page with a search field; no feed, no sponsored tiles.",
+        "features": [
+          {"name": "!bangs", "what": "Typing '!w browser' jumps straight to Wikipedia search without a results page. Simulate with a local bang table mapping prefixes to URL templates."},
+          {"name": "Built-in uBlock Origin", "what": "Ads and cookie banners vanish by default; a toolbar counter shows blocked items. Simulate by filtering elements with ad classes in mock pages and counting them."},
+          {"name": "Layouts and frameless mode", "what": "Switch between horizontal, vertical and compact tab layouts or hide all chrome. Simulate with a layout setting in localStorage that rearranges the window CSS grid."},
+          {"name": "Split view", "what": "Two tabs side by side in one window. Simulate with a draggable divider between two mock pages."},
+          {"name": "Consent prompts", "what": "Any request to Helium services (updates, filter lists) needs a yes first. Simulate with a first-run dialog where every service starts off."}
+        ],
+        "refs": ["https://helium.computer/", "https://github.com/imputnet/helium"]
+      },
+      "sources": [
+        "https://helium.computer/",
+        "https://github.com/imputnet/helium",
+        "https://en.wikipedia.org/wiki/Helium_(web_browser)",
+        "https://privacygear.nl/en/reviews/helium-browser-review/",
+        "https://github.com/imputnet/helium-macos/releases"
+      ]
+    },
+    {
+      "id": "ungoogled", "name": "ungoogled-chromium",
+      "born": "2015", "died": null, "status": "alive",
+      "engine": "blink", "engineName": "Blink",
+      "parents": [{"id": "chrome", "kind": "fork"}],
+      "maker": "Eloston and the ungoogled-software community", "makerRu": "Eloston и сообщество ungoogled-software",
+      "os": "Linux, Windows, macOS", "osRu": "Linux, Windows, macOS",
+      "url": "https://github.com/ungoogled-software/ungoogled-chromium",
+      "bracket": 1, "evidence": "Users unmeasured. GitHub: 28,520 stars; Flathub: about 1.29 million installs (Linux only).",
+      "evidenceSource": "https://github.com/ungoogled-software/ungoogled-chromium",
+      "ru": {
+        "h": "Chromium, из которого вынули всё, что связано с Google.",
+        "s": [
+          "Проект начал в 2015 году энтузиаст под ником Eloston. Это не отдельный браузер с дизайном, а набор патчей: при сборке Chromium они отключают обращения к Google, подменяют его домены несуществующими и вычищают двоичные блобы.",
+          "С 2019 года Eloston почти отошёл от дел, а в 2022 году репозиторий переехал в организацию ungoogled-software. Сборки делают разные люди под разные системы, а на базе проекта выросли другие браузеры, например Helium."
+        ],
+        "f": [
+          "Safe Browsing от Google тоже отключён, поэтому защиту от фишинга нужно настраивать самому.",
+          "Чтобы ставить расширения из Chrome Web Store, нужно отдельное расширение chromium-web-store.",
+          "Проект добавляет десятки флагов chrome://flags, которых нет в обычном Chromium."
+        ]
+      },
+      "en": {
+        "h": "Chromium with everything Google taken out.",
+        "s": [
+          "A hobbyist called Eloston started the project in 2015. It is less a designed browser than a patch set: applied at build time, it disables calls to Google, swaps Google domains for non-existent ones and removes binary blobs.",
+          "Eloston stepped back from 2019, and in 2022 the repository moved to the ungoogled-software organisation. Different people produce builds for different systems, and other browsers such as Helium grew out of it."
+        ],
+        "f": [
+          "Google Safe Browsing is disabled too, so phishing protection is up to you.",
+          "Installing from the Chrome Web Store needs a helper extension called chromium-web-store.",
+          "It adds dozens of chrome://flags switches that stock Chromium lacks."
+        ]
+      },
+      "ui": {
+        "platform": "linux",
+        "layout": "Looks like plain Chromium: tabs on top, grey toolbar, no Google account button and no sign-in prompts. Light by default, follows the system theme.",
+        "palette": {"bg": "#ffffff", "tool": "#dee1e6", "accent": "#1a73e8", "ink": "#202124"},
+        "newTab": "Chromium's plain new tab page with Google services removed; exact default search engine depends on the build (not verified).",
+        "features": [
+          {"name": "No Google requests", "what": "Address-bar suggestions, Safe Browsing and sign-in are gone. Simulate with a network log panel that stays empty while browsing mock pages."},
+          {"name": "Extra flags", "what": "chrome://flags lists project-specific switches (for example extension MIME handling). Simulate a flags page whose toggles change simulated behaviour."},
+          {"name": "Manual extension install", "what": "The Web Store button is missing; you drag a .crx file in or use chromium-web-store. Simulate with a drop zone that adds an extension icon."},
+          {"name": "Dead Google domains", "what": "Google web domains are replaced with non-existent ones and internal requests to them are blocked. Simulate by making any google.* link in mock pages end on a blocked-request error page."}
+        ],
+        "refs": ["https://github.com/ungoogled-software/ungoogled-chromium", "https://en.wikipedia.org/wiki/Ungoogled-chromium"]
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Ungoogled-chromium",
+        "https://github.com/ungoogled-software/ungoogled-chromium",
+        "https://github.com/ungoogled-software/ungoogled-chromium/releases",
+        "https://flathub.org/api/v2/stats/io.github.ungoogled_software.ungoogled_chromium"
+      ]
+    },
+    {
+      "id": "cromite", "name": "Cromite",
+      "born": "2023-07-21", "died": null, "status": "alive",
+      "engine": "blink", "engineName": "Blink",
+      "parents": [{"id": "chrome", "kind": "fork"}],
+      "maker": "uazo", "makerRu": "uazo",
+      "os": "Android, Windows, Linux", "osRu": "Android, Windows, Linux",
+      "url": "https://www.cromite.org/",
+      "bracket": 1, "evidence": "Users unmeasured; not on Google Play. GitHub: 8,641 stars and about 4.2 million release-asset downloads (includes updates).",
+      "evidenceSource": "https://github.com/uazo/cromite",
+      "ru": {
+        "h": "Наследник Bromite: Chromium для Android со своим блокировщиком.",
+        "s": [
+          "Bromite был любимым приватным Chromium для Android, пока его автор не пропал: последняя версия вышла в декабре 2022 года. Второй по вкладу разработчик, uazo, продолжил работу и в июле 2023 года выпустил первые сборки под новым именем Cromite.",
+          "Cromite режет функции, которые могут служить для слежки, встраивает блокировщик рекламы и даёт пользователю самому решать, что включать обратно. Сборки есть для Android, Windows и Linux, а обновляется он через собственный репозиторий F-Droid."
+        ],
+        "f": [
+          "В README прямо написано: для журналистов и жителей несвободных стран Cromite не подходит, им нужен Tor Browser.",
+          "Кроме браузера проект собирает System WebView, то есть движок для чужих приложений на Android.",
+          "Имя Cromite заменило Bromite, но в GitHub-репозитории всё ещё видно 656 коммитов исходного автора Bromite."
+        ]
+      },
+      "en": {
+        "h": "Bromite's heir: Chromium for Android with its own blocker.",
+        "s": [
+          "Bromite was the favourite private Chromium for Android until its maintainer went silent: the last release came in December 2022. The second-largest contributor, uazo, carried on and in July 2023 shipped the first builds under a new name, Cromite.",
+          "Cromite cuts features that can be used for tracking, ships a built-in ad blocker and lets users decide what to turn back on. Builds exist for Android, Windows and Linux, with updates through its own F-Droid repository."
+        ],
+        "f": [
+          "Its README says plainly that it is not for journalists or people in unfree countries; they should use Tor Browser.",
+          "Besides the browser it builds a System WebView, the engine other Android apps use.",
+          "The name changed, but the repo still carries 656 commits by Bromite's original author."
+        ]
+      },
+      "ui": {
+        "platform": "android",
+        "layout": "Chromium for Android layout: address bar at the top with a tab-count button and menu, bottom toolbar optional. Dark theme for UI and web pages available; default follows the system.",
+        "palette": {"bg": "#202124", "tool": "#2d2e31", "accent": "#4a8cf7", "ink": "#e8eaed"},
+        "newTab": "A minimal Chromium mobile new tab with search field and most-visited tiles, no Google feed.",
+        "features": [
+          {"name": "Built-in ad blocking with custom lists", "what": "Ads are filtered by default and you can add filter list URLs. Simulate with a settings screen holding list URLs and a counter on mock pages."},
+          {"name": "Per-site privacy toggles", "what": "JavaScript, cookies and other permissions can be switched per site from the menu. Simulate with a per-host settings map in localStorage that changes how mock pages render."},
+          {"name": "Anti-fingerprinting", "what": "Canvas and other APIs return noised values. Simulate a fingerprint test page whose hash changes between sessions."},
+          {"name": "Incognito-first options", "what": "Options to always open in incognito and to clear data on exit. Simulate with a toggle that wipes local history on window close."}
+        ],
+        "refs": ["https://github.com/uazo/cromite", "https://www.cromite.org/"]
+      },
+      "sources": [
+        "https://github.com/uazo/cromite",
+        "https://discuss.privacyguides.net/t/cromite-bromite-fork/13274",
+        "https://nathan-hansen.com/posts/what-happened-to-bromite/",
+        "https://github.com/uazo/cromite/releases"
+      ]
+    },
+    {
+      "id": "supermium", "name": "Supermium",
+      "born": "2023-05-09", "died": null, "status": "alive",
+      "engine": "blink", "engineName": "Blink",
+      "parents": [{"id": "chrome", "kind": "fork"}],
+      "maker": "Shane Fournier (win32ss)", "makerRu": "Шейн Фурнье (win32ss)",
+      "os": "Windows XP SP3 and later", "osRu": "Windows XP SP3 и новее",
+      "url": "https://www.supermium.net/",
+      "bracket": 1, "evidence": "Users unmeasured. GitHub: 4,974 stars and about 1.8 million release-asset downloads.",
+      "evidenceSource": "https://github.com/win32ss/supermium",
+      "ru": {
+        "h": "Свежий Chromium для Windows XP.",
+        "s": [
+          "В феврале 2023 года Chrome 110 перестал поддерживать Windows 7 и 8, и они остались на версии 109. Через три месяца, 9 мая 2023 года, Шейн Фурнье выпустил первую сборку Supermium на Chromium 115. Сначала целью была Windows 7, потом он пошёл вниз по списку.",
+          "С версии 119 браузер работает на Vista без дополнительных библиотек, с версии 121 на Windows XP. Supermium возвращает и старый вид: прозрачные заголовки Aero Glass, трапециевидные вкладки, шрифты через GDI. И он сохраняет Manifest V2, так что полный uBlock Origin продолжает работать."
+        ],
+        "f": [
+          "Сайт проекта открывается даже в Internet Explorer 9 и Firefox 3.5.",
+          "Минимальные требования: процессор с SSE2 и 768 МБ памяти.",
+          "Журналисты The Register запускали его на ноутбуке с Windows XP x64, и Gmail с Facebook работали."
+        ]
+      },
+      "en": {
+        "h": "A current Chromium for Windows XP.",
+        "s": [
+          "Chrome 110 dropped Windows 7 and 8 in February 2023, leaving them on version 109. Three months later, on 9 May 2023, Shane Fournier released the first Supermium build on Chromium 115. Windows 7 came first, then he worked his way down.",
+          "From version 119 it runs on Vista without extra libraries, from 121 on Windows XP. Supermium also brings back the old look: Aero Glass title bars, trapezoid tabs, GDI font rendering. And it keeps Manifest V2, so full uBlock Origin still works."
+        ],
+        "f": [
+          "The project website works in Internet Explorer 9 and Firefox 3.5.",
+          "Minimum requirements: an SSE2 CPU and 768 MB of RAM.",
+          "The Register ran it on a Windows XP x64 laptop and found Gmail and Facebook usable."
+        ]
+      },
+      "ui": {
+        "platform": "windows",
+        "layout": "Chrome-like window wearing a Windows 7 Aero Glass title bar (translucent blue frame), tabs on top, standard Chromium toolbar. Options for trapezoid, transparent or outlined tabs and a forced dark UI via flags.",
+        "palette": {"bg": "#ffffff", "tool": "#d6e4f5", "accent": "#3a7bd5", "ink": "#1b1b1b"},
+        "newTab": "Standard Chromium new tab page with search box and shortcut tiles.",
+        "features": [
+          {"name": "Aero Glass frame", "what": "Translucent title bar like Windows 7. Simulate with a blurred gradient title bar and a toggle to the flat XP-style theme (#force-xp-theme)."},
+          {"name": "Tab shape options", "what": "Trapezoid, transparent or outlined tabs. Simulate with a setting that swaps tab CSS (clip-path for trapezoids)."},
+          {"name": "Manifest V2 extensions", "what": "Classic uBlock Origin still loads. Simulate an extensions page where MV2 items show as enabled rather than 'no longer supported'."},
+          {"name": "Legacy OS badge", "what": "About page shows the detected Windows version, including XP. Simulate a chrome://version page that reports Windows XP SP3."}
+        ],
+        "refs": ["https://www.supermium.net/", "https://github.com/win32ss/supermium"]
+      },
+      "sources": [
+        "https://www.supermium.net/",
+        "https://github.com/win32ss/supermium",
+        "https://github.com/win32ss/supermium/releases/tag/v115",
+        "https://en.wikipedia.org/wiki/Supermium",
+        "https://win32subsystem.live/supermium/about/",
+        "https://www.theregister.com/software/2024/03/06/supermium-drags-google-chrome-back-in-time-to-windows-xp/450239"
+      ]
+    },
+    {
+      "id": "whale", "name": "Naver Whale", "nameRu": "Naver Whale (Вейл)",
+      "born": "2017-10-16", "died": null, "status": "alive",
+      "engine": "blink", "engineName": "Blink",
+      "parents": [{"id": "chrome", "kind": "fork"}],
+      "maker": "Naver", "makerRu": "Naver",
+      "os": "Windows, macOS, Linux, Android, iOS", "osRu": "Windows, macOS, Linux, Android, iOS",
+      "url": "https://whale.naver.com/en/",
+      "bracket": 2, "evidence": "StatCounter South Korea, all platforms, Nov 2026: 7.02%, fifth after Chrome, Safari, Samsung and Edge. WiseApp counted 1.2 million Korean smartphone users of the Whale app in Sep 2025. Proxy for Korea's roughly 50 million people online: a few million.",
+      "evidenceSource": "https://gs.statcounter.com/browser-market-share/all/south-korea",
+      "ru": {
+        "h": "Корейский ответ Chrome с переводчиком и двумя вкладками в одном окне.",
+        "s": [
+          "Naver, главный поисковик Южной Кореи, показал Whale на бета-тесте в декабре 2016 года и выпустил 16 октября 2017 года. Браузер вшил в себя сервисы компании: переводчик Papago, быстрый поиск Naver по выделенному слову, боковую панель с мобильными версиями сайтов.",
+          "В апреле 2021 года Naver пообещала за три года обогнать глобальных конкурентов в Корее. В 2026 году у Whale около 7-8% корейского трафика по StatCounter, и он пятый. Зато у него есть то, чего нет у Chrome: встроенная видеосвязь Whale ON."
+        ],
+        "f": [
+          "Режим Dual tab открывает ссылку из левой половины окна в правой, так удобно листать новости и поиск.",
+          "Видеоконференции Whale ON вмещают до 500 человек без ограничения по времени.",
+          "У Whale свой магазин расширений, Whale Store."
+        ]
+      },
+      "en": {
+        "h": "Korea's answer to Chrome, with a translator and two tabs in one window.",
+        "s": [
+          "Naver, South Korea's main search engine, showed Whale in beta in December 2016 and released it on 16 October 2017. The browser wires in the company's services: the Papago translator, Naver quick search on any selected word, a sidebar with mobile versions of sites.",
+          "In April 2021 Naver promised to overtake the global browsers in Korea within three years. In 2026 Whale has about 7-8% of Korean traffic on StatCounter and ranks fifth. It does have something Chrome lacks: built-in Whale ON video calls."
+        ],
+        "f": [
+          "Dual tab opens links clicked in the left half of the window in the right half, handy for news and search results.",
+          "Whale ON video meetings take up to 500 people with no time limit.",
+          "Whale has its own extension store, Whale Store."
+        ]
+      },
+      "ui": {
+        "platform": "windows",
+        "layout": "Chromium-style tabs on top and an address bar with Papago translate button; a sidebar on the right edge (can move left) with Naver services, Papago, quick search and user-added mobile pages. Light theme by default with blue-teal accents.",
+        "palette": {"bg": "#ffffff", "tool": "#f3f5f8", "accent": "#00b8f0", "ink": "#1e1e23"},
+        "newTab": "Date and time over a photo background, a Naver search box, weather and your most visited sites.",
+        "features": [
+          {"name": "Dual tab", "what": "Split the window; links clicked on the left open on the right while linked. Simulate with two mock panes and a 'link' toggle that routes left-pane clicks to the right pane."},
+          {"name": "Sidebar with mobile pages", "what": "Open small mobile versions of sites, a calculator or Papago next to the page. Simulate with a 360px panel loading local mobile mockups, pin/unpin state in localStorage."},
+          {"name": "Papago translate", "what": "One click translates the page; double-click a foreign word for a pop-up definition. Simulate with a word-level dictionary over mock text."},
+          {"name": "Quick search", "what": "Drag-select text to see Naver results in a pop-up. Simulate with a popover showing canned results for selected words."}
+        ],
+        "refs": ["https://whale.naver.com/en/", "https://help.whale.naver.com/en/desktop/dualtab/", "https://help.whale.naver.com/en/desktop/sidebar/"]
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Naver_Whale",
+        "https://www.dongascience.com/en/news/15155",
+        "https://help.whale.naver.com/en/desktop/dualtab/",
+        "https://help.whale.naver.com/en/desktop/sidebar/",
+        "https://www.newsis.com/view/NISX20261001_0003811603",
+        "https://biz.chosun.com/it-science/ict/2025/10/28/V2IDPHZR3NHE5IKGSRH32YRKMM/",
+        "https://gs.statcounter.com/browser-market-share/all/south-korea"
+      ]
+    },
+    {
+      "id": "coccoc", "name": "Cốc Cốc", "nameRu": "Кок Кок (Cốc Cốc)",
+      "born": "2013-05-14", "died": null, "status": "alive",
+      "engine": "blink", "engineName": "Blink",
+      "parents": [{"id": "chrome", "kind": "fork"}],
+      "maker": "Coc Coc Company", "makerRu": "Coc Coc Company",
+      "os": "Windows, macOS, Android, iOS", "osRu": "Windows, macOS, Android, iOS",
+      "url": "https://coccoc.com/en",
+      "bracket": 3, "evidence": "Vendor: 30.5 million monthly users across the platform (25.7M PC, 4.8M mobile, data as of Jul 2025). StatCounter Vietnam Nov 2026: 3.89%, third after Chrome and Safari.",
+      "evidenceSource": "https://qc-landing-static.coccoc.com/2021/05/VIET-Credential-2026-Full.pdf",
+      "ru": {
+        "h": "Вьетнамский браузер, который сам расставляет тоны.",
+        "s": [
+          "Cốc Cốc основал в 2008 году Виктор Лавренко, бывший технический директор Mail.ru и создатель поисковика Nigma, вместе с вьетнамскими сооснователями. Браузер вышел 14 мая 2013 года под именем Cờ Rôm+, то есть «Хром плюс», а 2 апреля 2014 года получил общее имя с поисковиком.",
+          "Он берёт тем, что нужно именно во Вьетнаме: расставляет диакритику в тексте без тонов, переводит английские слова по двойному клику и скачивает видео с сайтов. В 2017 году у него было больше 22 миллионов пользователей, и он стал вторым браузером страны после Chrome."
+        ],
+        "f": [
+          "Название значит «тук-тук», как стук в дверь.",
+          "На пике, в августе 2017 года, у Cốc Cốc было 32,5% вьетнамского десктопного рынка по StatCounter.",
+          "Через два месяца после выхода во Вьетнаме им пользовалось больше людей, чем Opera, Safari и Internet Explorer."
+        ]
+      },
+      "en": {
+        "h": "The Vietnamese browser that adds the tone marks for you.",
+        "s": [
+          "Cốc Cốc was founded in 2008 by Victor Lavrenko, former CTO of Mail.ru and creator of the Nigma search engine, with Vietnamese co-founders. The browser shipped on 14 May 2013 as Cờ Rôm+, literally 'Chrome plus', and took the company's name on 2 April 2014.",
+          "It wins on things that matter in Vietnam: it restores diacritics in toneless text, translates English words on double-click and downloads video from sites. By 2017 it had over 22 million users and was the country's second browser after Chrome."
+        ],
+        "f": [
+          "The name means 'knock knock'.",
+          "At its peak in August 2017 it had 32.5% of Vietnam's desktop market on StatCounter.",
+          "Two months after launch it had more users in Vietnam than Opera, Safari and Internet Explorer."
+        ]
+      },
+      "ui": {
+        "platform": "windows",
+        "layout": "Chromium layout with tabs on top and a green Cốc Cốc accent; a media download button appears in the address bar when a video is detected; optional sidebar. Light by default.",
+        "palette": {"bg": "#ffffff", "tool": "#f1f3f4", "accent": "#00b14f", "ink": "#202124"},
+        "newTab": "Cốc Cốc search box, shortcut tiles and a news feed below, on a light background.",
+        "features": [
+          {"name": "Media download", "what": "A download button in the address bar when a page has video or audio, with quality options. Simulate with a mock video page; clicking saves a fake file to a downloads list in localStorage."},
+          {"name": "Vietnamese tone restoration", "what": "Type Vietnamese without tone marks and get suggestions with diacritics. Simulate with a small lookup table for common words in a text field."},
+          {"name": "Embedded dictionary", "what": "Double-click an English word for meaning and pronunciation. Simulate with a popover from a local word list."},
+          {"name": "Ad blocker and PiP", "what": "Built-in ad blocking and a pin-video mode that floats video over other tabs. Simulate by hiding ad blocks and moving a video into a floating overlay."}
+        ],
+        "refs": ["https://coccoc.com/en", "https://coccoc.com/about-us"]
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/C%E1%BB%91c_C%E1%BB%91c",
+        "https://coccoc.com/en",
+        "https://coccoc.com/about-us",
+        "https://qc-landing-static.coccoc.com/2021/05/VIET-Credential-2026-Full.pdf",
+        "https://gs.statcounter.com/browser-market-share/all/viet-nam"
+      ]
+    },
+    {
+      "id": "qqbrowser", "name": "QQ Browser", "nameRu": "QQ Browser",
+      "born": "2012-11-29", "died": null, "status": "alive",
+      "engine": "blink", "engineName": "Blink (plus Trident compatibility mode on Windows)",
+      "parents": [{"id": "chrome", "kind": "fork"}, {"id": "ie", "kind": "engine"}],
+      "maker": "Tencent", "makerRu": "Tencent",
+      "os": "Windows, macOS, Android, iOS", "osRu": "Windows, macOS, Android, iOS",
+      "url": "https://browser.qq.com/",
+      "bracket": 4, "evidence": "Tencent: over 430 million monthly active users as of January 2025 (Yicai). StatCounter China Nov 2026: 4.48%.",
+      "evidenceSource": "https://www.yicaiglobal.com/news/tencent-moves-qq-browser-ima-other-key-products-to-cloud-unit-in-ai-push",
+      "ru": {
+        "h": "Браузер Tencent на два движка и 400 миллионов человек.",
+        "s": [
+          "История начинается в ноябре 2000 года, когда Tencent положила Tencent Explorer в комплект с мессенджером OICQ, будущим QQ. Потом был Tencent Traveler, а в 2010 году QQ Browser 5 получил сразу два движка: WebKit для современных сайтов и Trident от Internet Explorer для банков и госпорталов.",
+          "Сегодня это один из крупнейших браузеров Китая: в январе 2025 года у него было больше 430 миллионов активных пользователей в месяц. В мае 2025 года Tencent превратила его в ИИ-браузер с помощником QBot на моделях Hunyuan и DeepSeek, а потом перенесла ИИ в боковую панель Yuanbao."
+        ],
+        "f": [
+          "В первой версии Tencent Explorer была функция «кто здесь со мной»: пользователи OICQ на одной странице могли переписываться.",
+          "Кнопка «переключить ядро» в адресной строке до сих пор открывает старые сайты в режиме совместимости с IE.",
+          "Вертикальная «рабочая панель» переносит вкладки влево и группирует их по доменам."
+        ]
+      },
+      "en": {
+        "h": "Tencent's two-engine browser for 400-plus million people.",
+        "s": [
+          "The story starts in November 2000, when Tencent bundled Tencent Explorer with its OICQ messenger, later QQ. Then came Tencent Traveler, and in 2010 QQ Browser 5 shipped two engines at once: WebKit for modern sites and Internet Explorer's Trident for banks and government portals.",
+          "Today it is one of China's largest browsers: over 430 million monthly active users in January 2025. In May 2025 Tencent turned it into an AI browser with the QBot assistant on Hunyuan and DeepSeek models, later moved into a Yuanbao sidebar."
+        ],
+        "f": [
+          "The first Tencent Explorer had a 'who is with me' feature that let OICQ users on the same page chat with each other.",
+          "A 'switch core' button in the address bar still reopens legacy sites in IE compatibility mode.",
+          "A vertical 'workbench' moves tabs to the left and groups them by domain."
+        ]
+      },
+      "ui": {
+        "platform": "windows",
+        "layout": "Tabs on top with a blue QQ accent, address bar with a core-switch (lightning or 'e') icon on the right, an AI assistant sidebar on the right and an optional vertical tab workbench on the left. Light by default.",
+        "palette": {"bg": "#ffffff", "tool": "#f2f5fa", "accent": "#1e6fff", "ink": "#1f2329"},
+        "newTab": "A search box (Yuanbao or Sogou search), site navigation grid and a content feed.",
+        "features": [
+          {"name": "Core switch", "what": "Click the icon in the address bar to reload a page in IE compatibility mode. Simulate by swapping the mock page to a 'legacy' stylesheet with table layout and a banner 'Compatibility mode'."},
+          {"name": "Vertical workbench", "what": "Tabs move to a left sidebar and auto-group by domain. Simulate by grouping open mock tabs by host in local state."},
+          {"name": "Yuanbao AI sidebar", "what": "Summaries, translation and file tools beside the page. Simulate with canned summaries of mock pages."},
+          {"name": "File toolbox", "what": "Open and convert PDF, Word, Excel inside the browser. Simulate with a viewer for one sample PDF and a fake 'convert' progress bar."}
+        ],
+        "refs": ["https://liulanqi.qq.com/", "https://browser.qq.com/mobile/subject_list?scene=3"]
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/QQ_Browser",
+        "https://www.yicaiglobal.com/news/tencent-moves-qq-browser-ima-other-key-products-to-cloud-unit-in-ai-push",
+        "https://www.21jingji.com/article/20250523/herald/cd916d962db125c64d176bdd7672657c.html",
+        "https://liulanqi.qq.com/",
+        "https://browser.qq.com/mobile/subject_list?scene=3",
+        "https://gs.statcounter.com/browser-market-share/all/china"
+      ]
+    },
+    {
+      "id": "se360", "name": "360 Secure Browser", "nameRu": "360 Secure Browser (360 安全浏览器)",
+      "born": "2008", "died": null, "status": "alive",
+      "engine": "blink", "engineName": "Blink (plus Trident compatibility mode)",
+      "parents": [{"id": "chrome", "kind": "fork"}, {"id": "ie", "kind": "engine"}],
+      "maker": "Qihoo 360", "makerRu": "Qihoo 360",
+      "os": "Windows (a separate 360 Extreme Browser exists for macOS)", "osRu": "Windows (для macOS есть отдельный 360 Extreme Browser)",
+      "url": "https://browser.360.cn/se/",
+      "bracket": 4, "evidence": "Qihoo 360 2025 annual report, citing iResearch: 360 Secure Browser had nearly 400 million PC monthly active users and about 80% of China's PC browser market. StatCounter China Nov 2026: 4.22% (StatCounter counts page views and 360 can spoof Chrome or IE).",
+      "evidenceSource": "https://static.cninfo.com.cn/finalpage/2026-04-30/1225257356.PDF",
+      "ru": {
+        "h": "Китайский браузер, который сам выбирает между Chrome и IE.",
+        "s": [
+          "Qihoo 360 запустила браузер в 2008 году вслед за своим антивирусом. Главная идея: два движка в одной программе. Современные сайты открываются на Chromium, а банки, госпорталы и корпоративные системы, написанные под Internet Explorer, в режиме совместимости на Trident.",
+          "Компания утверждает, что в 2025 году у браузера было почти 400 миллионов пользователей в месяц на ПК и около 80% китайского рынка. Внешние счётчики видят его куда скромнее, отчасти потому что он представляется сайтам как Chrome или IE."
+        ],
+        "f": [
+          "360 придумала meta-тег renderer: сайт может сам попросить открыть его на ядре webkit, ie-comp или ie-stand.",
+          "В режиме совместимости можно выбрать конкретную версию IE, от 7 до 11.",
+          "В 2012 году браузер обвиняли в скрытом механизме, который каждые несколько минут скачивал файлы с сервера."
+        ]
+      },
+      "en": {
+        "h": "The Chinese browser that picks between Chrome and IE for you.",
+        "s": [
+          "Qihoo 360 launched its browser in 2008 after its antivirus. The core idea: two engines in one program. Modern sites load in Chromium, while banks, government portals and corporate systems built for Internet Explorer open in a Trident compatibility mode.",
+          "The company says the browser had nearly 400 million monthly PC users in 2025 and about 80% of China's market. Outside counters see far less of it, partly because it presents itself to sites as Chrome or IE."
+        ],
+        "f": [
+          "360 invented a 'renderer' meta tag so a site can request the webkit, ie-comp or ie-stand core.",
+          "In compatibility mode you can pick a specific IE version, from 7 to 11.",
+          "In 2012 it was accused of a hidden mechanism that fetched files from a server every few minutes."
+        ]
+      },
+      "ui": {
+        "platform": "windows",
+        "layout": "Busy Chinese-portal style: tabs on top, address bar with a lightning/'e' core-switch icon, a favourites bar, green 360 accents, extra buttons for security and tools. Light by default.",
+        "palette": {"bg": "#ffffff", "tool": "#eef3ee", "accent": "#18b04c", "ink": "#222222"},
+        "newTab": "A site navigation page (360 hao123-style grid of popular sites) with a 360 search box.",
+        "features": [
+          {"name": "Dual-core auto switch", "what": "Pages pick Chromium or IE mode from a URL list or a renderer meta tag. Simulate by reading a data-renderer attribute on mock pages and switching styles plus the address-bar icon."},
+          {"name": "IE version picker", "what": "Right-click in compatibility mode to choose IE7 to IE11. Simulate with a context menu that changes a 'document mode' label and layout quirks."},
+          {"name": "Security shield", "what": "Malicious-site warnings and download scanning. Simulate with a red interstitial for a known 'bad' mock URL."},
+          {"name": "Kernel rules editor", "what": "Settings page listing URL to core rules with import and export. Simulate as an editable table persisted in localStorage."}
+        ],
+        "refs": ["https://browser.360.cn/se/help/feature-detail_hxgn_shll.html", "https://browser.360.cn/se/help/kernel.html"]
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/360_Secure_Browser",
+        "https://browser.360.cn/se/help/browser.html",
+        "https://browser.360.cn/se/help/feature-detail_hxgn_shll.html",
+        "https://browser.360.cn/se/help/kernel.html",
+        "https://static.cninfo.com.cn/finalpage/2026-04-30/1225257356.PDF",
+        "https://basic.10jqka.com.cn/601360/operate.html",
+        "https://gs.statcounter.com/browser-market-share/all/china"
+      ]
+    },
+    {
+      "id": "atom", "name": "Atom", "nameRu": "Атом",
+      "born": "2019-02-05", "died": "2024-09-13", "status": "dead",
+      "engine": "blink", "engineName": "Blink",
+      "parents": [{"id": "chrome", "kind": "fork"}, {"id": "amigo", "kind": "people"}],
+      "maker": "Mail.ru Group (VK)", "makerRu": "Mail.ru Group (VK)",
+      "os": "Windows, Android", "osRu": "Windows, Android",
+      "url": "https://vk.company/ru/press/releases/10376/",
+      "bracket": 1, "evidence": "Unmeasured: VK never published Atom user counts; not listed by StatCounter for Russia; downloads and updates stopped on 2024-09-13.",
+      "evidenceSource": "https://platforms.su/platform/18508",
+      "ru": {
+        "h": "Вторая попытка Mail.ru после «Амиго», на этот раз про приватность.",
+        "s": [
+          "Mail.ru Group закрыла «Амиго» летом 2018 года, признав, что его продвигали серыми схемами. 5 февраля 2019 года компания показала бету нового браузера Atom для Windows и сделала ставку на безопасность: панель разрешений сайтов в один клик, инкогнито-вкладку прямо в основном окне и программу поиска уязвимостей с наградой до миллиона рублей.",
+          "Потом в Atom появились рекомендации «Пульса» на стартовой странице, мобильная версия с VK Mini Apps (август 2020) и голосовой помощник Маруся (декабрь 2020). Но популярным он так и не стал, и 13 сентября 2024 года VK прекратила загрузки и обновления."
+        ],
+        "f": [
+          "В Mail.ru подчёркивали, что Atom «не имеет отношения» к «Амиго», хотя это была та же компания и тот же Chromium.",
+          "За серьёзную уязвимость в Atom обещали 1 миллион рублей через HackerOne.",
+          "Маруся в Atom умела рассказывать детям сказки и тренировать таблицу умножения."
+        ]
+      },
+      "en": {
+        "h": "Mail.ru's second try after Amigo, this time about privacy.",
+        "s": [
+          "Mail.ru Group shut Amigo in summer 2018, admitting partners had pushed it through shady installs. On 5 February 2019 it unveiled a beta of a new Windows browser, Atom, built around security: a one-click site permissions panel, an incognito tab inside the main window and a bug bounty paying up to one million roubles.",
+          "Later Atom gained Pulse recommendations on the start page, an Android version with VK Mini Apps (August 2020) and the Marusya voice assistant (December 2020). It never caught on, and on 13 September 2024 VK stopped downloads and updates."
+        ],
+        "f": [
+          "Mail.ru insisted Atom had 'nothing to do' with Amigo, though it was the same company on the same Chromium.",
+          "A serious vulnerability in Atom was worth one million roubles through HackerOne.",
+          "Marusya in Atom could tell children bedtime stories and drill the times tables."
+        ]
+      },
+      "ui": {
+        "platform": "windows",
+        "layout": "Chromium layout with tabs on top, an address bar 'smart line', a security panel button opening per-site permissions, and quick buttons for VK, Odnoklassniki and Mail.ru widgets. Light by default.",
+        "palette": {"bg": "#ffffff", "tool": "#f0f2f5", "accent": "#0077ff", "ink": "#222222"},
+        "newTab": "Visual bookmarks of frequent sites and a Pulse recommendation feed; a minimal variant shows only a search box (mobile).",
+        "features": [
+          {"name": "Security panel", "what": "One click shows a site's camera, microphone, cookies and notification permissions with toggles. Simulate a per-host permission map in localStorage."},
+          {"name": "Incognito tab in the main window", "what": "Open a private tab next to normal ones. Simulate with tabs flagged private whose history is not saved."},
+          {"name": "Pulse feed", "what": "Recommended articles on the start page. Simulate with a static list of mock cards."},
+          {"name": "Marusya", "what": "Voice assistant icon in the top bar that opens sites, tells news and weather. Simulate a text command box with a few canned intents."},
+          {"name": "Shutdown notice", "what": "For the post-2024 state show the 'Atom is no longer available' notice."}
+        ],
+        "refs": ["https://vk.company/ru/press/releases/10376/", "https://vk.company/ru/press/releases/10698/", "https://vk.company/ru/press/releases/10800/"]
+      },
+      "sources": [
+        "https://vk.company/ru/press/releases/10376/",
+        "https://vk.company/ru/press/releases/10698/",
+        "https://vk.company/ru/press/releases/10800/",
+        "https://www.kommersant.ru/doc/3874261",
+        "https://www.vedomosti.ru/technology/articles/2019/02/05/793290-mailru-atom",
+        "https://www.anti-malware.ru/analytics/Market_Analysis/Domestic-browsers",
+        "https://platforms.su/platform/18508"
+      ]
+    },
+    {
+      "id": "kiwi", "name": "Kiwi Browser",
+      "born": "2018", "died": "2025", "status": "dead",
+      "engine": "blink", "engineName": "Blink",
+      "parents": [{"id": "chrome", "kind": "fork"}],
+      "maker": "Arnaud Granal", "makerRu": "Арно Граналь",
+      "os": "Android", "osRu": "Android",
+      "url": "https://github.com/kiwibrowser/src.next",
+      "bracket": 2, "evidence": "Users unmeasured. Founder in Jan 2025: Kiwi got about 1 million downloads per month before it was pulled from Google Play.",
+      "evidenceSource": "https://www.neowin.net/news/kiwi-browser-takes-final-breath-but-at-least-some-of-it-will-live-on-in-microsoft-edge/",
+      "ru": {
+        "h": "Chromium для Android, который ставил расширения Chrome.",
+        "s": [
+          "Kiwi появился в апреле 2018 года на форуме XDA как побочный проект Арно Граналя. В апреле 2019 года он сделал то, чего Google так и не сделала: научил Android-браузер ставить расширения из Chrome Web Store, от uBlock Origin до Stylus.",
+          "Ещё Kiwi умел переносить адресную строку вниз и делать страницы по-настоящему чёрными для AMOLED. В январе 2025 года автор архивировал проект: браузер исчез из Google Play, а код поддержки расширений ушёл в Microsoft Edge Canary для Android."
+        ],
+        "f": [
+          "Автор объяснил закрытие так: «Kiwi получает миллион загрузок в месяц, это слишком много» для побочного проекта.",
+          "Ночной режим с контрастом 101% давал чисто чёрный фон с белым текстом.",
+          "Первым Chromium для Android с расширениями Chrome был Яндекс Браузер в 2018 году, Kiwi стал вторым."
+        ]
+      },
+      "en": {
+        "h": "The Android Chromium that ran Chrome extensions.",
+        "s": [
+          "Kiwi appeared in April 2018 on the XDA forums as Arnaud Granal's side project. In April 2019 it did what Google never did: let an Android browser install extensions from the Chrome Web Store, from uBlock Origin to Stylus.",
+          "Kiwi could also move the address bar to the bottom and make pages true black for AMOLED screens. In January 2025 its author archived it: the app vanished from Google Play and its extension code went into Microsoft Edge Canary for Android."
+        ],
+        "f": [
+          "The author explained: 'Kiwi gets 1 million downloads per month, that's too much' for a side project.",
+          "A 101% contrast night mode gave pure black backgrounds with white text.",
+          "Yandex Browser added desktop Chrome extensions on Android in 2018; Kiwi was the second Chromium browser to do it."
+        ]
+      },
+      "ui": {
+        "platform": "android",
+        "layout": "Chromium for Android with the address bar at the bottom as a signature option, a menu with an Extensions entry, and night mode with contrast and grayscale sliders. Light by default.",
+        "palette": {"bg": "#ffffff", "tool": "#f1f3f4", "accent": "#5cb85c", "ink": "#202124"},
+        "newTab": "Chromium-style search box with most-visited tiles and an article feed.",
+        "features": [
+          {"name": "Chrome extensions on Android", "what": "Open chrome://extensions, enable developer mode and install from the Web Store in desktop mode. Simulate an extensions page and a toolbar where installed extensions show as icons with popups."},
+          {"name": "Bottom address bar", "what": "Toggle in Accessibility moves the toolbar down. Simulate with a setting that flips the toolbar position."},
+          {"name": "Night mode sliders", "what": "Contrast and grayscale controls, 101% for pure black. Simulate with CSS filters on the mock page driven by sliders."},
+          {"name": "Archive notice", "what": "For the 2025 state show the 'Kiwi Browser is now archived' message pointing to Edge Canary."}
+        ],
+        "refs": ["https://github.com/kiwibrowser/src.next", "https://www.xda-developers.com/kiwi-browser-google-chrome-extensions-android/"]
+      },
+      "sources": [
+        "https://github.com/kiwibrowser/src.next/blob/kiwi/README.md",
+        "https://www.neowin.net/news/kiwi-browser-takes-final-breath-but-at-least-some-of-it-will-live-on-in-microsoft-edge/",
+        "https://www.androidauthority.com/kiwi-browser-shutting-down-3519510/",
+        "https://www.xda-developers.com/kiwi-browser-google-chrome-extensions-android/",
+        "https://www.guidingtech.com/kiwi-browser-vs-google-chrome-android-comparison/",
+        "https://installornot.com/reviews/apps-reviews/android-apps/kiwi-browser/"
+      ]
+    },
+    {
+      "id": "duckduckgo", "name": "DuckDuckGo Browser",
+      "born": "2022-10-18", "died": null, "status": "alive",
+      "engine": "webkit", "engineName": "WebKit on macOS and iOS; system WebView (Blink) on Windows and Android",
+      "parents": [{"id": "safari", "kind": "engine"}],
+      "maker": "DuckDuckGo", "makerRu": "DuckDuckGo",
+      "os": "macOS, Windows, iOS, Android", "osRu": "macOS, Windows, iOS, Android",
+      "url": "https://duckduckgo.com/app",
+      "bracket": 3, "evidence": "Google Play: 50M+ installs for the Android app (Dec 2026). DuckDuckGo publishes no browser MAU; installs are not users.",
+      "evidenceSource": "https://play.google.com/store/apps/details?id=com.duckduckgo.mobile.android",
+      "ru": {
+        "h": "Браузер без своего движка: он берёт тот, что уже есть в системе.",
+        "s": [
+          "DuckDuckGo начинала как поисковик, потом выпустила мобильные приложения, а в апреле 2022 года закрытую бету для Mac. Открытая бета для всех пользователей Mac вышла 18 октября 2022 года, для Windows в июне 2023 года.",
+          "Главная техническая хитрость: браузер ничего не форкает. На Mac он вызывает системный WebKit, тот же, что у Safari, а на Windows системный WebView2 на Blink. Всё остальное, от вкладок до блокировки трекеров, DuckDuckGo написала сама."
+        ],
+        "f": [
+          "Кнопка Fire одним нажатием закрывает вкладки и стирает данные сайтов.",
+          "Duck Player показывает ролики YouTube без персонализированной рекламы.",
+          "На Windows он представляется сайтам как Microsoft Edge, потому что рендерит через WebView2."
+        ]
+      },
+      "en": {
+        "h": "A browser without its own engine: it borrows the one the OS already has.",
+        "s": [
+          "DuckDuckGo started as a search engine, then shipped mobile apps and, in April 2022, a private Mac beta. The open beta for all Mac users came on 18 October 2022, and Windows followed in June 2023.",
+          "The technical trick: nothing is forked. On Mac it calls the system WebKit that Safari uses, on Windows the system WebView2 built on Blink. Everything else, from tabs to tracker blocking, DuckDuckGo wrote itself."
+        ],
+        "f": [
+          "The Fire Button closes tabs and wipes site data in one press.",
+          "Duck Player shows YouTube videos without personalised ads.",
+          "On Windows it identifies itself to sites as Microsoft Edge, because it renders through WebView2."
+        ]
+      },
+      "ui": {
+        "platform": "macos",
+        "layout": "Compact macOS window: tabs on top, address bar with a shield showing blocked trackers, a flame Fire button in the toolbar. Light by default with orange duck accents.",
+        "palette": {"bg": "#ffffff", "tool": "#f2f2f2", "accent": "#de5833", "ink": "#222222"},
+        "newTab": "DuckDuckGo logo and search box with favourites tiles; optional Duck.ai chat.",
+        "features": [
+          {"name": "Fire Button", "what": "Burns tabs, history and cookies with a flame animation. Simulate by clearing local state with a short animation."},
+          {"name": "Tracker blocking dashboard", "what": "Shield in the address bar lists blocked trackers per site. Simulate with a per-page tracker list and a counter."},
+          {"name": "Cookie pop-up management", "what": "Consent banners are answered and hidden automatically. Simulate by auto-dismissing a banner on mock pages with a small 'handled' toast."},
+          {"name": "Duck Player", "what": "YouTube links open in a clean embedded player. Simulate with a mock video page that has an 'open in Duck Player' switch."},
+          {"name": "Duck.ai", "what": "Optional private chat with AI models, can be turned off. Simulate as a chat panel with a global off switch."}
+        ],
+        "refs": ["https://duckduckgo.com/app", "https://spreadprivacy.com/introducing-duckduckgo-for-mac/"]
+      },
+      "sources": [
+        "https://spreadprivacy.com/introducing-duckduckgo-for-mac/",
+        "https://www.theverge.com/2022/10/18/23410430/duckduckgo-browser-for-mac-beta-available-privacy-app",
+        "https://arstechnica.com/gadgets/2023/06/duckduckgo-offers-its-privacy-centered-browser-in-a-windows-open-beta/",
+        "https://www.theverge.com/2021/12/21/22848133/duckduckgo-browser-pc-mac-beta-privacy-default-settings",
+        "https://duckduckgo.com/app",
+        "https://play.google.com/store/apps/details?id=com.duckduckgo.mobile.android"
+      ]
+    },
+    {
+      "id": "orion", "name": "Orion",
+      "born": "2022-06-01", "died": null, "status": "alive",
+      "engine": "webkit", "engineName": "WebKit",
+      "parents": [{"id": "safari", "kind": "engine"}],
+      "maker": "Kagi", "makerRu": "Kagi",
+      "os": "macOS, iOS, iPadOS (Linux alpha)", "osRu": "macOS, iOS, iPadOS (Linux в альфе)",
+      "url": "https://orionbrowser.com/",
+      "bracket": 2, "evidence": "Vendor: 'Trusted by 4 million users' on iOS and iPadOS (orionbrowser.com, Dec 2026). Mac users unmeasured; in Sep 2022 Kagi counted about 1,800 active Mac users.",
+      "evidenceSource": "https://orionbrowser.com/",
+      "ru": {
+        "h": "WebKit, расширения Chrome и Firefox и ноль телеметрии.",
+        "s": [
+          "Orion придумал Владимир Прелац, основатель поисковика Kagi. Работа началась в 2019 году, первые два года браузер писал один разработчик. Публичная бета для Mac вышла 1 июня 2022 года вместе с поиском Kagi, а версия 1.0 для macOS только 25 ноября 2025 года.",
+          "Kagi выбрала WebKit, движок Safari, и сверху добавила то, чего в Safari нет: поддержку расширений Chrome и Firefox, причём даже на iPhone. Денег от рекламы нет: браузер бесплатный, а живёт на подписке Orion+ и пожертвованиях."
+        ],
+        "f": [
+          "Сначала проект назывался Kagi Browser; в шорт-листе новых имён были Comet, Core, Blaze и Orion.",
+          "Осенью 2022 года у Orion на Mac было около 1800 активных пользователей.",
+          "Orion называет себя первым браузером для iOS с полноценными веб-расширениями."
+        ]
+      },
+      "en": {
+        "h": "WebKit, Chrome and Firefox extensions, and zero telemetry.",
+        "s": [
+          "Orion was started by Vladimir Prelovac, founder of the Kagi search engine. Work began in 2019 and for the first two years a single developer wrote it. The public Mac beta shipped on 1 June 2022 alongside Kagi search; version 1.0 for macOS came only on 25 November 2025.",
+          "Kagi picked WebKit, Safari's engine, and added what Safari lacks: support for Chrome and Firefox extensions, even on iPhone. No ad money: the browser is free and lives on the Orion+ subscription and tips."
+        ],
+        "f": [
+          "It was first called Kagi Browser; the shortlist for a new name was Comet, Core, Blaze and Orion.",
+          "In autumn 2022 Orion had about 1,800 active Mac users.",
+          "Orion says it was the first iOS browser able to run full web extensions."
+        ]
+      },
+      "ui": {
+        "platform": "macos",
+        "layout": "Safari-like compact macOS window: unified address and tab row, optional vertical tabs in a sidebar, an extensions area in the toolbar. Follows the system light or dark appearance.",
+        "palette": {"bg": "#ffffff", "tool": "#ececec", "accent": "#5e5ce6", "ink": "#1d1d1f"},
+        "newTab": "Favourites grid with optional Kagi search box; no feed or sponsored tiles.",
+        "features": [
+          {"name": "Chrome and Firefox extensions on WebKit", "what": "Install from either store; icons appear in the toolbar. Simulate an extensions page with a curated list where some items carry a 'works' badge."},
+          {"name": "Focus Mode", "what": "Turns any site into a distraction-free app window with no browser chrome. Simulate by hiding the toolbar and tab strip for the current tab."},
+          {"name": "Link Preview", "what": "Peek at a link in a floating preview without opening a tab. Simulate with a modal iframe-like panel over the page."},
+          {"name": "Profiles as apps", "what": "Each profile is a separate app with its own cookies and extensions. Simulate with profile switching that swaps the whole localStorage namespace."},
+          {"name": "Zero telemetry and built-in blocker", "what": "Ad and tracker blocking on by default. Simulate with hidden ad blocks and a counter."}
+        ],
+        "refs": ["https://orionbrowser.com/", "https://blog.kagi.com/orion", "https://orionbrowser.com/about"]
+      },
+      "sources": [
+        "https://blog.kagi.com/orion",
+        "https://blog.kagi.com/kagi-orion-public-beta",
+        "https://blog.kagi.com/status-update-first-three-months",
+        "https://orionbrowser.com/",
+        "https://orionbrowser.com/about",
+        "https://help.kagi.com/orion/company/history.html",
+        "https://www.macrumors.com/2025/11/27/kagi-orion-webkit-based-privacy-browser-mac/"
+      ]
+    },
+    {
+      "id": "epiphany", "name": "GNOME Web", "nameRu": "GNOME Web (Epiphany)",
+      "born": "2002-12-24", "died": null, "status": "alive",
+      "engine": "webkit", "engineName": "WebKitGTK",
+      "parents": [{"id": "safari", "kind": "engine"}],
+      "maker": "The GNOME Project (mostly Igalia developers)", "makerRu": "Проект GNOME (в основном разработчики Igalia)",
+      "os": "Linux, BSD", "osRu": "Linux, BSD",
+      "url": "https://apps.gnome.org/Epiphany/",
+      "bracket": 1, "evidence": "Users unmeasured. Flathub: about 523 thousand installs; it also ships as the default browser in some distributions (elementary OS), which no one counts.",
+      "evidenceSource": "https://flathub.org/api/v2/stats/org.gnome.Epiphany",
+      "ru": {
+        "h": "Браузер GNOME, который нарочно ничего лишнего не умеет.",
+        "s": [
+          "Эпифани начал в 2002 году Марко Пезенти Гритти как форк Galeon: он считал, что Galeon оброс настройками, и хотел браузер, который просто показывает веб и вписывается в GNOME. Первая версия вышла 24 декабря 2002 года, тогда на движке Gecko.",
+          "Позже браузер перешёл на WebKitGTK, а в 2012 году получил скучное официальное имя Web. Сегодня это стандартный браузер GNOME и elementary OS, его в основном развивают инженеры компании Igalia."
+        ],
+        "f": [
+          "Имя Epiphany до сих пор живёт в коде и в названиях пакетов.",
+          "Гритти писал, что браузер должен быть «для веба, а не для почты, новостей, мессенджеров и варки кофе».",
+          "GNOME Web портировали даже на Haiku."
+        ]
+      },
+      "en": {
+        "h": "GNOME's browser, which deliberately does very little else.",
+        "s": [
+          "Marco Pesenti Gritti started Epiphany in 2002 as a fork of Galeon: he felt Galeon had too many settings and wanted a browser that just shows the web and fits GNOME. The first release came on 24 December 2002, on Gecko back then.",
+          "It later moved to WebKitGTK and in 2012 took the plain official name Web. Today it is the default browser of GNOME and elementary OS, developed mostly by engineers from Igalia."
+        ],
+        "f": [
+          "The Epiphany name still lives on in the code and package names.",
+          "Gritti wrote that it was 'for the web, not mail, newsgroups, instant messaging or coffee making'.",
+          "GNOME Web has even been ported to Haiku."
+        ]
+      },
+      "ui": {
+        "platform": "linux",
+        "layout": "Single GTK4/libadwaita header bar: back, forward, reload, a centred address field and a hamburger menu; tabs appear under the header bar only when more than one is open; tab overview grid. Follows the GNOME light or dark style.",
+        "palette": {"bg": "#ffffff", "tool": "#ebebeb", "accent": "#3584e4", "ink": "#2e3436"},
+        "newTab": "A grid of most visited sites as thumbnails, nothing else.",
+        "features": [
+          {"name": "Header-bar-only chrome", "what": "Everything sits in one row; no bookmarks bar by default. Simulate with a single-row toolbar component."},
+          {"name": "Web apps", "what": "Install any site as a separate desktop app with its own window. Simulate by opening a mock page in a chromeless window and adding it to a fake app grid."},
+          {"name": "Reader mode", "what": "Strips a page to text. Simulate by rendering only article paragraphs of the mock page in a clean column."},
+          {"name": "Tab overview", "what": "Grid of open tabs like GNOME's overview. Simulate with a thumbnail grid of open mock tabs."}
+        ],
+        "refs": ["https://apps.gnome.org/Epiphany/", "https://en.wikipedia.org/wiki/GNOME_Web"]
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/GNOME_Web",
+        "https://apps.gnome.org/Epiphany/",
+        "https://flathub.org/api/v2/stats/org.gnome.Epiphany"
+      ]
+    },
+    {
+      "id": "librewolf", "name": "LibreWolf",
+      "born": "2020-03-07", "died": null, "status": "alive",
+      "engine": "gecko", "engineName": "Gecko",
+      "parents": [{"id": "firefox", "kind": "fork"}],
+      "maker": "LibreWolf community", "makerRu": "Сообщество LibreWolf",
+      "os": "Linux, Windows, macOS", "osRu": "Linux, Windows, macOS",
+      "url": "https://librewolf.net/",
+      "bracket": 1, "evidence": "Users unmeasured (no telemetry by design). Flathub: about 2.08 million installs, the most of any Firefox fork listed there.",
+      "evidenceSource": "https://flathub.org/api/v2/stats/io.gitlab.librewolf-community",
+      "ru": {
+        "h": "Firefox, из которого убрали телеметрию и спонсорские плитки.",
+        "s": [
+          "LibreWolf вышел для Linux 7 марта 2020 года, через год появились версии для Windows и macOS. Это не новый браузер, а Firefox с другими настройками и патчами: без телеметрии, экспериментов и спонсорских ярлыков.",
+          "Из коробки в нём стоит uBlock Origin, а при закрытии он стирает cookies и историю. Автообновление и WebGL выключены. В декабре 2025 года разработчики объявили, что не будут поддерживать генеративный ИИ и уберут то, что Firefox уже добавил."
+        ],
+        "f": [
+          "По тесту PrivacyTests.org 2022 года LibreWolf вошёл в тройку самых приватных браузеров вместе с Brave и Tor Browser.",
+          "Синхронизация Firefox Sync выключена, но её можно включить вручную.",
+          "DRM тоже выключен по умолчанию, поэтому Netflix сразу не заработает."
+        ]
+      },
+      "en": {
+        "h": "Firefox with telemetry and sponsored tiles taken out.",
+        "s": [
+          "LibreWolf shipped for Linux on 7 March 2020, with Windows and macOS builds a year later. It is not a new browser but Firefox with different defaults and patches: no telemetry, no experiments, no sponsored shortcuts.",
+          "uBlock Origin comes preinstalled, and cookies and history are wiped on close. Auto-update and WebGL are off. In December 2025 the developers said they would not support generative AI and would remove what Firefox had already added."
+        ],
+        "f": [
+          "PrivacyTests.org in 2022 put LibreWolf among the three most private browsers, with Brave and Tor Browser.",
+          "Firefox Sync is off but can be turned on.",
+          "DRM is off by default too, so Netflix will not play until you enable it."
+        ]
+      },
+      "ui": {
+        "platform": "linux",
+        "layout": "Firefox Proton layout: tabs on top, address bar, uBlock Origin icon pinned in the toolbar, LibreWolf blue wolf branding. Follows the system theme.",
+        "palette": {"bg": "#f9f9fb", "tool": "#f0f0f4", "accent": "#00acff", "ink": "#15141a"},
+        "newTab": "Firefox new tab with search box and shortcuts, without sponsored shortcuts.",
+        "features": [
+          {"name": "uBlock Origin preinstalled", "what": "Toolbar shield with block count. Simulate by hiding ad elements and counting them."},
+          {"name": "Clear on close", "what": "Cookies and history are erased on exit by default. Simulate by wiping the session in localStorage when the simulated window closes."},
+          {"name": "Hardened settings", "what": "LibreWolf section in settings for fingerprinting resistance and WebGL. Simulate a settings page whose toggles change a fingerprint test page."},
+          {"name": "Private search defaults", "what": "DuckDuckGo, Searx and similar engines instead of Google. Simulate with an engine picker defaulting to DuckDuckGo."}
+        ],
+        "refs": ["https://librewolf.net/", "https://en.wikipedia.org/wiki/LibreWolf"]
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/LibreWolf",
+        "https://librewolf.net/",
+        "https://flathub.org/api/v2/stats/io.gitlab.librewolf-community"
+      ]
+    },
+    {
+      "id": "waterfox", "name": "Waterfox",
+      "born": "2011-03-27", "died": null, "status": "alive",
+      "engine": "gecko", "engineName": "Gecko",
+      "parents": [{"id": "firefox", "kind": "fork"}],
+      "maker": "Alex Kontos, BrowserWorks", "makerRu": "Алекс Контос, BrowserWorks",
+      "os": "Windows, macOS, Linux, Android", "osRu": "Windows, macOS, Linux, Android",
+      "url": "https://www.waterfox.com/",
+      "bracket": 1, "evidence": "Users unmeasured. Flathub: about 434 thousand installs; Google Play: 100K+ installs; GitHub: 6,434 stars.",
+      "evidenceSource": "https://flathub.org/api/v2/stats/net.waterfox.waterfox",
+      "ru": {
+        "h": "Firefox, который был 64-битным раньше самого Firefox.",
+        "s": [
+          "Алекс Контос выпустил Waterfox 27 марта 2011 года, когда Firefox для Windows был только 32-битным. Потом появились версии для Mac (2015), Linux (2016) и Android (2017). Когда Firefox 57 отказался от старых расширений, ветка Waterfox Classic ещё несколько лет их поддерживала.",
+          "В декабре 2019 года Waterfox купила рекламная компания System1, а в июле 2023 года проект снова стал независимым. Сегодня он про тишину и настройки: встроенный блокировщик, дерево вкладок, строка состояния внизу и частные вкладки прямо в обычном окне."
+        ],
+        "f": [
+          "В 2015 году у Waterfox был собственный поисковик Storm, собиравший деньги на благотворительность.",
+          "DNS-запросы Waterfox шифрует и отправляет через Oblivious HTTP, чтобы ни один сервер не видел сразу и вопрос, и спрашивающего.",
+          "Waterfox ставит не только расширения Firefox, но и расширения Chrome и Opera."
+        ]
+      },
+      "en": {
+        "h": "The Firefox that was 64-bit before Firefox was.",
+        "s": [
+          "Alex Kontos released Waterfox on 27 March 2011, when Firefox for Windows was 32-bit only. Mac (2015), Linux (2016) and Android (2017) followed. When Firefox 57 dropped legacy extensions, the Waterfox Classic branch kept them alive for years.",
+          "In December 2019 the ad company System1 bought Waterfox; in July 2023 it became independent again. Today it is about quiet and control: a built-in blocker, tree tabs, a status bar at the bottom and private tabs inside a normal window."
+        ],
+        "f": [
+          "In 2015 Waterfox ran its own search engine, Storm, that raised money for charity.",
+          "It encrypts DNS lookups and routes them through Oblivious HTTP so no single server sees both the query and who asked.",
+          "Besides Firefox add-ons it can install Chrome and Opera extensions."
+        ]
+      },
+      "ui": {
+        "platform": "windows",
+        "layout": "Firefox-based window with selectable styles: horizontal tabs or tree-style vertical tabs, a classic status bar at the bottom showing link targets and loading progress. Light or dark selectable.",
+        "palette": {"bg": "#ffffff", "tool": "#eef1f5", "accent": "#2e6bf0", "ink": "#16181d"},
+        "newTab": "Search box and top sites, no sponsored content.",
+        "features": [
+          {"name": "Tree tabs", "what": "Pages nest under the tab that opened them; branches collapse and drag as a whole. Simulate with a parent-child tab tree in local state."},
+          {"name": "Status bar", "what": "Hover a link to see the full URL at the bottom; loading steps show there too. Simulate with a bottom bar updating on hover and on mock load phases."},
+          {"name": "Private tab in a normal window", "what": "Private tabs sit next to regular ones and clear when the last one closes. Simulate with a private flag and a separate cookie jar object."},
+          {"name": "Built-in blocker", "what": "Ads, trackers and overlays blocked by default with per-site exceptions. Simulate with hidden ad blocks and an exceptions list."}
+        ],
+        "refs": ["https://www.waterfox.com/", "https://en.wikipedia.org/wiki/Waterfox"]
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Waterfox",
+        "https://www.waterfox.com/",
+        "https://flathub.org/api/v2/stats/net.waterfox.waterfox",
+        "https://play.google.com/store/apps/details?id=net.waterfox.android.release",
+        "https://github.com/BrowserWorks/waterfox"
+      ]
+    },
+    {
+      "id": "floorp", "name": "Floorp",
+      "born": "2021-09-19", "died": null, "status": "alive",
+      "engine": "gecko", "engineName": "Gecko",
+      "parents": [{"id": "firefox", "kind": "fork"}],
+      "maker": "Floorp Projects", "makerRu": "Floorp Projects",
+      "os": "Windows, macOS, Linux (iOS in testing)", "osRu": "Windows, macOS, Linux (iOS в тестировании)",
+      "url": "https://floorp.app/",
+      "bracket": 1, "evidence": "Users unmeasured. GitHub: 8,543 stars and about 3.5 million release-asset downloads (includes updates); Flathub: about 492 thousand installs.",
+      "evidenceSource": "https://github.com/Floorp-Projects/Floorp",
+      "ru": {
+        "h": "Японский Firefox, который можно перекроить до неузнаваемости.",
+        "s": [
+          "Первая сборка Floorp 22 августа 2021 года была на Chromium и только для разработчиков. Уже первая публичная версия 7.0.0 от 19 сентября 2021 года перешла на Firefox, и с тех пор это японский форк Firefox с упором на настройку.",
+          "Floorp добавил вертикальные вкладки, рабочие пространства, боковые веб-панели и разделённый экран до четырёх страниц. Тулбары можно переносить куда угодно, а с марта 2026 года он ставит ещё и расширения Chrome."
+        ],
+        "f": [
+          "Floorp начинался на Chromium и только потом стал форком Firefox.",
+          "Английский интерфейс появился лишь в версии 8.2.3 в январе 2022 года.",
+          "Режим «показ экрана» прячет закладки и боковую панель, когда вы транслируете окно."
+        ]
+      },
+      "en": {
+        "h": "A Japanese Firefox you can rearrange beyond recognition.",
+        "s": [
+          "Floorp's first build on 22 August 2021 was based on Chromium and meant for developers only. The first public version, 7.0.0 on 19 September 2021, switched to Firefox, and it has been a Japanese Firefox fork built around customisation ever since.",
+          "Floorp added vertical tabs, workspaces, sidebar web panels and split view for up to four pages. Toolbars can go almost anywhere, and since March 2026 it can install Chrome extensions too."
+        ],
+        "f": [
+          "Floorp started on Chromium and only later became a Firefox fork.",
+          "An English UI arrived only in version 8.2.3 in January 2022.",
+          "Share mode hides bookmarks and the sidebar while you screen-share."
+        ]
+      },
+      "ui": {
+        "platform": "windows",
+        "layout": "Firefox-based window with a Floorp sidebar of web panels on the left, workspaces switcher, optional vertical tabs; Lepton-style theme. Light or dark following the system.",
+        "palette": {"bg": "#ffffff", "tool": "#f2f2f5", "accent": "#5b5bd6", "ink": "#1b1b1f"},
+        "newTab": "A customisable new tab with search, top sites and a background image.",
+        "features": [
+          {"name": "Split view up to four pages", "what": "Place several tabs in one window with adjustable widths. Simulate with a CSS grid of up to four mock pages."},
+          {"name": "Workspaces with containers", "what": "Group tabs by task and bind a container (separate cookies). Simulate with workspace objects that each hold tabs and a cookie jar."},
+          {"name": "Web panels", "what": "Pin any site to the sidebar and open it without leaving the page. Simulate with a sidebar list that opens mock mobile pages in a narrow panel."},
+          {"name": "Toolbar layout editor", "what": "Move tab bar and URL bar into one line or to the bottom. Simulate with drag-and-drop toolbar slots saved in localStorage."}
+        ],
+        "refs": ["https://floorp.app/", "https://en.wikipedia.org/wiki/Floorp"]
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Floorp",
+        "https://floorp.app/",
+        "https://github.com/Floorp-Projects/Floorp",
+        "https://flathub.org/api/v2/stats/one.ablaze.floorp"
+      ]
+    },
+    {
+      "id": "mullvad", "name": "Mullvad Browser",
+      "born": "2023-04-03", "died": null, "status": "alive",
+      "engine": "gecko", "engineName": "Gecko",
+      "parents": [{"id": "firefox", "kind": "fork"}, {"id": "tor", "kind": "code"}],
+      "maker": "Mullvad VPN and the Tor Project", "makerRu": "Mullvad VPN и Tor Project",
+      "os": "Windows, macOS, Linux", "osRu": "Windows, macOS, Linux",
+      "url": "https://mullvad.net/en/browser",
+      "bracket": 1, "evidence": "Users unmeasured (no telemetry). Flathub: about 372 thousand installs; GitHub: 2,707 stars.",
+      "evidenceSource": "https://flathub.org/api/v2/stats/net.mullvad.MullvadBrowser",
+      "ru": {
+        "h": "Tor Browser без сети Tor.",
+        "s": [
+          "Шведский VPN-сервис Mullvad попросил Tor Project сделать браузер с той же защитой от слежки, что у Tor Browser, но без маршрутизации через Tor. 3 апреля 2023 года они выпустили Mullvad Browser: его делает команда Tor, а распространяет Mullvad.",
+          "Идея в том, чтобы спрятаться в толпе: все пользователи должны выглядеть для сайтов одинаково. Поэтому браузер выравнивает шрифты, размер окна и данные железа, по умолчанию работает в приватном режиме и не хранит cookies между сеансами. С VPN или без, он бесплатен для всех."
+        ],
+        "f": [
+          "Окно с контентом подгоняется под стандартные размеры с полями по краям, это называется letterboxing.",
+          "Трекеры режет только uBlock Origin: лишние блокировщики сделали бы пользователя заметнее.",
+          "Работа над Mullvad Browser помогла исправить старые проблемы и в самом Tor Browser."
+        ]
+      },
+      "en": {
+        "h": "Tor Browser without the Tor network.",
+        "s": [
+          "Swedish VPN service Mullvad asked the Tor Project for a browser with Tor Browser's anti-tracking protections but no Tor routing. On 3 April 2023 they launched Mullvad Browser: built by the Tor team, distributed by Mullvad.",
+          "The idea is to hide in the crowd: every user should look the same to websites. So it normalises fonts, window size and hardware details, runs in private mode by default and keeps no cookies between sessions. With a VPN or without, it is free for everyone."
+        ],
+        "f": [
+          "The content area snaps to standard sizes with margins around it; this is called letterboxing.",
+          "Only uBlock Origin blocks trackers: extra blockers would make a user stand out.",
+          "Work on Mullvad Browser also fixed long-standing issues in Tor Browser itself."
+        ]
+      },
+      "ui": {
+        "platform": "windows",
+        "layout": "Tor Browser style Firefox window: tabs on top, address bar, a security level shield, uBlock Origin icon, no Tor circuit display. Light by default with Mullvad's dark blue branding (approximate).",
+        "palette": {"bg": "#ffffff", "tool": "#f0f0f4", "accent": "#294d73", "ink": "#192e45"},
+        "newTab": "Mullvad-branded start page with a search box; default engine not verified.",
+        "features": [
+          {"name": "Letterboxing", "what": "Page area rounds to fixed sizes with grey margins as you resize. Simulate by snapping the content box to 100px steps and showing margins."},
+          {"name": "Security levels", "what": "Standard, Safer, Safest: higher levels disable JavaScript features. Simulate with a shield menu that toggles script-driven parts of mock pages."},
+          {"name": "Always private", "what": "No history or cookies kept between sessions. Simulate by clearing state on every simulated restart."},
+          {"name": "Uniform fingerprint", "what": "A fingerprint test page shows the same values for everyone. Simulate a test page that returns a fixed fingerprint."}
+        ],
+        "refs": ["https://mullvad.net/en/browser", "https://blog.torproject.org/releasing-mullvad-browser/"]
+      },
+      "sources": [
+        "https://blog.torproject.org/releasing-mullvad-browser/",
+        "https://mullvad.net/en/browser",
+        "https://flathub.org/api/v2/stats/net.mullvad.MullvadBrowser",
+        "https://github.com/mullvad/mullvad-browser"
+      ]
+    },
+    {
+      "id": "basilisk", "name": "Basilisk",
+      "born": "2018-12-17", "died": null, "status": "alive",
+      "engine": "goanna", "engineName": "Goanna (UXP)",
+      "parents": [{"id": "firefox", "kind": "fork"}, {"id": "palemoon", "kind": "code"}],
+      "maker": "M.C. Straver, then Basilisk-Dev", "makerRu": "М. К. Страфер, затем Basilisk-Dev",
+      "os": "Windows, Linux, macOS (including PowerPC), FreeBSD", "osRu": "Windows, Linux, macOS (включая PowerPC), FreeBSD",
+      "url": "https://www.basilisk-browser.org/",
+      "bracket": 1, "evidence": "Unmeasured: no telemetry, not listed by StatCounter, no store counts.",
+      "evidenceSource": "https://gs.statcounter.com/browser-market-share",
+      "ru": {
+        "h": "Firefox до Quantum, который не согласился стареть.",
+        "s": [
+          "Basilisk придумал автор Pale Moon М. К. Страфер в 2017 году, когда Firefox 57 отказался от старых расширений на XUL. Браузер стал эталонным приложением для платформы UXP, форка движка Firefox 52, и использует тот же движок Goanna, что и Pale Moon. Стабильная версия вышла 17 декабря 2018 года.",
+          "Он выглядит как Firefox 29-56 с темой Australis и поддерживает классические расширения и плагины NPAPI. В 2021 году Страфер объявил, что бросает проект, и выставил его на продажу; с 2022 года Basilisk развивает разработчик под ником Basilisk-Dev."
+        ],
+        "f": [
+          "В 2019 году Basilisk убрал поддержку WebExtensions, чтобы сосредоточиться на классических расширениях.",
+          "Свежие сборки выходят даже для Mac OS X 10.5 на PowerPC и для LoongArch64.",
+          "Для работы ему хватает 1 ГБ памяти."
+        ]
+      },
+      "en": {
+        "h": "Pre-Quantum Firefox that refused to age.",
+        "s": [
+          "Pale Moon's author M.C. Straver created Basilisk in 2017, when Firefox 57 dropped legacy XUL extensions. It became the reference app for UXP, a fork of the Firefox 52 platform, and uses the same Goanna engine as Pale Moon. The stable release came on 17 December 2018.",
+          "It looks like Firefox 29-56 with the Australis theme and runs classic extensions and NPAPI plugins. In 2021 Straver said he was dropping it and offered it for sale; since 2022 a developer called Basilisk-Dev maintains it."
+        ],
+        "f": [
+          "In 2019 Basilisk dropped WebExtensions to focus on classic add-ons.",
+          "Current builds still ship for Mac OS X 10.5 on PowerPC and for LoongArch64.",
+          "It needs only 1 GB of RAM."
+        ]
+      },
+      "ui": {
+        "platform": "windows",
+        "layout": "Firefox Australis look: curved tabs on top, a separate search box next to the address bar, a hamburger menu panel with big icons, optional menu bar and status bar. Light.",
+        "palette": {"bg": "#ffffff", "tool": "#e9eef4", "accent": "#2e8b57", "ink": "#1a1a1a"},
+        "newTab": "Firefox-era tile grid of top sites with a search box.",
+        "features": [
+          {"name": "Australis UI with separate search box", "what": "Two text fields side by side, curved tabs. Simulate with the classic layout and a search engine dropdown."},
+          {"name": "Classic XUL extensions", "what": "Add-ons manager with legacy extensions that can change the UI. Simulate an add-ons page where enabling an item adds a toolbar button."},
+          {"name": "NPAPI plugins page", "what": "about:plugins lists plugins. Simulate a static plugins page."},
+          {"name": "Customise mode", "what": "Drag toolbar items around Firefox-29 style. Simulate with drag-and-drop palette saved in localStorage."}
+        ],
+        "refs": ["https://www.basilisk-browser.org/", "https://en.wikipedia.org/wiki/Basilisk_(web_browser)"]
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Basilisk_(web_browser)",
+        "https://www.basilisk-browser.org/",
+        "https://gs.statcounter.com/browser-market-share"
+      ]
+    },
+    {
+      "id": "focus", "name": "Firefox Focus",
+      "born": "2016-11-17", "died": null, "status": "alive",
+      "engine": "gecko", "engineName": "Gecko (GeckoView) on Android; WebKit on iOS",
+      "parents": [{"id": "firefox", "kind": "fork"}],
+      "maker": "Mozilla", "makerRu": "Mozilla",
+      "os": "Android, iOS", "osRu": "Android, iOS",
+      "url": "https://www.mozilla.org/firefox/browsers/mobile/focus/",
+      "bracket": 2, "evidence": "Google Play: 10M+ installs for Firefox Focus plus 500K+ for Firefox Klar. Mozilla folds Focus into its combined MAU and does not report it separately; installs are not users.",
+      "evidenceSource": "https://play.google.com/store/apps/details?id=org.mozilla.focus",
+      "ru": {
+        "h": "Браузер с одной главной кнопкой: стереть всё.",
+        "s": [
+          "Сначала, в декабре 2015 года, Focus был блокировщиком трекеров для Safari на iPhone. 17 ноября 2016 года Mozilla превратила его в отдельный браузер: без вкладок, без меню, с блокировкой трекеров по умолчанию и большой кнопкой «Стереть» в углу.",
+          "Версия для Android вышла в июне 2017 года и за первый месяц набрала больше миллиона загрузок. До шестой версии включительно она работала на Blink, а с седьмой перешла на собственный движок Mozilla, GeckoView."
+        ],
+        "f": [
+          "В немецкоязычных странах он называется Firefox Klar, чтобы не путать с журналом FOCUS.",
+          "На iOS Focus до сих пор можно включить как блокировщик контента для Safari.",
+          "В США первая версия для iPhone искала через Yahoo, и сменить поисковик было нельзя."
+        ]
+      },
+      "en": {
+        "h": "A browser with one main button: erase everything.",
+        "s": [
+          "In December 2015 Focus was a tracker blocker for Safari on iPhone. On 17 November 2016 Mozilla turned it into its own browser: no tabs, no menus, trackers blocked by default and a big Erase button in the corner.",
+          "Android followed in June 2017 and passed a million downloads in its first month. Up to version 6 it used Blink and moved to Mozilla's own GeckoView engine from version 7."
+        ],
+        "f": [
+          "In German-speaking countries it is called Firefox Klar to avoid confusion with FOCUS magazine.",
+          "On iOS Focus can still be switched on as a Safari content blocker.",
+          "In the US the first iPhone version searched with Yahoo and you could not change it."
+        ]
+      },
+      "ui": {
+        "platform": "android",
+        "layout": "Full-screen page with a single URL/search field; a purple-to-orange gradient home screen; a floating trash (erase) button while browsing; a shield icon in the URL bar for tracker stats. Dark purple home by default.",
+        "palette": {"bg": "#20123a", "tool": "#2b1a4d", "accent": "#ff7139", "ink": "#fbfbfe"},
+        "newTab": "No tabs page: the home screen is a dark gradient with one search field and up to four shortcuts.",
+        "features": [
+          {"name": "Erase button", "what": "One tap deletes history, cookies and the session and returns home with a toast. Simulate by clearing all local state with a short animation."},
+          {"name": "Tracker shield", "what": "Tap the shield to see counts of ad, analytics, social and content trackers blocked. Simulate with per-page counts."},
+          {"name": "Shortcuts", "what": "Pin up to four sites on the home screen. Simulate a four-slot list in localStorage."},
+          {"name": "Open in Firefox", "what": "When a site breaks, open it in full Firefox. Simulate with a menu item that switches to a Firefox-styled shell."}
+        ],
+        "refs": ["https://blog.mozilla.org/press/2016/11/introducing-firefox-focus-a-free-fast-and-easy-to-use-private-browser-for-ios/", "https://en.wikipedia.org/wiki/Firefox_Focus"]
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Firefox_Focus",
+        "https://blog.mozilla.org/press/2016/11/introducing-firefox-focus-a-free-fast-and-easy-to-use-private-browser-for-ios/",
+        "https://blog.mozilla.org/en/uncategorized/privacy-made-simple-with-firefox-focus/",
+        "https://techcrunch.com/2016/11/17/mozilla-launches-firefox-focus-a-private-web-browser-for-iphone/",
+        "https://play.google.com/store/apps/details?id=org.mozilla.focus",
+        "https://play.google.com/store/apps/details?id=org.mozilla.klar"
+      ]
+    },
+    {
+      "id": "servo", "name": "Servo (servoshell)",
+      "born": "2025-10-20", "died": null, "status": "alive",
+      "engine": "servo", "engineName": "Servo",
+      "parents": [{"id": "firefox", "kind": "people"}],
+      "maker": "Linux Foundation Europe, Igalia and volunteers (started at Mozilla)", "makerRu": "Linux Foundation Europe, Igalia и добровольцы (начинали в Mozilla)",
+      "os": "Windows, macOS, Linux, Android, OpenHarmony", "osRu": "Windows, macOS, Linux, Android, OpenHarmony",
+      "url": "https://servo.org/",
+      "bracket": 1, "evidence": "Users unmeasured; an experimental engine. GitHub: 38,947 stars; the first tagged release v0.0.1 had about 7.6 thousand binary downloads.",
+      "evidenceSource": "https://github.com/servo/servo/releases/tag/v0.0.1",
+      "ru": {
+        "h": "Движок на Rust, который спас Firefox и сам пережил увольнение.",
+        "s": [
+          "Mozilla начала Servo в 2012 году, чтобы проверить, можно ли написать браузерный движок на Rust, безопасный по памяти и параллельный. Часть кода потом перешла в движок Firefox, Gecko, в рамках проекта Quantum.",
+          "В августе 2020 года Mozilla уволила всю команду Servo, и проект ушёл в Linux Foundation Europe. С 2023 года его снова развивают, в основном инженеры Igalia, а 20 октября 2025 года вышел первый размеченный релиз v0.0.1 с простой оболочкой servoshell."
+        ],
+        "f": [
+          "Название взято у робота Тома Серво из сериала Mystery Science Theater 3000.",
+          "В 2014 году Servo прошёл тест Acid2.",
+          "Servo работает и на OpenHarmony, открытой ОС фонда OpenAtom."
+        ]
+      },
+      "en": {
+        "h": "A Rust engine that saved Firefox and then survived being laid off.",
+        "s": [
+          "Mozilla started Servo in 2012 to test whether a memory-safe, parallel browser engine could be written in Rust. Parts of it later moved into Firefox's Gecko engine through Project Quantum.",
+          "In August 2020 Mozilla laid off the whole Servo team and the project moved to Linux Foundation Europe. Work restarted in 2023, mostly by Igalia engineers, and on 20 October 2025 the first tagged release, v0.0.1, shipped with a simple servoshell browser."
+        ],
+        "f": [
+          "It is named after Tom Servo, the robot from Mystery Science Theater 3000.",
+          "Servo passed the Acid2 test in 2014.",
+          "Servo also runs on OpenHarmony, the OpenAtom Foundation's open-source OS."
+        ]
+      },
+      "ui": {
+        "platform": "linux",
+        "layout": "Bare servoshell window: one toolbar with back, forward, reload, an address field and a button to enable experimental web platform features; no bookmarks bar. Light, plain (approximate).",
+        "palette": {"bg": "#ffffff", "tool": "#f3f3f3", "accent": "#18a5a7", "ink": "#121212"},
+        "newTab": "No new tab page: it opens servo.org or a given URL directly.",
+        "features": [
+          {"name": "Experimental features toggle", "what": "A toolbar button turns on web platform features that are off by default. Simulate with a toggle that changes how a mock 'feature test' page renders."},
+          {"name": "Parallel layout", "what": "Layout runs in parallel tasks. Simulate with a debug overlay that colours page blocks by the worker that laid them out."},
+          {"name": "Monthly releases", "what": "About box showing the release tag, for example 0.8.0. Simulate an about dialog with version and date."},
+          {"name": "Do not bank here", "what": "The project warns: please don't log into your bank with Servo just yet. Simulate a dismissible first-run banner and a warning on password fields."}
+        ],
+        "refs": ["https://servo.org/download/", "https://servo.org/blog/2025/10/20/servo-0.0.1-release/"]
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Servo_(software)",
+        "https://servo.org/blog/2025/10/20/servo-0.0.1-release/",
+        "https://github.com/servo/servo/releases/tag/v0.0.1",
+        "https://servo.org/download/",
+        "https://www.howtogeek.com/experimental-browser-engine-servo-just-got-its-first-release/",
+        "https://github.com/servo/servo"
+      ]
+    },
+    {
+      "id": "flow", "name": "Flow",
+      "born": "2020-12-29", "died": null, "status": "alive",
+      "engine": "own", "engineName": "Flow (Ekioh)",
+      "parents": [],
+      "maker": "Ekioh", "makerRu": "Ekioh",
+      "os": "Raspberry Pi OS (public preview); embedded platforms for customers", "osRu": "Raspberry Pi OS (публичное превью); встраиваемые платформы для заказчиков",
+      "url": "https://www.ekioh.com/flow-browser/",
+      "bracket": 1, "evidence": "Unmeasured: the public build is a Raspberry Pi technology preview; Ekioh publishes no user or download numbers.",
+      "evidenceSource": "https://support.ekioh.com/download/",
+      "ru": {
+        "h": "Новый движок с нуля, который раскладывает страницу на все ядра сразу.",
+        "s": [
+          "Ekioh годами делала HTML-интерфейсы для телевизионных приставок и написала для них собственный движок Flow. Он раскладывает элементы страницы параллельно на всех ядрах процессора и рисует всё прямо на видеокарте.",
+          "29 декабря 2020 года Ekioh впервые выложила публичное превью Flow для Raspberry Pi 400. В апреле 2025 года Flow прошёл 90% Web Platform Tests: это одно из условий Apple, чтобы чужой движок пустили на iPhone в Евросоюзе."
+        ],
+        "f": [
+          "По данным Ekioh, в тесте MotionMark Flow был на 50% быстрее Safari и втрое быстрее Chrome.",
+          "Flow не использует код ни одного другого браузерного движка для раскладки страниц.",
+          "Raspberry Pi выбрали для превью потому, что железо у всех одинаковое и похоже на приставки."
+        ]
+      },
+      "en": {
+        "h": "A from-scratch engine that lays out a page on every core at once.",
+        "s": [
+          "Ekioh spent years building HTML interfaces for TV set-top boxes and wrote its own engine for them, Flow. It lays out page elements in parallel across all CPU cores and draws everything directly on the GPU.",
+          "On 29 December 2020 Ekioh released the first public Flow preview, for the Raspberry Pi 400. In April 2025 Flow passed 90% of the Web Platform Tests, one of Apple's conditions for allowing a third-party engine on iPhones in the EU."
+        ],
+        "f": [
+          "Ekioh says Flow ran MotionMark 50% faster than Safari and three times faster than Chrome.",
+          "Flow does not share its layout engine with any other browser.",
+          "The Raspberry Pi was chosen for the preview because its fixed hardware resembles set-top boxes."
+        ]
+      },
+      "ui": {
+        "platform": "linux",
+        "layout": "Minimal window on Raspberry Pi OS: a thin bar with an address field and basic navigation (added in 7.0.1), no bookmarks, no settings pages. Light, plain.",
+        "palette": {"bg": "#ffffff", "tool": "#efefef", "accent": "#e4007c", "ink": "#111111"},
+        "newTab": "A Flow welcome page with a URL field; wrong URLs lead to an error page rather than a search.",
+        "features": [
+          {"name": "Parallel layout overlay", "what": "Elements are laid out concurrently. Simulate with an overlay that colours blocks by the core that handled them and a cores slider."},
+          {"name": "GPU rendering stats", "what": "Smooth animation on weak hardware. Simulate an FPS meter that stays at 60 while a mock animation runs."},
+          {"name": "Preview warning", "what": "Technology preview with missing security features, careful with passwords. Simulate a first-run banner."},
+          {"name": "No search fallback", "what": "A mistyped address gives an error page instead of search results. Simulate by sending anything that is not a known mock URL to an error page."}
+        ],
+        "refs": ["https://www.ekioh.com/flow-browser/", "https://support.ekioh.com/download/", "https://www.ekioh.com/blog/flow-raspberry-pi/"]
+      },
+      "sources": [
+        "https://www.ekioh.com/blog/flow-raspberry-pi/",
+        "https://www.ekioh.com/news/flow-preview-raspberry-pi/",
+        "https://www.ekioh.com/flow-browser/",
+        "https://support.ekioh.com/download/",
+        "https://www.theregister.com/software/2025/04/30/alt-browser-flow-breezes-through-90-of-web-tests/1338284"
+      ]
+    },
+    {
+      "id": "ardia",
+      "name": "Ardia",
+      "born": "2026-10-12",
+      "died": null,
+      "status": "alive",
+      "engine": "blink",
+      "engineName": "Blink (Chromium, privacy patches from Helium)",
+      "parents": [
+        {
+          "id": "arc",
+          "kind": "idea"
+        },
+        {
+          "id": "dia",
+          "kind": "idea"
+        },
+        {
+          "id": "helium",
+          "kind": "code"
+        },
+        {
+          "id": "chrome",
+          "kind": "engine"
+        }
+      ],
+      "maker": "the Ardia project (open source)",
+      "makerRu": "проект Ardia (открытый код)",
+      "os": "macOS, Windows, Linux; iPhone and Android companions",
+      "osRu": "macOS, Windows, Linux; приложения для iPhone и Android",
+      "url": "https://ardia.dev/",
+      "bracket": 1,
+      "evidence": "Users unmeasured. GitHub: 4,887 stars and about 586,000 release-asset downloads on 2026-12-19 (includes nightlies and updates).",
+      "evidenceSource": "https://github.com/ardia-browser/ardia",
+      "ru": {
+        "h": "Arc плюс Dia в одном названии и в одном окне.",
+        "s": [
+          "Имя сложено из Arc и Dia: боковая панель от первого, внешний лоск от второго. Репозиторий открылся 19 июня 2026 года, первая стабильная версия на GitHub, 0.2.33, вышла 12 октября, за десять дней до новости о закрытии Arc.",
+          "Внутри настоящий Chromium с патчами приватности из Helium, а само окно написано на Rust. uBlock Origin встроен целиком, зато встроенного ИИ нет: для своих агентов есть командная строка ardia."
+        ],
+        "f": [
+          "Лозунг проекта: «Touch grass», то есть «выйди на улицу».",
+          "Из Arc переезжают пространства, закреплённые вкладки, папки, темы и даже правила Air Traffic Control.",
+          "Адресную строку можно убрать в боковую панель, и страница займёт всё окно до верха."
+        ]
+      },
+      "en": {
+        "h": "Arc plus Dia, in the name and in the window.",
+        "s": [
+          "The name is Arc and Dia put together: the sidebar of the first, the polish of the second. The repository opened on 19 June 2026, and the first stable release on GitHub, 0.2.33, came out on 12 October, ten days before the news that Arc was closing.",
+          "Inside is real Chromium with privacy patches from Helium, and the window itself is written in Rust. The full uBlock Origin is built in, while AI is not: for your own agents there is an ardia command line."
+        ],
+        "f": [
+          "The project's slogan is “Touch grass.”",
+          "Spaces, pinned tabs, folders, themes and even Air Traffic Control rules move over from Arc.",
+          "The address bar can move into the sidebar, and then the page runs to the top of the window."
+        ]
+      },
+      "ui": {
+        "platform": "macos",
+        "layout": "Rose-tinted sidebar with three favourite tiles, tabs and a New Tab row; a white bar over the page with sidebar toggle, back, forward, reload and a left-aligned address. The address bar can move into the sidebar.",
+        "palette": {
+          "bg": "#ead6da",
+          "tool": "#ffffff",
+          "accent": "#7fa6c9",
+          "ink": "#1d1d1f"
+        },
+        "newTab": "Command bar over an empty page.",
+        "features": [
+          {
+            "name": "Address bar in the sidebar",
+            "what": "A switch moves the address between the bar and the sidebar."
+          },
+          {
+            "name": "uBlock Origin",
+            "what": "Counter and per-site switch."
+          },
+          {
+            "name": "Little Ardia",
+            "what": "A small window with one page."
+          },
+          {
+            "name": "Recently Cleaned",
+            "what": "Old tabs are swept away and can be restored."
+          }
+        ],
+        "refs": [
+          "https://ardia.dev/",
+          "https://github.com/ardia-browser/ardia"
+        ]
+      },
+      "sources": [
+        "https://ardia.dev/",
+        "https://github.com/ardia-browser/ardia",
+        "https://ardia.dev/arc/",
+        "https://github.com/igorsyrbu/awesome-arc-alternatives"
+      ]
+    },
+    {
+      "id": "cra",
+      "name": "Cra",
+      "born": "2026-10-25",
+      "died": null,
+      "status": "alive",
+      "engine": "blink",
+      "engineName": "Blink (Chromium)",
+      "parents": [
+        {
+          "id": "arc",
+          "kind": "idea"
+        },
+        {
+          "id": "chrome",
+          "kind": "engine"
+        }
+      ],
+      "maker": "Victor Kildahl",
+      "makerRu": "Виктор Кильдаль (Victor Kildahl)",
+      "os": "macOS, iOS",
+      "osRu": "macOS, iOS",
+      "url": "https://crabrowser.app/",
+      "bracket": 1,
+      "evidence": "Users unmeasured. GitHub: 1,302 stars and about 253,000 release-asset downloads on 2026-12-19 (includes engine builds and updates).",
+      "evidenceSource": "https://github.com/VictorKildahl/cra",
+      "ru": {
+        "h": "Замена Arc один к одному, начатая через три дня после новости.",
+        "s": [
+          "22 октября 2026 года The Browser Company объявила, что Arc закроется. 25 октября датчанин Виктор Кильдаль выложил Cra 0.1.0, а 15 декабря, за неделю до отключения Arc, вышла версия 1.0.",
+          "Цель заявлена прямо: заменить Arc один к одному. Есть пространства, избранное, папки, вкладки «Сегодня» с автоархивом, бусты, Split View и те же сочетания клавиш. Приложение написано на Swift, страницы рисует Chromium, а код открыт под лицензией MIT."
+        ],
+        "f": [
+          "На сайте Cra написано: «Arc is ending. Your spaces don't have to», то есть «Arc заканчивается, а ваши пространства не обязаны».",
+          "Little Arc здесь называется Little Window.",
+          "Netflix и другие сервисы с защитой идут через движок Safari: у Chromium в открытых сборках нет нужного модуля."
+        ]
+      },
+      "en": {
+        "h": "A one-to-one Arc replacement, started three days after the news.",
+        "s": [
+          "On 22 October 2026 The Browser Company said Arc would shut down. On 25 October Victor Kildahl of Denmark published Cra 0.1.0, and on 15 December, a week before Arc's last day, came version 1.0.",
+          "The goal is stated plainly: replace Arc one to one. It has spaces, favorites, folders, Today tabs that archive themselves, boosts, split view and the same shortcuts. The app is written in Swift, pages are drawn by Chromium, and the code is open under the MIT licence."
+        ],
+        "f": [
+          "Cra's website says: “Arc is ending. Your spaces don't have to.”",
+          "Little Arc is called Little Window here.",
+          "Netflix and other protected streaming play through Safari's engine, because open Chromium builds lack the module they need."
+        ]
+      },
+      "ui": {
+        "platform": "macos",
+        "layout": "Arc's window: lavender to pink sidebar with two rows of four favorites, a space header, folders, a divider and Today tabs; a bar over the page with the address in the centre and a split button.",
+        "palette": {
+          "bg": "#e2dcf7",
+          "tool": "#3b5bea",
+          "accent": "#f6c34a",
+          "ink": "#1d1d1f"
+        },
+        "newTab": "Command bar over the space's empty page.",
+        "features": [
+          {
+            "name": "Little Window",
+            "what": "A small separate window."
+          },
+          {
+            "name": "Boosts, Library, Split View",
+            "what": "As in Arc."
+          },
+          {
+            "name": "Folders",
+            "what": "Collapsible folders among pinned tabs."
+          }
+        ],
+        "refs": [
+          "https://crabrowser.app/",
+          "https://github.com/VictorKildahl/cra"
+        ]
+      },
+      "sources": [
+        "https://crabrowser.app/",
+        "https://github.com/VictorKildahl/cra",
+        "https://github.com/VictorKildahl/cra/releases",
+        "https://techcrunch.com/2026/10/22/arc-browser-sunsets-december-22-as-the-browser-company-doubles-down-on-dia/"
+      ]
+    },
+    {
+      "id": "crest",
+      "name": "Crest",
+      "born": "2026-08-18",
+      "died": null,
+      "status": "alive",
+      "engine": "blink",
+      "engineName": "Blink (Chromium), or WebKit per site",
+      "parents": [
+        {
+          "id": "arc",
+          "kind": "idea"
+        },
+        {
+          "id": "chrome",
+          "kind": "engine"
+        },
+        {
+          "id": "safari",
+          "kind": "engine"
+        }
+      ],
+      "maker": "the Crest project (open source)",
+      "makerRu": "проект Crest (открытый код)",
+      "os": "macOS, iOS, iPadOS; a Windows alpha",
+      "osRu": "macOS, iOS, iPadOS; альфа для Windows",
+      "url": "https://crestbrowser.com/",
+      "bracket": 1,
+      "evidence": "Users unmeasured. GitHub: 1,617 stars and about 220,000 release-asset downloads on 2026-12-19 (includes test builds and updates).",
+      "evidenceSource": "https://github.com/crest-browser/Crest",
+      "ru": {
+        "h": "Два движка в одном окне и герб для каждого пространства.",
+        "s": [
+          "Crest вышел на GitHub 18 августа 2026 года, ещё до новости о закрытии Arc. Его главная идея: пространство это граница. У работы, дома и учёбы свои куки, история, пароли и расширения.",
+          "На Mac страницы открывает Chromium, но любой сайт можно переключить на WebKit, движок Safari. Видео с защитой переезжает туда само. Написан на Swift, код открыт под MPL 2.0."
+        ],
+        "f": [
+          "Crest значит «герб»: у каждого пространства он свой, его рисуют в Crest Studio вместе с цветами.",
+          "Little Arc стал Quick Window, Air Traffic Control стал Link Routing, а архив называется Space cleanup.",
+          "Есть бесплатные приложения для iPhone и iPad, там работает только WebKit."
+        ]
+      },
+      "en": {
+        "h": "Two engines in one window, and a crest for every space.",
+        "s": [
+          "Crest appeared on GitHub on 18 August 2026, before the news that Arc was closing. Its main idea is that a space is a boundary: work, home and study each get their own cookies, history, passwords and extensions.",
+          "On the Mac pages open in Chromium, but any site can be switched to WebKit, Safari's engine. Protected video moves there by itself. It is written in Swift, and the code is open under MPL 2.0."
+        ],
+        "f": [
+          "Each space has a crest of its own, drawn in Crest Studio together with its colours.",
+          "Little Arc became Quick Window, Air Traffic Control became Link Routing, and the archive is called Space cleanup.",
+          "There are free apps for iPhone and iPad, where only WebKit runs."
+        ]
+      },
+      "ui": {
+        "platform": "macos",
+        "layout": "Dark navy sidebar with a two-line address field, a row of four pins, the space name with its crest, folders, a divider, New Tab and current tabs; at the bottom a sidebar button, a pill of spaces and the archive. The command palette opens in the middle of the window.",
+        "palette": {
+          "bg": "#16243b",
+          "tool": "#2b4a6b",
+          "accent": "#e2603c",
+          "ink": "#f2f4f8"
+        },
+        "newTab": "Command palette over an empty page.",
+        "features": [
+          {
+            "name": "Engine per site",
+            "what": "Open the site in Chromium or WebKit from the address field."
+          },
+          {
+            "name": "Crest Studio",
+            "what": "Colour sets and a crest for each space."
+          },
+          {
+            "name": "Quick Window",
+            "what": "A small separate window."
+          },
+          {
+            "name": "Split View",
+            "what": "Two pages side by side."
+          }
+        ],
+        "refs": [
+          "https://crestbrowser.com/",
+          "https://github.com/crest-browser/Crest"
+        ]
+      },
+      "sources": [
+        "https://crestbrowser.com/",
+        "https://github.com/crest-browser/Crest",
+        "https://github.com/igorsyrbu/awesome-arc-alternatives"
+      ]
+    },
+    {
+      "id": "nook",
+      "name": "Nook",
+      "born": "2025-10-07",
+      "died": null,
+      "status": "alive",
+      "engine": "webkit",
+      "engineName": "WebKit",
+      "parents": [
+        {
+          "id": "arc",
+          "kind": "idea"
+        },
+        {
+          "id": "safari",
+          "kind": "engine"
+        }
+      ],
+      "maker": "the Nook project (open source)",
+      "makerRu": "проект Nook (открытый код)",
+      "os": "macOS",
+      "osRu": "macOS",
+      "url": "https://browsewithnook.com/",
+      "bracket": 1,
+      "evidence": "Users unmeasured. GitHub: 2,099 stars and about 24,000 release downloads on 2026-12-19.",
+      "evidenceSource": "https://github.com/nook-browser/Nook",
+      "ru": {
+        "h": "«Новый браузер, который не принадлежит Atlassian».",
+        "s": [
+          "Так Nook описывает себя на GitHub. 4 сентября 2025 года Atlassian объявила о покупке The Browser Company, создателей Arc, а через месяц, 7 октября, вышел Nook 1.0.1: лёгкий браузер для Mac на WebKit, где всё начинается с боковой панели.",
+          "Потом проект затих. В сентябре 2026 года разработку продолжил новый ведущий, и к ноябрю вышла версия 1.7 с расширениями и блокировщиком рекламы. Лицензия GPL 3.0."
+        ],
+        "f": [
+          "Запускается за 0,54 секунды, по замерам самого проекта.",
+          "Новая функция Look It Up сделана по мотивам Arc Search и старых роликов The Browser Company.",
+          "Кнопка со звёздочкой открывает чат о странице; вкладки раскладывает по группам Apple Intelligence прямо на Mac."
+        ]
+      },
+      "en": {
+        "h": "“A new browser, not owned by Atlassian.”",
+        "s": [
+          "That is how Nook describes itself on GitHub. On 4 September 2025 Atlassian announced it was buying The Browser Company, the makers of Arc, and a month later, on 7 October, came Nook 1.0.1: a light WebKit browser for the Mac where everything starts from the sidebar.",
+          "Then the project went quiet. In September 2026 a new maintainer picked it up, and by November version 1.7 was out with extensions and an ad blocker. The licence is GPL 3.0."
+        ],
+        "f": [
+          "It launches in 0.54 seconds, by the project's own measurements.",
+          "A new feature, Look It Up, is inspired by Arc Search and The Browser Company's early demo videos.",
+          "The star button opens a chat about the page; Apple Intelligence sorts tabs into groups on the Mac itself."
+        ]
+      },
+      "ui": {
+        "platform": "macos",
+        "layout": "Pale lavender sidebar: window buttons, sidebar toggle, back, forward, reload; an address field with a grey path; four favourites in a row; the space with a dot; folders; New Tab; tabs. At the bottom archive, a star for the chat, spaces and a plus. The page sits in a rounded card.",
+        "palette": {
+          "bg": "#eef0fb",
+          "tool": "#ffffff",
+          "accent": "#1f4d3a",
+          "ink": "#1d1d1f"
+        },
+        "newTab": "Cmd+T lists open tabs and finds them as you type.",
+        "features": [
+          {
+            "name": "Chat about the page",
+            "what": "A side panel that answers from the open page."
+          },
+          {
+            "name": "Folders",
+            "what": "Collapsible folders among saved tabs."
+          },
+          {
+            "name": "Peek and Split View",
+            "what": "As in Arc."
+          }
+        ],
+        "refs": [
+          "https://github.com/nook-browser/Nook",
+          "https://browsewithnook.com/"
+        ]
+      },
+      "sources": [
+        "https://github.com/nook-browser/Nook",
+        "https://browsewithnook.com/",
+        "https://github.com/nook-browser/Nook/releases/tag/v1.7.0",
+        "https://techcrunch.com/2025/09/04/atlassian-to-buy-arc-developer-the-browser-company-for-610m"
+      ]
+    },
+    {
+      "id": "ora",
+      "name": "Ora",
+      "born": "2025-09-04",
+      "died": null,
+      "status": "alive",
+      "engine": "webkit",
+      "engineName": "WebKit",
+      "parents": [
+        {
+          "id": "arc",
+          "kind": "idea"
+        },
+        {
+          "id": "safari",
+          "kind": "engine"
+        }
+      ],
+      "maker": "the Ora project (open source)",
+      "makerRu": "проект Ora (открытый код)",
+      "os": "macOS",
+      "osRu": "macOS",
+      "url": "https://orabrowser.com/",
+      "bracket": 1,
+      "evidence": "Users unmeasured. GitHub: 2,236 stars and about 19,000 release downloads on 2026-12-19.",
+      "evidenceSource": "https://github.com/the-ora/browser",
+      "ru": {
+        "h": "Меньше шума, больше страниц.",
+        "s": [
+          "Первая сборка Ora появилась на GitHub 4 сентября 2025 года, в тот самый день, когда Atlassian объявила о покупке создателей Arc. Это небольшой браузер для Mac на WebKit: боковая панель, пространства, закреплённые вкладки и уборка забытых вкладок.",
+          "Авторы не торопятся и честно пишут в README: «Ora ещё не готова для ежедневного использования». Разделённый экран, папки и расширения пока в планах. Лицензия GPL 3.0."
+        ],
+        "f": [
+          "На пустой вкладке написано «Less noise, more browsing», и больше там ничего нет, кроме строки запуска.",
+          "Из строки запуска можно спросить не только поисковик, но и ИИ-чат.",
+          "Активная вкладка в светлой теме чёрная: в Ora это видно сразу."
+        ]
+      },
+      "en": {
+        "h": "Less noise, more browsing.",
+        "s": [
+          "Ora's first build appeared on GitHub on 4 September 2025, the very day Atlassian announced it was buying the makers of Arc. It is a small WebKit browser for the Mac: a sidebar, spaces, pinned tabs and a cleanup of forgotten ones.",
+          "Its authors are in no hurry and say so in the README: “Ora is still in active development and is not ready for daily use yet.” Split view, folders and extensions are still on the roadmap. The licence is GPL 3.0."
+        ],
+        "f": [
+          "An empty tab says “Less noise, more browsing” and holds nothing else but the launcher.",
+          "The launcher can ask an AI chat as well as a search engine.",
+          "In the light theme the active tab is black, which makes Ora easy to recognise."
+        ]
+      },
+      "ui": {
+        "platform": "macos",
+        "layout": "Peach sidebar with three favourite tiles, pinned tabs and tabs; the active tab is nearly black in the light theme. A bar over the page with the address in the centre. The home page shows the launcher, the logo and the slogan.",
+        "palette": {
+          "bg": "#f8f0e7",
+          "tool": "#ffffff",
+          "accent": "#f16d34",
+          "ink": "#141414"
+        },
+        "newTab": "Launcher over the words “Less noise, more browsing.”",
+        "features": [
+          {
+            "name": "Launcher",
+            "what": "One field for addresses, search and open tabs."
+          },
+          {
+            "name": "Spaces",
+            "what": "Switched at the bottom of the sidebar."
+          },
+          {
+            "name": "Tab cleanup",
+            "what": "Inactive tabs close after a set time."
+          }
+        ],
+        "refs": [
+          "https://github.com/the-ora/browser",
+          "https://orabrowser.com/"
+        ]
+      },
+      "sources": [
+        "https://github.com/the-ora/browser",
+        "https://orabrowser.com/",
+        "https://github.com/the-ora/browser/blob/main/ROADMAP.md",
+        "https://techcrunch.com/2025/09/04/atlassian-to-buy-arc-developer-the-browser-company-for-610m"
+      ]
+    },
+    {
+      "id": "zephium",
+      "name": "Zephium",
+      "born": "2026-10-04",
+      "died": null,
+      "status": "alive",
+      "engine": "webkit",
+      "engineName": "WebKit (Mac), WebView2 (Windows)",
+      "parents": [
+        {
+          "id": "arc",
+          "kind": "idea"
+        },
+        {
+          "id": "safari",
+          "kind": "engine"
+        },
+        {
+          "id": "brave",
+          "kind": "code"
+        }
+      ],
+      "maker": "Crynta and contributors",
+      "makerRu": "Crynta и участники проекта",
+      "os": "macOS, Windows",
+      "osRu": "macOS, Windows",
+      "url": "https://zephium.app/",
+      "bracket": 1,
+      "evidence": "Users unmeasured. GitHub: 1,411 stars and about 132,000 release downloads on 2026-12-19 (includes updates).",
+      "evidenceSource": "https://github.com/zephium-browser/Zephium",
+      "ru": {
+        "h": "Небо вместо новой вкладки и холст, где работают агенты.",
+        "s": [
+          "Формула от авторов: экономность Safari, защита Brave, дизайн Arc. Zephium написан на Rust и берёт движок у самой системы: WebKit на Mac и WebView2 на Windows. Поэтому он весит около 30 МБ. Первая бета вышла 4 октября 2026 года.",
+          "Переключатель наверху ведёт из обычного браузера в Work, бесконечный холст. Там описываешь задачу словами, а помощники читают сайты у тебя на глазах и выкладывают ответ, таблицы и планы."
+        ],
+        "f": [
+          "Рекламу блокирует тот же открытый модуль, что и в Brave: adblock-rust.",
+          "Новая вкладка показывает небо, время и сколько трекеров не пустили.",
+          "Ключи от моделей можно принести свои или запустить модель прямо на компьютере."
+        ]
+      },
+      "en": {
+        "h": "A sky for a new tab, and a canvas where agents work.",
+        "s": [
+          "The authors' formula is “Safari's efficiency. Brave's protection. Arc's design.” Zephium is written in Rust and borrows its engine from the system: WebKit on the Mac and WebView2 on Windows, so it weighs about 30 MB. The first beta came out on 4 October 2026.",
+          "A switch at the top leads from the ordinary browser to Work, an endless canvas. You describe a task in words, and helpers read sites in plain sight and lay out the answer, tables and plans."
+        ],
+        "f": [
+          "Ads are blocked by the same open module as in Brave: adblock-rust.",
+          "A new tab shows the sky, the time and how many trackers were kept out.",
+          "You can bring your own model keys or run a model on your computer."
+        ]
+      },
+      "ui": {
+        "platform": "macos",
+        "layout": "A sidebar of translucent sky: a Browse and Work switch, a centred address field, the space with a plus, tabs; at the bottom a profile button and pinned sites. The new tab is a blue sky with clouds, the wordmark, time and date, a search field at the top and the day's figures at the foot.",
+        "palette": {
+          "bg": "#9ccbf5",
+          "tool": "#ffffff",
+          "accent": "#2f7fe0",
+          "ink": "#16324f"
+        },
+        "newTab": "Sky, wordmark, time, search field, blocked ads, focus time and tasks due.",
+        "features": [
+          {
+            "name": "Work",
+            "what": "A canvas: describe an outcome, helpers read pages and lay out the result."
+          },
+          {
+            "name": "Ask Zephium",
+            "what": "Cmd+E opens an assistant that reads the page."
+          },
+          {
+            "name": "Tasks",
+            "what": "A small list on the new tab."
+          }
+        ],
+        "refs": [
+          "https://zephium.app/",
+          "https://github.com/zephium-browser/Zephium"
+        ]
+      },
+      "sources": [
+        "https://zephium.app/",
+        "https://github.com/zephium-browser/Zephium",
+        "https://github.com/zephium-browser/Zephium/releases"
+      ]
+    }
+  ]
+}

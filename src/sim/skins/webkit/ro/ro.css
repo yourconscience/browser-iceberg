@@ -1,0 +1,28 @@
+/* The RISC OS desktop: its 16 colour palette, slabbed buttons, writable icons and scroll bars. Used under .ro. */
+.ro { --r1: #ddd; --r2: #bbb; --r3: #999; --r4: #777; --r5: #555; --cream: #eeeebb; --blue: #004499; --orange: #ffbb00; --red: #dd0000; --green: #558800; --ro-font: 14px/1.2 "Arimo", Helvetica, Arial, sans-serif; font: var(--ro-font); color: #000; }
+.ro button, .ro input, .ro textarea, .ro select { font: inherit; color: inherit; }
+.ro-b { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 26px; padding: 0 14px; border: 0; background: var(--r1); box-shadow: inset 2px 2px #fff, inset -2px -2px var(--r4); cursor: default; white-space: nowrap; }
+.ro-b:active:not(:disabled), .ro-b.on { background: #eec; box-shadow: inset 2px 2px var(--r4), inset -2px -2px #fff; }
+.ro-b:disabled { color: var(--r3); }
+/* The default action button sits in a cream channel. */
+.ro-def { padding: 4px; display: inline-flex; background: var(--cream); box-shadow: inset 2px 2px var(--r4), inset -2px -2px #fff; }
+.ro-in { min-height: 26px; padding: 2px 6px; border: 2px solid; border-color: var(--r4) #fff #fff var(--r4); background: #fff; outline: 0; min-width: 0; }
+.ro-in:focus { background: #fffff0; }
+.ro-chk { display: flex; align-items: center; gap: 8px; min-height: 24px; cursor: default; }
+.ro-chk input { appearance: none; flex: none; width: 18px; height: 18px; margin: 0; background: #fff; border: 2px solid; border-color: var(--r4) #fff #fff var(--r4); display: grid; place-items: center; }
+.ro-chk input[type="radio"] { border-radius: 50%; }
+.ro-chk input:checked::after { content: ""; width: 9px; height: 9px; background: var(--green); clip-path: polygon(0 50%, 20% 35%, 40% 60%, 85% 0, 100% 15%, 42% 100%); }
+.ro-chk input[type="radio"]:checked::after { clip-path: none; border-radius: 50%; background: var(--red); }
+.ro-grp { position: relative; margin-top: 8px; padding: 14px 10px 10px; border: 2px groove #eee; display: grid; gap: 8px; }
+.ro-grp > b { position: absolute; top: -9px; left: 8px; padding: 0 4px; background: var(--r1); font-weight: 400; }
+.ro ::-webkit-scrollbar { width: 22px; height: 22px; }
+.ro ::-webkit-scrollbar-track { background: var(--r3); border: 1px solid #000; box-shadow: inset 2px 2px var(--r4); }
+.ro ::-webkit-scrollbar-thumb { border: 1px solid #000; background: linear-gradient(90deg, #fff 0 2px, var(--r1) 2px calc(100% - 2px), var(--r4) calc(100% - 2px)); }
+.ro ::-webkit-scrollbar-thumb:horizontal { background: linear-gradient(#fff 0 2px, var(--r1) 2px calc(100% - 2px), var(--r4) calc(100% - 2px)); }
+.ro ::-webkit-scrollbar-button:single-button { display: block; width: 22px; height: 22px; border: 1px solid #000; background-color: var(--r1); background-position: center; background-repeat: no-repeat; }
+.ro ::-webkit-scrollbar-button:single-button:vertical:decrement { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cpath d='M1 11l6-9 6 9z' fill='%23444'/%3E%3C/svg%3E"); }
+.ro ::-webkit-scrollbar-button:single-button:vertical:increment { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cpath d='M1 3l6 9 6-9z' fill='%23444'/%3E%3C/svg%3E"); }
+.ro ::-webkit-scrollbar-button:single-button:horizontal:decrement { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cpath d='M11 1L2 7l9 6z' fill='%23444'/%3E%3C/svg%3E"); }
+.ro ::-webkit-scrollbar-button:single-button:horizontal:increment { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cpath d='M3 1l9 6-9 6z' fill='%23444'/%3E%3C/svg%3E"); }
+.ro ::-webkit-scrollbar-corner { background: var(--r1); }
+@media (pointer: coarse) { .ro-b { min-height: 40px; } .ro-in { min-height: 40px; font-size: 16px !important; } .ro-chk { min-height: 40px; } .ro ::-webkit-scrollbar { width: 14px; height: 14px; } }

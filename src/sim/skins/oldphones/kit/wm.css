@@ -1,0 +1,26 @@
+/* Windows Mobile look shared by the Pocket PC device and its browsers: bars, pop-up menus, lists, tabs at the bottom, scroll bars. */
+.wm { --wm-a: #4f86d9; --wm-b: #1f4fa3; --wm-line: #9fb3d3; font: 12px/1.25 var(--op-tahoma, Tahoma, "OP Noto", sans-serif); color: #000; background: #fff; display: flex; flex-direction: column;
+  --opf: 2px solid #1f4fa3; --opf-off: 0px; --opf-bg: #dce8fb; --lens: 2px solid #1f4fa3;
+  --m-bg: #fff; --m-border: 1px solid #16305e; --m-row: 24px; --m-pad: 0 9px; --m-sel: #1f4fa3; --m-dis: #9a9a9a; --m-line: transparent;
+  --d-border: 1px solid #16305e; --d-t-bg: linear-gradient(var(--wm-a), var(--wm-b)); --d-t-ink: #fff; --d-m: auto 10px; --d-b-bg: linear-gradient(#fff, #dfe5ef); --d-b-border: 1px solid #16305e; --d-b-h: 26px; --d-b-on: #dce8fb; --d-scrim: rgba(255, 255, 255, .35); --d-sh: 3px 3px 0 rgba(0, 0, 0, .25); --d-ic: #1f4fa3; }
+.wm .pd { justify-content: center; } .wm .pd-b { margin: 0 10px; } .wm .pd-t { padding: 5px 8px; } .wm .pd-btn { border-radius: 2px; }
+.wm-bar { flex: none; position: relative; z-index: 26; display: flex; align-items: stretch; height: 27px; background: linear-gradient(#f4f7fc, #cdd9ec 55%, #b6c6e0); border-top: 1px solid #6b84b0; }
+.wm-bar button { display: grid; place-items: center; min-width: 27px; padding: 0 6px; border: 0; background: transparent; color: #10254c; } .wm-bar button.t { padding: 0 8px; font-weight: 700; } .wm-bar button:disabled { color: #9aa9c2; } .wm-bar button.on, .wm-bar button:not(:disabled):active { background: #1f4fa3; color: #fff; }
+.wm-bar .sp { flex: 1; }
+.wm-pop { box-shadow: 2px 2px 4px rgba(0, 0, 0, .35); }
+.wm-full { position: absolute; inset: 0; z-index: 14; display: flex; flex-direction: column; background: #fff; }
+.wm-h { flex: none; padding: 5px 8px; font-weight: 700; color: #1f4fa3; border-bottom: 1px solid #1f4fa3; }
+.wm-l { flex: 1; min-height: 0; overflow-y: auto; position: relative; }
+.wm-l > button { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 30px; padding: 3px 8px; border: 0; border-bottom: 1px solid #e3eaf5; background: transparent; text-align: left; } .wm-l > button > span { flex: 1; min-width: 0; display: grid; } .wm-l b, .wm-l small { font-weight: 400; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .wm-l small { color: #5c6b84; } .wm-l > button.sel { background: #1f4fa3; color: #fff; } .wm-l > button.sel small { color: #cfdcf3; } .wm-l svg { color: #2f6cc9; } .wm-l .sel svg { color: #fff; }
+.wm-l p { margin: 12px 10px; color: #5c6b84; }
+.wm-tabs { flex: none; display: flex; gap: 2px; padding: 0 4px; height: 25px; border-top: 1px solid #16305e; background: #e7edf7; } .wm-tabs button { padding: 0 9px; height: 21px; border: 1px solid #16305e; border-top: 0; border-radius: 0 0 4px 4px; background: #cdd9ec; } .wm-tabs button.on { height: 24px; margin-top: -1px; background: #fff; font-weight: 700; }
+.wm-btn { min-height: 27px; padding: 0 12px; border: 1px solid #16305e; border-radius: 2px; background: linear-gradient(#fff, #dfe5ef); } .wm-btn:active { background: #1f4fa3; color: #fff; } .wm-btn:disabled { color: #9a9a9a; border-color: #9aa9c2; }
+.wm-row { display: flex; align-items: center; gap: 8px; min-height: 29px; padding: 2px 10px; } .wm-row input[type="checkbox"] { -webkit-appearance: none; appearance: none; width: 15px; height: 15px; margin: 0; border: 1px solid #16305e; background: #fff; display: grid; place-items: center; } .wm-row input[type="checkbox"]:checked::after { content: ""; width: 4px; height: 8px; border: solid #1f4fa3; border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(42deg); }
+.wm-sb::-webkit-scrollbar, .wm-l::-webkit-scrollbar { width: 12px; height: 12px; background: #e7edf7; }
+.wm-sb::-webkit-scrollbar-thumb, .wm-l::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #f4f7fc, #b6c6e0); border: 1px solid #6b84b0; }
+.wm-sb::-webkit-scrollbar-button:single-button { display: block; width: 12px; height: 12px; border: 1px solid #6b84b0; background: #dbe5f5 center no-repeat; }
+.wm-sb::-webkit-scrollbar-button:single-button:vertical:decrement { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4'%3E%3Cpath d='M0 4 3.500 0 7 4z' fill='%2310254c'/%3E%3C/svg%3E"); }
+.wm-sb::-webkit-scrollbar-button:single-button:vertical:increment { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4'%3E%3Cpath d='M0 0 3.500 4 7 0z' fill='%2310254c'/%3E%3C/svg%3E"); }
+.wm-sb::-webkit-scrollbar-button:single-button:horizontal:decrement { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='7'%3E%3Cpath d='M4 0 0 3.500 4 7z' fill='%2310254c'/%3E%3C/svg%3E"); }
+.wm-sb::-webkit-scrollbar-button:single-button:horizontal:increment { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='7'%3E%3Cpath d='M0 0 4 3.500 0 7z' fill='%2310254c'/%3E%3C/svg%3E"); }
+.wm-sb::-webkit-scrollbar-corner { background: #e7edf7; }

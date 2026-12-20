@@ -1,0 +1,5 @@
+/* UI fonts of the WebKit and independent-engine skins (files and licenses: public/fonts/ui/). */
+@font-face { font-family: "Adwaita Sans"; font-weight: 300 800; font-display: swap; src: url(/fonts/ui/adwaita-sans-wght.woff2) format("woff2-variations"); }
+@font-face { font-family: "Arimo"; font-weight: 400 700; font-display: swap; src: url(/fonts/ui/arimo-wght.woff2) format("woff2-variations"); }
+@font-face { font-family: "Wk Open Sans"; font-weight: 300 700; font-display: swap; src: url(/fonts/ui/open-sans-wght.woff2) format("woff2-variations"); }
+@font-face { font-family: "Wk Noto Sans"; font-weight: 400 700; font-stretch: 87.5% 100%; font-display: swap; src: url(/fonts/ui/noto-sans-wdth-wght.woff2) format("woff2-variations"); }

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Browser Iceberg · Айсберг браузеров</title>
+<meta name="description" content="The Browser Iceberg: 82 desktop and phone browsers, from WorldWideWeb to Ladybird, every one runnable full screen. Айсберг браузеров: 82 браузера для компьютеров и телефонов, от WorldWideWeb 1990 года до Ladybird и ИИ-браузеров. Любой можно запустить на весь экран.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Browser Iceberg">
+<meta property="og:url" content="https://browsers.gamrevinu.com/">
+<meta property="og:title" content="The Browser Iceberg">
+<meta property="og:description" content="54 desktop and 28 phone browsers, from WorldWideWeb in 1990 to today. Each one opens as a working simulation of its original interface.">
+<meta property="og:image" content="https://browsers.gamrevinu.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Browser Iceberg: Chrome, Safari, Firefox and other browsers on an iceberg at night">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e3f0f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1622" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="preload" href="/fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  try {
+    var t = localStorage.getItem("theme") || "auto";
+    var d = t === "dark" || (t === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.dataset.theme = d ? "dark" : "light";
+    var q = /[?&]lang=(en|ru)(&|$)/.exec(location.search);
+    var l = (q && q[1]) || localStorage.getItem("lang") || ((navigator.language || "").toLowerCase().indexOf("ru") === 0 ? "ru" : "en");
+    document.documentElement.lang = l;
+    var m = localStorage.getItem("mode");
+    if (!m) {
+      var ua = navigator.userAgent, uad = navigator.userAgentData;
+      m = (uad && uad.mobile) || /Android|iPhone|iPad|iPod|Mobile|Opera Mini|IEMobile|KAIOS|Silk/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? "mobile" : "desktop";
+    }
+    document.documentElement.dataset.mode = m;
+  } catch (e) {}
+</script>
+</head>
+<body>
+<div id="app"><noscript>This page needs JavaScript. Для айсберга нужен JavaScript.</noscript></div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

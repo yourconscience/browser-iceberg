@@ -1,0 +1,44 @@
+// Sprites of the RISC OS simulation on a 34 grid: flat colours of the 16 colour palette with black
+// outlines, drawn here in the manner of the system, none copied from it.
+const C = { w: "#fff", g1: "#ddd", g2: "#bbb", g3: "#999", g4: "#777", g5: "#555", bl: "#004499", sky: "#00bbff", cr: "#eeeebb", gr: "#00cc00", dg: "#558800", or: "#ffbb00", ye: "#eeee00", re: "#dd0000" };
+const o = `stroke="#000" stroke-width="1.2" stroke-linejoin="round"`;
+const page = (inner: string) => `<path d="M7 2.500h15l6 6v23H7z" fill="${C.w}" ${o}/><path d="M22 2.500v6h6" fill="${C.g1}" ${o}/>${inner}`;
+const globe = (cx: number, cy: number, r: number) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${C.sky}" ${o}/><path d="M${cx - r} ${cy}h${2 * r}M${cx} ${cy - r}v${2 * r}M${cx - r * .85} ${cy - r * .5}h${r * 1.7}M${cx - r * .85} ${cy + r * .5}h${r * 1.7}" stroke="${C.bl}" stroke-width="1"/><ellipse cx="${cx}" cy="${cy}" rx="${r * .45}" ry="${r}" fill="none" stroke="${C.bl}" stroke-width="1"/>`;
+
+export const RO: Record<string, string> = {
+  disc: `<path d="M3 12l4-5h20l4 5v13H3z" fill="${C.g2}" ${o}/><path d="M3 12h28" stroke="#000"/><path d="M7 7h20l3 4H4z" fill="${C.w}"/><rect x="6" y="16" width="14" height="3" fill="${C.g5}"/><rect x="24" y="16" width="4" height="3" fill="${C.gr}" stroke="#000" stroke-width=".7"/>`,
+  apps: `<path d="M4 8h26v21H4z" fill="${C.bl}" ${o}/><path d="M4 8l4-4h26l-4 4z" fill="${C.sky}" ${o}/><path d="M30 8l4-4v20l-4 5z" fill="#003377" ${o}/><path d="M17 12l2 4.500 5 .5-3.700 3.300 1.200 4.700-4.500-2.500-4.500 2.500 1.200-4.700L10 17l5-.5z" fill="${C.ye}" ${o}/>`,
+  dir: `<path d="M2.500 9h9l3 3h17v17h-29z" fill="#5fb4e6" ${o}/><path d="M2.500 14h29v15h-29z" fill="#9ad8f8" ${o}/><path d="M4 15.500h26" stroke="#fff"/>`,
+  "dir-open": `<path d="M2.500 9h9l3 3h14v17h-26z" fill="#5fb4e6" ${o}/><path d="M7 17h26l-5 12H2.500z" fill="#9ad8f8" ${o}/>`,
+  text: page(`<path d="M11 13h13M11 17h13M11 21h13M11 25h8" stroke="${C.g5}" stroke-width="1.400"/>`),
+  url: page("") + globe(17, 20, 7.500),
+  sprite: page(`<rect x="10.500" y="13" width="14" height="13" fill="${C.sky}" stroke="#000" stroke-width=".8"/><path d="M11 25.500l4.500-7 3.500 4 2-2 3.500 5z" fill="${C.dg}"/><circle cx="21.500" cy="16" r="1.700" fill="${C.ye}"/>`),
+  netsurf: `${globe(17, 14, 11.500)}<path d="M1.500 23q5-6 9 0t9 0 13 0v9h-31z" fill="${C.bl}" ${o}/><path d="M3 26q5-4 8 0t8 0 11 0" fill="none" stroke="#fff" stroke-width="1.400"/><path d="M20 22l8-14 3 2-7 14z" fill="${C.or}" ${o}/>`,
+  edit: page(`<path d="M11 13h10M11 17h8M11 21h6" stroke="${C.g5}" stroke-width="1.400"/>`) + `<path d="M15 28l13-15 4 3-13 15-5 1.500z" fill="${C.or}" ${o}/>`,
+  alarm: `<circle cx="17" cy="19" r="12" fill="${C.w}" ${o}/><path d="M17 11v8l5 4" stroke="#000" stroke-width="2" fill="none"/><path d="M6 8l5-5M28 8l-5-5" stroke="${C.re}" stroke-width="4"/><path d="M9 29l-3 3M25 29l3 3" stroke="#000" stroke-width="2"/>`,
+  calc: `<rect x="6" y="2.500" width="22" height="29" fill="${C.g2}" ${o}/><rect x="9" y="5.500" width="16" height="6" fill="#bfe0bf" stroke="#000" stroke-width=".8"/>${[0, 1, 2, 3].map((r) => [0, 1, 2].map((c) => `<rect x="${9 + c * 5.600}" y="${14 + r * 4.200}" width="4.200" height="3" fill="${c === 2 ? C.re : C.w}" stroke="#000" stroke-width=".6"/>`).join("")).join("")}`,
+  puzzle: `<rect x="3" y="3" width="28" height="28" fill="${C.g5}" ${o}/>${[0, 1, 2].map((r) => [0, 1, 2].map((c) => (r === 2 && c === 2 ? "" : `<rect x="${5 + c * 8.300}" y="${5 + r * 8.300}" width="7.500" height="7.500" fill="${(r + c) % 2 ? C.cr : C.or}" stroke="#000" stroke-width=".7"/>`)).join("")).join("")}`,
+  boot: `<path d="M9 3h8v15l11 4c3 1 4 3 4 6v2H9z" fill="${C.g4}" ${o}/><path d="M9 26h23" stroke="#000" stroke-width="1.200"/><path d="M11 5v19" stroke="${C.g2}" stroke-width="2"/>`,
+  display: `<rect x="2.500" y="4" width="29" height="21" fill="${C.g1}" ${o}/><rect x="5.500" y="7" width="23" height="15" fill="${C.bl}" stroke="#000" stroke-width=".8"/><rect x="7" y="9" width="5" height="11" fill="${C.re}"/><rect x="12" y="9" width="5" height="11" fill="${C.gr}"/><rect x="17" y="9" width="5" height="11" fill="${C.sky}"/><rect x="22" y="9" width="5" height="11" fill="${C.ye}"/><path d="M11 31h12l-2-6h-8z" fill="${C.g2}" ${o}/>`,
+  switcher: `<rect x="5" y="5" width="24" height="24" rx="2" fill="${C.dg}" ${o}/><rect x="10" y="10" width="14" height="14" fill="#223300" stroke="#000"/><path d="M13 14h8M13 17h8M13 20h5" stroke="#aee05a" stroke-width="1.500"/><path d="M9 5V1.500M14 5V1.500M20 5V1.500M25 5V1.500M9 32.500V29M14 32.500V29M20 32.500V29M25 32.500V29M5 9H1.500M5 14H1.500M5 20H1.500M5 25H1.500M32.500 9H29M32.500 14H29M32.500 20H29M32.500 25H29" stroke="#000" stroke-width="1.500"/>`,
+  // NetSurf toolbar
+  back: `<path d="M3 17L17 4v7h14v12H17v7z" fill="${C.sky}" ${o}/><path d="M6 17L15 9v4h14" fill="none" stroke="#fff" stroke-width="1.500"/>`,
+  fwd: `<path d="M31 17L17 4v7H3v12h14v7z" fill="${C.sky}" ${o}/><path d="M5 13h14V9l8 7" fill="none" stroke="#fff" stroke-width="1.500"/>`,
+  up: `<path d="M17 3l13 14h-7v14H11V17H4z" fill="${C.sky}" ${o}/>`,
+  stop: `<path d="M11 3h12l8 8v12l-8 8H11l-8-8V11z" fill="${C.re}" ${o}/><path d="M11 11l12 12M23 11L11 23" stroke="#fff" stroke-width="3.500"/>`,
+  reload: `<path d="M28 14A11.500 11.500 0 008 10" fill="none" stroke="#000" stroke-width="6"/><path d="M28 14A11.500 11.500 0 008 10" fill="none" stroke="${C.gr}" stroke-width="3.600"/><path d="M3 5l2 11 9-6z" fill="${C.gr}" ${o}/><path d="M6 20a11.500 11.500 0 0020 4" fill="none" stroke="#000" stroke-width="6"/><path d="M6 20a11.500 11.500 0 0020 4" fill="none" stroke="${C.dg}" stroke-width="3.600"/><path d="M31 29l-2-11-9 6z" fill="${C.dg}" ${o}/>`,
+  home: `<path d="M6 16v15h22V16" fill="${C.cr}" ${o}/><path d="M17 3L2 17l3 2L17 8l12 11 3-2z" fill="${C.re}" ${o}/><rect x="14" y="21" width="6" height="10" fill="${C.bl}" ${o}/>`,
+  history: `<rect x="3" y="4" width="10" height="8" fill="${C.w}" ${o}/><rect x="21" y="4" width="10" height="8" fill="${C.w}" ${o}/><rect x="21" y="21" width="10" height="8" fill="${C.ye}" ${o}/><path d="M13 8h8M17 8v17h4" fill="none" stroke="#000" stroke-width="1.600"/>`,
+  save: `<path d="M3 3h25l3 3v25H3z" fill="${C.bl}" ${o}/><rect x="9" y="3.500" width="15" height="10" fill="${C.g1}" stroke="#000" stroke-width=".8"/><rect x="19" y="5" width="3" height="7" fill="${C.bl}"/><rect x="8" y="18" width="18" height="12.500" fill="${C.w}" stroke="#000" stroke-width=".8"/>`,
+  print: `<rect x="9" y="2.500" width="16" height="12" fill="${C.w}" ${o}/><rect x="2.500" y="13" width="29" height="13" fill="${C.g2}" ${o}/><rect x="8" y="21" width="18" height="10.500" fill="${C.w}" ${o}/><rect x="26" y="16" width="3" height="3" fill="${C.gr}"/>`,
+  hotlist: `<path d="M17 3l4.300 9 10 1.300-7.300 6.800 1.900 9.900-8.900-4.900L8.100 30 10 20.100 2.700 13.300l10-1.300z" fill="${C.or}" ${o}/>`,
+  scale: `<circle cx="14" cy="14" r="10.500" fill="${C.w}" ${o}/><path d="M22 22l9 9" stroke="#000" stroke-width="5"/><path d="M9 14h10M14 9v10" stroke="${C.re}" stroke-width="2.500"/>`,
+  find: `<circle cx="14" cy="14" r="10.500" fill="#cfefff" ${o}/><path d="M22 22l9 9" stroke="#000" stroke-width="5"/><path d="M8 13q2-5 7-5" stroke="#fff" stroke-width="2" fill="none"/>`,
+  info: `<circle cx="17" cy="17" r="14" fill="${C.bl}" ${o}/><circle cx="17" cy="10" r="2.500" fill="#fff"/><path d="M13 15h6v10M12 25h11" stroke="#fff" stroke-width="3.500" fill="none"/>`,
+  warn: `<path d="M17 3l15 27H2z" fill="${C.ye}" ${o}/><path d="M17 12v10" stroke="#000" stroke-width="3.500"/><circle cx="17" cy="26" r="2" fill="#000"/>`,
+  cookie: `<circle cx="17" cy="17" r="13" fill="#d9a35a" ${o}/><g fill="#5a3410"><circle cx="12" cy="12" r="2.200"/><circle cx="21" cy="11" r="1.800"/><circle cx="23" cy="20" r="2.400"/><circle cx="14" cy="22" r="2"/><circle cx="17" cy="17" r="1.500"/></g>`,
+};
+export const roPicture = (kind: string): string => ({
+  boat: `<rect width="320" height="200" fill="#00bbff"/><rect y="120" width="320" height="80" fill="#004499"/><path d="M60 118h150l-24 30H84z" fill="#dd0000" stroke="#000"/><path d="M134 40v78M134 46l66 64h-66z" fill="#fff" stroke="#000"/><path d="M128 56l-46 54h46z" fill="#eeeebb" stroke="#000"/><circle cx="268" cy="40" r="20" fill="#eeee00"/><path d="M0 164q40-10 80 0t80 0 80 0 80 0M0 182q40-10 80 0t80 0 80 0 80 0" stroke="#00bbff" fill="none" stroke-width="3"/>`,
+  lighthouse: `<rect width="320" height="200" fill="#003366"/><path d="M0 150h320v50H0z" fill="#001a33"/><path d="M60 200q30-60 110-56t90 56z" fill="#555"/><path d="M148 146l8-96h22l8 96z" fill="#fff" stroke="#000"/><path d="M151 116l2-24h28l2 24zM155 68l1-16h22l1 16z" fill="#dd0000"/><rect x="152" y="34" width="30" height="18" fill="#eeee00" stroke="#000"/><path d="M150 34l17-14 17 14z" fill="#dd0000" stroke="#000"/><path d="M182 40l138-30v56zM152 40L0 14v50z" fill="#eeee00" opacity=".28"/>`,
+})[kind] ?? "";

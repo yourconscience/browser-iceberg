@@ -1,0 +1,62 @@
+/* Shared look of the old phones: fonts, the page squeezed into one narrow column, the focus ring. */
+@font-face { font-family: "OP Ark10"; font-display: block; src: url(/fonts/ui/ark-pixel-10px.woff2) format("woff2"); }
+@font-face { font-family: "OP Ark12"; font-display: block; src: url(/fonts/ui/ark-pixel-12px.woff2) format("woff2"); }
+@font-face { font-family: "OP Noto"; font-weight: 400 700; font-stretch: 87.5% 100%; font-display: swap; src: url(/fonts/ui/noto-sans-wdth-wght.woff2) format("woff2-variations"); }
+@font-face { font-family: "OP Open"; font-weight: 300 700; font-display: swap; src: url(/fonts/ui/open-sans-wght.woff2) format("woff2-variations"); }
+@font-face { font-family: "OP Arimo"; font-weight: 400 700; font-display: swap; src: url(/fonts/ui/arimo-wght.woff2) format("woff2-variations"); }
+
+.op { position: relative; width: 100%; height: 100%; overflow: hidden; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; text-align: left;
+  --op-12: "OP Ark12", "Lucida Grande", Tahoma, sans-serif; --op-10: "OP Ark10", "OP Ark12", Tahoma, sans-serif;
+  --op-noto: "Droid Sans", "OP Noto", "Noto Sans", Roboto, sans-serif; --op-tahoma: Tahoma, "Segoe UI", "OP Noto", Geneva, sans-serif; --op-open: "OP Open", "Open Sans", sans-serif; --op-arimo: "OP Arimo", Arial, Helvetica, sans-serif; }
+.op *, .op *::before, .op *::after { box-sizing: border-box; }
+.op button { font: inherit; color: inherit; letter-spacing: inherit; margin: 0; cursor: default; -webkit-tap-highlight-color: transparent; }
+.op button:focus-visible { outline: 1px dotted currentColor; outline-offset: -2px; }
+.op input { border-radius: 0; -webkit-appearance: none; appearance: none; }
+.op .vp { user-select: text; -webkit-user-select: text; }
+.op-pix { -webkit-font-smoothing: none; font-synthesis: weight; }
+
+/* The page in one column, as wide as the screen. */
+.op-narrow { container-type: inline-size; --fs: 12px; --ff: var(--op-noto); }
+.op-narrow.op-narrow .pr { padding: 4px 5px 10px; font: var(--fs)/1.3 var(--ff); min-height: 100%; }
+.op-narrow.op-narrow .pr .site { font: inherit; max-width: none; margin: 0; }
+.op-narrow.op-narrow .pr h1 { font: 700 1.3em/1.15 var(--ff); margin: 3px 0 5px; text-align: left; letter-spacing: 0; padding: 0; }
+.op-narrow.op-narrow .pr h2 { font: 700 1.1em/1.2 var(--ff); margin: 8px 0 3px; }
+.op-narrow.op-narrow .pr h3 { font: 700 1em/1.2 var(--ff); margin: 8px 0 2px; padding: 0; }
+.op-narrow.op-narrow .pr p { margin: 4px 0; }
+.op-narrow.op-narrow .pr ul, .op-narrow.op-narrow .pr ol { margin: 4px 0; padding-left: 15px; }
+.op-narrow.op-narrow .pr dl, .op-narrow.op-narrow .pr dd { margin: 3px 0; }
+.op-narrow.op-narrow .pr dd { padding-left: 10px; }
+.op-narrow.op-narrow .pr hr { margin: 6px 0; }
+.op-narrow.op-narrow .pr img { max-width: 100%; }
+.op-narrow.op-narrow .pr .floe-h { display: flex; flex-wrap: nowrap; gap: 6px; padding: 0 0 4px; margin: 0 0 5px; align-items: center; }
+.op-narrow.op-narrow .pr .floe-h img { width: 32px; height: 32px; }
+.op-narrow.op-narrow .pr .floe-h h1, .op-narrow.op-narrow .pr .floe-tag { margin: 0; }
+.op-narrow.op-narrow .pr .floe-grid, .op-narrow.op-narrow .pr .floe-grid tbody, .op-narrow.op-narrow .pr .floe-grid tr, .op-narrow.op-narrow .pr .floe-grid td { display: block; padding: 0; border: 0; }
+.op-narrow.op-narrow .pr .floe-grid { margin: 6px 0; }
+.op-narrow.op-narrow .pr .floe-grid tr { padding: 4px 0; border-top: 1px solid #c9d7e0; }
+.op-narrow.op-narrow .pr .infobox { display: block; float: none; max-width: none; margin: 0 0 6px; font-size: 1em; }
+.op-narrow.op-narrow .pr .infobox tbody { display: block; }
+.op-narrow.op-narrow .pr .infobox tr { display: flex; gap: 5px; border-bottom: 1px solid rgba(0, 0, 0, .14); }
+.op-narrow.op-narrow .pr .infobox tr:last-child { border: 0; }
+.op-narrow.op-narrow .pr .infobox th { flex: 0 0 34%; border: 0; padding: 2px 4px; text-align: left; overflow-wrap: anywhere; }
+.op-narrow.op-narrow .pr .infobox td { flex: 1; border: 0; padding: 2px 0; min-width: 0; }
+.op-narrow.op-narrow .pr input { font: inherit; max-width: 100%; border: 1px solid #7a7a7a; background: #fff; color: #000; padding: 1px 3px; }
+.op-narrow.op-narrow .pr input[type="submit"] { background: #e3e3e3; padding: 1px 7px; }
+.op-narrow.op-narrow .pr .gc { margin: -4px -5px -10px; padding: 5px 6px 12px; min-height: calc(100% + 14px); }
+.op-narrow.op-narrow .pr .gc h1 img { width: 40px; height: 40px; vertical-align: middle; }
+.op-narrow.op-narrow .pr .gc form table, .op-narrow.op-narrow .pr .gc form tbody, .op-narrow.op-narrow .pr .gc form tr, .op-narrow.op-narrow .pr .gc form td { display: block; padding: 0; }
+.op-narrow.op-narrow .pr .ip-logo { font-size: 1.5em; margin: 4px 0; }
+.op-narrow.op-narrow .pr .hits { padding-left: 18px; }
+.op-narrow.op-narrow .pr .hits li { margin-bottom: 7px; overflow-wrap: anywhere; }
+.op-narrow.op-narrow .pr .gz h1 { border-bottom: 2px solid #555; padding-bottom: 3px; }
+.op-narrow.op-narrow .pr .gz-sub { text-align: left; margin: 2px 0; }
+.op-narrow.op-narrow .pr .gz-now { padding: 2px 6px; margin: 6px 0; }
+.op-narrow.op-narrow .pr .tree ul { padding-left: 8px; }
+.op-narrow.op-narrow .pr .tst-t { width: 100%; font-size: .95em; }
+.op-narrow.op-narrow .pr .tst-t td, .op-narrow.op-narrow .pr .tst-t th { padding: 2px 3px; overflow-wrap: anywhere; }
+.op-narrow.op-narrow .pr .tst-t marquee { width: 5em !important; }
+.op-narrow.op-narrow .pr .tst-t input { width: 5em; }
+.op-narrow.op-narrow .pr .vsrc { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .9em; }
+
+/* The focus ring. Skins restyle it with these variables. */
+.op.op.op .opf { outline: var(--opf, 2px solid #2a6ff0); outline-offset: var(--opf-off, 1px); background: var(--opf-bg, transparent); color: var(--opf-ink, inherit) !important; border-radius: var(--opf-r, 0); }

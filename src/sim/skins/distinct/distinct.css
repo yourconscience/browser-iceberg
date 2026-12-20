@@ -1,0 +1,50 @@
+/* Shared by the distinct Chromium skins (Edge, Opera, Opera GX, Vivaldi, Brave, Whale).
+   Fonts: Selawik is Microsoft's open Segoe UI stand-in (Latin only); Open Sans fills Cyrillic. */
+@font-face { font-family: "DX Selawik"; font-weight: 400; font-display: swap; src: url(/fonts/ui/selawik-regular.woff2) format("woff2"); }
+@font-face { font-family: "DX Selawik"; font-weight: 600; font-display: swap; src: url(/fonts/ui/selawik-semibold.woff2) format("woff2"); }
+@font-face { font-family: "DX Selawik"; font-weight: 700; font-display: swap; src: url(/fonts/ui/selawik-bold.woff2) format("woff2"); }
+@font-face { font-family: "DX Open Sans"; font-weight: 300 700; font-display: swap; src: url(/fonts/ui/open-sans-wght.woff2) format("woff2-variations"); }
+@font-face { font-family: "DX Inter"; font-weight: 100 900; font-display: swap; src: url(/fonts/ui/inter-opsz-wght.woff2) format("woff2-variations"); }
+@font-face { font-family: "DX Roboto"; font-weight: 300 700; font-display: swap; src: url(/fonts/ui/roboto-wght.woff2) format("woff2-variations"); }
+
+.dx {
+  --dx-win: "Segoe UI Variable Text", "Segoe UI", "DX Selawik", "DX Open Sans", system-ui, sans-serif;
+  --dx-inter: "DX Inter", "Segoe UI", system-ui, sans-serif;
+  --dx-roboto: "DX Roboto", Roboto, system-ui, sans-serif;
+  font-family: var(--dx-win);
+  -webkit-font-smoothing: antialiased;
+}
+.dx button { font: inherit; color: inherit; }
+.dx :focus-visible { outline: 2px solid var(--k-acc, #0f6cbd); outline-offset: 1px; }
+
+@keyframes dx-spin { to { transform: rotate(1turn); } }
+@keyframes dx-pop { from { opacity: 0; transform: translateY(-4px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes dx-slide-l { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+@keyframes dx-slide-r { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
+@keyframes dx-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes dx-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dx-dots { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .dx *, .dx *::before, .dx *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}
+
+/* Page actions (Vivaldi) and Force dark pages (Opera GX): filters over the page area, wherever it is drawn. */
+.fx-bw .pr { filter: grayscale(1) contrast(1.6); }
+.fx-gray .pr { filter: grayscale(1); }
+.fx-sepia .pr { filter: sepia(.9); }
+.fx-invert .pr { filter: invert(1) hue-rotate(180deg); }
+.fx-invert .vp, .fx-invert .tile { background: #000; }
+.fx-intensify .pr { filter: saturate(2.2) contrast(1.15); }
+.fx-blur .pr { filter: blur(3px); }
+.fx-obscure .pr { filter: brightness(.55) contrast(.7); }
+.fx-sepia.fx-gray .pr { filter: grayscale(1) sepia(.9); }
+.fx-noimg .pr img, .fx-noimg .pr .t-png { visibility: hidden; }
+.fx-mono .pr, .fx-mono .pr * { font-family: "JetBrains Mono", ui-monospace, monospace !important; }
+.fx-focus .pr a:focus, .fx-focus .pr a:hover, .fx-focus .pr input:focus { outline: 3px solid #ffb300 !important; outline-offset: 2px; }
+.fx-outline .pr * { outline: 1px solid rgba(255, 0, 90, .45); }
+.fx-notrans .pr *, .fx-notrans .pr marquee { animation: none !important; transition: none !important; }
+.fx-skew .vp > .pr { transform: perspective(900px) rotateY(-9deg); transform-origin: left center; }
+.fx-dim .pr img { filter: brightness(.6); }
+.fx-starlight .pr { animation: dx-hue 8s linear infinite; }
+@keyframes dx-hue { to { filter: hue-rotate(360deg); } }

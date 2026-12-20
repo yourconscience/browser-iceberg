@@ -1,0 +1,10 @@
+/* Fonts for the Chromium family and the modern desktops: open stand-ins for Segoe UI, SF and Adwaita.
+   Selawik draws its ellipsis (U+2026) as a single dot, so that sign comes from Noto. */
+@font-face { font-family: "CR Selawik"; font-weight: 400; font-display: swap; src: url(/fonts/ui/selawik-regular.woff2) format("woff2"); unicode-range: U+0000-2025, U+2027-FFFF; }
+@font-face { font-family: "CR Selawik"; font-weight: 600; font-display: swap; src: url(/fonts/ui/selawik-semibold.woff2) format("woff2"); unicode-range: U+0000-2025, U+2027-FFFF; }
+@font-face { font-family: "CR Selawik"; font-weight: 700; font-display: swap; src: url(/fonts/ui/selawik-bold.woff2) format("woff2"); unicode-range: U+0000-2025, U+2027-FFFF; }
+@font-face { font-family: "CR Noto"; font-weight: 400 700; font-stretch: 87.5% 100%; font-display: swap; src: url(/fonts/ui/noto-sans-wdth-wght.woff2) format("woff2-variations"); }
+@font-face { font-family: "CR Inter"; font-weight: 100 900; font-display: swap; src: url(/fonts/ui/inter-opsz-wght.woff2) format("woff2-variations"); }
+@font-face { font-family: "CR Adwaita"; font-weight: 300 800; font-display: swap; src: url(/fonts/ui/adwaita-sans-wght.woff2) format("woff2-variations"); }
+@font-face { font-family: "CR Roboto"; font-weight: 300 700; font-display: swap; src: url(/fonts/ui/roboto-wght.woff2) format("woff2-variations"); }
+@font-face { font-family: "CR Open Sans"; font-weight: 300 700; font-display: swap; src: url(/fonts/ui/open-sans-wght.woff2) format("woff2-variations"); }

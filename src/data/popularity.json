@@ -1,0 +1,117 @@
+{
+ "chrome": {
+  "bracket": 5,
+  "evidence": "StatCounter worldwide, all platforms, Nov 2026: 69.6% of page views. Google said at I/O 2026 (May 2026) that Chrome has more than 3 billion monthly users (reported by Neowin: https://www.neowin.net/news/these-13-google-products-now-have-more-than-1-billion-users-each/).",
+  "source": "https://gs.statcounter.com/browser-market-share"
+ },
+ "safari": {
+  "bracket": 5,
+  "evidence": "StatCounter worldwide, all platforms, Nov 2026: 16.24% (21.25% of mobile). Proxy: about 1 billion people.",
+  "source": "https://gs.statcounter.com/browser-market-share"
+ },
+ "firefox": {
+  "bracket": 4,
+  "evidence": "Mozilla Firefox Public Data Report: about 223 million monthly active clients (desktop plus mobile apps) in the 28 days to 2026-11-30; StatCounter worldwide Nov 2026: 2.48%.",
+  "source": "https://data.firefox.com/dashboard/user-activity"
+ },
+ "edge": {
+  "bracket": 4,
+  "evidence": "StatCounter Nov 2026: 5.02% worldwide all platforms, 12.67% of desktop. Proxy: about 300 million people.",
+  "source": "https://gs.statcounter.com/browser-market-share/desktop/worldwide"
+ },
+ "opera": {
+  "bracket": 4,
+  "evidence": "Opera Limited Q3 2026: 279 million average MAU across all products (Opera One, GX, Mini and others counted separately). StatCounter worldwide Nov 2026: 1.8%.",
+  "source": "https://investor.opera.com/news-releases/news-release-details/opera-reports-third-quarter-2026-results-top-end-guidance-ranges/"
+ },
+ "yandex": {
+  "bracket": 4,
+  "evidence": "Yandex: 104 million monthly active devices in Sep 2026 (devices, not people). StatCounter Russia Nov 2026: 29.68%, second after Chrome (https://gs.statcounter.com/browser-market-share/all/russian-federation).",
+  "source": "https://browser.yandex.ru/c/for_media"
+ },
+ "brave": {
+  "bracket": 4,
+  "evidence": "Brave transparency feed: 133.7 million monthly active users and 56.4 million daily, as of 2026-11-30.",
+  "source": "https://brave.com/transparency/"
+ },
+ "tor": {
+  "bracket": 2,
+  "evidence": "Tor Metrics, Nov 2026: about 2.9 million directly connecting users plus about 0.23 million bridge users on an average day. This is an average of concurrent clients, distinct monthly users are not measured. Google Play shows 50M+ installs.",
+  "source": "https://metrics.torproject.org/userstats-relay-country.html"
+ },
+ "samsung": {
+  "bracket": 4,
+  "evidence": "StatCounter Nov 2026: 2.01% worldwide, 3.03% of mobile, 8.53% in South Korea. Proxy: about 120 million people. Google Play: 1B+ installs (preinstalled on Galaxy phones).",
+  "source": "https://gs.statcounter.com/browser-market-share/mobile/worldwide"
+ },
+ "vivaldi": {
+  "bracket": 2,
+  "evidence": "Vivaldi download page: 4,600,000+ active users (Dec 2026); Vivaldi posted 4.5 million on 2026-10-14.",
+  "source": "https://vivaldi.com/download/"
+ },
+ "arc": {
+  "bracket": 1,
+  "evidence": "Unmeasured: The Browser Company never published Arc user counts. Arc stops working on Mac and Windows on 2026-12-22 and new accounts were closed on 2026-10-22.",
+  "source": "https://arc.net/"
+ },
+ "dia": {
+  "bracket": 1,
+  "evidence": "Unmeasured: no public user counts from The Browser Company or Atlassian; not listed by StatCounter.",
+  "source": "https://techcrunch.com/2026/10/22/arc-browser-sunsets-december-22-as-the-browser-company-doubles-down-on-dia/"
+ },
+ "amigo": {
+  "bracket": 1,
+  "evidence": "Dead since 2018. At closure Vedomosti put its share at 0.5%; Mail.ru Group never published active users.",
+  "source": "https://www.vedomosti.ru/technology/articles/2019/02/05/793290-mailru-atom"
+ },
+ "operamini": {
+  "bracket": 4,
+  "evidence": "Opera, April 2025: Opera Mini has over 100 million users and more than a billion downloads. Google Play: 500M+ installs.",
+  "source": "https://investor.opera.com/news-releases/news-release-details/fully-integrated-browser-ai-aria-now-available-millions-opera/"
+ },
+ "ucbrowser": {
+  "bracket": 3,
+  "evidence": "StatCounter Nov 2026: 0.58% worldwide (proxy about 35 million people), 5.44% in China, 2.32% in Vietnam. Google Play: 1B+ installs.",
+  "source": "https://gs.statcounter.com/browser-market-share"
+ },
+ "ladybird": {
+  "bracket": 1,
+  "evidence": "No public release builds yet (GitHub release downloads: 0 on 2026-12-17). 72,018 GitHub stars show interest, not users.",
+  "source": "https://github.com/LadybirdBrowser/ladybird"
+ },
+ "palemoon": {
+  "bracket": 1,
+  "evidence": "StatCounter Nov 2026: 0.01% worldwide, 0.03% of desktop page views. No vendor user count.",
+  "source": "https://gs.statcounter.com/browser-market-share/desktop/worldwide"
+ },
+ "zen": {
+  "bracket": 1,
+  "evidence": "Users unmeasured. GitHub: 46,396 stars and about 33.5 million release-asset downloads (includes updates); Flathub: 1.55 million installs. Not listed by StatCounter.",
+  "source": "https://github.com/zen-browser/desktop"
+ },
+ "qutebrowser": {
+  "bracket": 1,
+  "evidence": "Users unmeasured. GitHub: 11,806 stars; Flathub: about 32 thousand installs.",
+  "source": "https://github.com/qutebrowser/qutebrowser"
+ },
+ "konqueror": {
+  "bracket": 1,
+  "evidence": "Unmeasured: not listed in StatCounter's Nov 2026 worldwide table, no KDE user count.",
+  "source": "https://gs.statcounter.com/browser-market-share"
+ },
+ "lynx": {
+  "bracket": 1,
+  "evidence": "Unmeasured: text browsers do not show up in StatCounter, no maintainer user count.",
+  "source": "https://gs.statcounter.com/browser-market-share"
+ },
+ "links": {
+  "bracket": 1,
+  "evidence": "Unmeasured: not listed in StatCounter's Nov 2026 worldwide table, no user count.",
+  "source": "https://gs.statcounter.com/browser-market-share"
+ },
+ "netsurf": {
+  "bracket": 1,
+  "evidence": "Unmeasured: not listed in StatCounter's Nov 2026 worldwide table, no user count.",
+  "source": "https://gs.statcounter.com/browser-market-share"
+ }
+}

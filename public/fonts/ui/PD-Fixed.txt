@@ -1,0 +1,10 @@
+Fixed 6x13 and Fixed 6x13 Bold (fixed-6x13.woff2, fixed-6x13-bold.woff2)
+
+Converted to pixel outlines from the X11 misc-fixed bitmap fonts 6x13.bdf and
+6x13B.bdf (ucs-fonts by Markus Kuhn), as distributed by X.Org in
+https://gitlab.freedesktop.org/xorg/font/misc-misc
+(commit c4e2af05583764fae3d0b2aa20d5c93b031cbcbf).
+
+Notice in the BDF COPYRIGHT property and in the repository's COPYING file:
+
+"Public domain font.  Share and enjoy."

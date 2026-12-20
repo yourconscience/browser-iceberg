@@ -1,0 +1,1983 @@
+{
+ "engines": [
+  {
+   "id": "wap",
+   "name": "WAP (HDML and WML)",
+   "nameRu": "WAP (HDML и WML)",
+   "from": 1996,
+   "to": 2008,
+   "parent": null,
+   "source": "https://rcrwireless.com/19991220/archived-articles/wap-milestones"
+  },
+  {
+   "id": "netfront",
+   "name": "NetFront",
+   "nameRu": "NetFront",
+   "from": 1996,
+   "to": 2011,
+   "parent": null,
+   "source": "https://www.access-company.com/en/company/history/"
+  },
+  {
+   "id": "own-mobile",
+   "name": "BlackBerry (RIM's own engine)",
+   "nameRu": "BlackBerry (свой движок RIM)",
+   "from": 2002,
+   "to": 2010,
+   "parent": null,
+   "source": "https://www.blackberry.com/news/connection/200201.shtml"
+  }
+ ],
+ "notes": [
+  {
+   "ru": "На iPhone все браузеры работают на WebKit, движке Safari. Евросоюз и Япония уже обязали Apple пускать другие движки, но к 20 ноября 2026 года ни один такой браузер не вышел.",
+   "en": "On the iPhone every browser runs on WebKit, the engine of Safari. The EU and Japan have made Apple allow other engines, but as of 20 November 2026 not one such browser had shipped.",
+   "source": "https://blog.mozilla.org/en/mozilla/internet-policy/apple-ios-browser-engine-rules/",
+   "for": [
+    "safari-ios",
+    "duckduckgo-mobile",
+    "arc-search"
+   ]
+  },
+  {
+   "ru": "В декабре 2026 года, в iOS 27.2, Apple разрешила разработчику заменить своё приложение новым вместе с данными пользователя. Это может помочь браузерам с другими движками: в Европе такой браузер обязан быть отдельным приложением.",
+   "en": "In December 2026, with iOS 27.2, Apple let developers replace their app with a new one and carry the user's data over. That may help browsers with other engines, which in the EU have to be a separate app.",
+   "source": "https://www.macrumors.com/2026/12/14/apple-app-replacement-feature/",
+   "for": [
+    "chrome-ios"
+   ]
+  },
+  {
+   "ru": "WAP был отдельным маленьким интернетом для телефонов: страницы на языке WML, разбитые на карточки в несколько строк. К концу 1999 года в WAP Forum входило больше 250 компаний.",
+   "en": "WAP was a separate small internet for phones: pages in a language called WML, split into cards a few lines long. By the end of 1999 the WAP Forum had more than 250 members.",
+   "source": "https://rcrwireless.com/19991220/archived-articles/wap-milestones",
+   "for": [
+    "upbrowser"
+   ]
+  },
+  {
+   "ru": "До конца 2013 года приложения и многие браузеры на Android рисовали страницы системным компонентом на WebKit. В Android 4.4 Google заменила его на Chromium, и все они перешли на новый движок разом.",
+   "en": "Until late 2013 apps and many browsers on Android drew pages with a system component based on WebKit. In Android 4.4 Google replaced it with Chromium, and all of them moved to the new engine at once.",
+   "source": "https://blog.chromium.org/2013/11/introducing-chromium-powered-android.html",
+   "for": [
+    "android-browser",
+    "dolphin"
+   ]
+  },
+  {
+   "ru": "В январе 2009 года на телефоны приходилось 0,67% просмотров веб-страниц в мире, в ноябре 2026 года уже 60,92%.",
+   "en": "In January 2009 phones made 0.67% of the world's web page views. In November 2026 it was 60.92%.",
+   "source": "https://gs.statcounter.com/platform-market-share/desktop-mobile-tablet/worldwide/#monthly-200901-202611",
+   "for": [
+    "chrome-android",
+    "safari-2007"
+   ]
+  },
+  {
+   "ru": "Тяжёлые сайты для слабых телефонов пережимали на серверах. С 2005 года сервер Opera Mini сам загружал страницу, сжимал её на величину до 80% и отправлял на телефон почти готовой, поэтому за трафик платили меньше.",
+   "en": "Heavy sites were squeezed for weak phones on servers. From 2005 Opera Mini's server fetched the page, compressed it by up to 80% and sent the phone a nearly finished result, so people paid less for data.",
+   "source": "https://press.opera.com/2006/01/24/surf-the-web-on-virtually-any-mobile-phoneopera-software-announces-worldwide-release-of-opera-mini/",
+   "for": [
+    "operamini",
+    "ucbrowser",
+    "puffin"
+   ]
+  }
+ ],
+ "existing": {
+  "samsung": {
+   "bracket": 4,
+   "evidence": "StatCounter worldwide, November 2026: 3.03% of mobile page views, third after Chrome and Safari. Peak: 7.43% in January 2019. Proxy: about 110 million people. Google Play: 1B+ installs, preinstalled on Galaxy phones.",
+   "source": "https://gs.statcounter.com/browser-market-share/mobile/worldwide/#monthly-200901-202611"
+  },
+  "operamini": {
+   "bracket": 4,
+   "evidence": "Opera, April 2025: Opera Mini has over 100 million users. Google Play: 500M+ installs. StatCounter counts Opera's mobile browsers together: 1.76% of mobile page views in November 2026, 26.92% at the peak in October 2009.",
+   "source": "https://investor.opera.com/news-releases/news-release-details/fully-integrated-browser-ai-aria-now-available-millions-opera/"
+  },
+  "ucbrowser": {
+   "bracket": 3,
+   "evidence": "StatCounter worldwide, November 2026: 0.94% of mobile page views, 9.84% in China. Peak: 20.49% in May 2016, second place in the world. Proxy for today: about 35 million people. Google Play: 1B+ installs.",
+   "source": "https://gs.statcounter.com/browser-market-share/mobile/worldwide/#monthly-200901-202611"
+  },
+  "kiwi": {
+   "bracket": 2,
+   "evidence": "Dead since January 2025. Users unmeasured: the author said it was getting about 1 million downloads a month before it was pulled from Google Play.",
+   "source": "https://www.neowin.net/news/kiwi-browser-takes-final-breath-but-at-least-some-of-it-will-live-on-in-microsoft-edge/"
+  },
+  "cromite": {
+   "bracket": 1,
+   "evidence": "Users unmeasured: not on Google Play and not listed by StatCounter. GitHub: 8,643 stars on 19 December 2026.",
+   "source": "https://github.com/uazo/cromite"
+  },
+  "focus": {
+   "bracket": 2,
+   "evidence": "Users unmeasured separately: Mozilla reports one number for all Firefox apps. Google Play: 10M+ installs in total.",
+   "source": "https://play.google.com/store/apps/details?id=org.mozilla.focus"
+  }
+ },
+ "added": [
+  {
+   "id": "safari-ios",
+   "name": "Safari (iPhone)",
+   "nameRu": "Safari (iPhone)",
+   "born": "2007-06",
+   "died": null,
+   "status": "alive",
+   "engine": "webkit",
+   "engineName": "WebKit",
+   "parents": [
+    {
+     "id": "safari-2007",
+     "kind": "successor"
+    },
+    {
+     "id": "safari",
+     "kind": "code"
+    }
+   ],
+   "maker": "Apple",
+   "makerRu": "Apple",
+   "os": "iOS",
+   "osRu": "iOS",
+   "url": "https://support.apple.com/guide/iphone/change-the-layout-ipha9ffea1a3/ios",
+   "bracket": 5,
+   "evidence": "StatCounter worldwide, November 2026: 21.25% of mobile page views, second after Chrome. Proxy from the all-platform share: about 1 billion people.",
+   "evidenceSource": "https://gs.statcounter.com/browser-market-share/mobile/worldwide/#monthly-200901-202611",
+   "simVer": "Safari (iOS 27)",
+   "simYear": 2026,
+   "screen": null,
+   "ru": {
+    "h": "Движок, без которого на iPhone не откроется ни один сайт.",
+    "s": [
+     "Safari стоит на iPhone с первого дня, с июня 2007 года, и на его движке WebKit работают все остальные браузеры для iOS. Правила Европы и Японии уже разрешают другие движки, но к ноябрю 2026 года ни один такой браузер так и не вышел.",
+     "Внешне он почти исчез: в iOS 26 адресная строка превратилась в стеклянную капсулу, которая парит над страницей внизу экрана и сжимается при прокрутке. В iOS 27 рядом с ней вернулась кнопка вкладок, а закладки, список чтения и история переехали на начальную страницу."
+    ],
+    "f": [
+     "В iOS 27 можно попросить Safari последить за страницей, и телефон сообщит, когда она изменится. Чаще раза в час он не проверяет.",
+     "Там же расширение можно заказать словами: описываешь, что оно должно делать, и Safari его собирает.",
+     "Строку можно вернуть наверх: в настройках есть три вида, компактный, нижний и верхний."
+    ]
+   },
+   "en": {
+    "h": "The engine no site on an iPhone opens without.",
+    "s": [
+     "Safari has been on the iPhone since day one, June 2007, and every other browser for iOS runs on its WebKit engine. The rules of the EU and Japan now allow other engines, but by November 2026 no such browser had shipped.",
+     "On screen it has almost disappeared: in iOS 26 the address bar became a glass capsule that floats over the page at the bottom and shrinks as you scroll. iOS 27 brought a tabs button back next to it and moved bookmarks, the reading list and history to the start page."
+    ],
+    "f": [
+     "In iOS 27 you can ask Safari to watch a page and the phone will tell you when it changes. It checks once an hour at most.",
+     "It can also make an extension from a description: you say what it should do and Safari builds it.",
+     "You can move the bar back to the top: settings offer three layouts, Compact, Bottom and Top."
+    ]
+   },
+   "sources": [
+    "https://support.apple.com/guide/iphone/change-the-layout-ipha9ffea1a3/ios",
+    "https://www.cultofmac.com/news/safari-features-ios-27",
+    "https://www.macrumors.com/roundup/ios-27/",
+    "https://www.macrumors.com/guide/ios-26-safari-features/",
+    "https://9to5mac.com/2025/09/15/iphone-ios-26-safari-new-compact-design/",
+    "https://blog.mozilla.org/en/mozilla/internet-policy/apple-ios-browser-engine-rules/",
+    "https://gs.statcounter.com/browser-market-share/mobile/worldwide/#monthly-200901-202611",
+    "https://en.wikipedia.org/wiki/IPhone_(1st_generation)"
+   ],
+   "mobileOf": "safari",
+   "sim": {
+    "skin": "SafariIOS",
+    "desk": "ios",
+    "ver": "Safari (iOS 27)",
+    "year": 2026,
+    "caps": "modern",
+    "lat": 120,
+    "device": [
+     402,
+     874
+    ]
+   },
+   "mk": [
+    "#1b87f5",
+    "#fff",
+    "S",
+    "c"
+   ]
+  },
+  {
+   "id": "chrome-android",
+   "name": "Chrome (Android)",
+   "nameRu": "Chrome (Android)",
+   "born": "2012-02",
+   "died": null,
+   "status": "alive",
+   "engine": "blink",
+   "engineName": "Blink (WebKit until 2013)",
+   "parents": [
+    {
+     "id": "chrome",
+     "kind": "code"
+    },
+    {
+     "id": "android-browser",
+     "kind": "successor"
+    }
+   ],
+   "maker": "Google",
+   "makerRu": "Google",
+   "os": "Android",
+   "osRu": "Android",
+   "url": "https://play.google.com/store/apps/details?id=com.android.chrome",
+   "bracket": 5,
+   "evidence": "StatCounter worldwide, November 2026: Chrome has 71.27% of mobile page views, Android and iPhone together. Google Play: 10B+ installs.",
+   "evidenceSource": "https://gs.statcounter.com/browser-market-share/mobile/worldwide/#monthly-200901-202611",
+   "simVer": "Chrome 159 (Android)",
+   "simYear": 2026,
+   "screen": null,
+   "ru": {
+    "h": "Через него проходит большая часть мобильного веба.",
+    "s": [
+     "Бета Chrome для Android вышла в феврале 2012 года, а летом того же года планшет Nexus 7 стал первым устройством, где он заменил старый браузер системы. В ноябре 2026 года на Chrome приходилось 71% мобильных просмотров в мире, считая и версию для iPhone.",
+     "Много лет адресная строка оставалась сверху, и только в июне 2025 года Google разрешила опустить её вниз. В декабре 2026 года внизу появилась ещё и отдельная панель с кнопкой Gemini, и многие тут же пошли искать, как её выключить."
+    ],
+    "f": [
+     "Похожую двойную панель Google почти выпустила в 2020 году, но отказалась: люди на тестах терялись.",
+     "Новая нижняя панель отключается в настройках, раздел «Внешний вид», и старый интерфейс возвращается без перезапуска.",
+     "Первая версия не поддерживала Flash, хотя старый браузер Android его умел."
+    ]
+   },
+   "en": {
+    "h": "Most of the mobile web passes through it.",
+    "s": [
+     "The beta of Chrome for Android came out in February 2012, and that summer the Nexus 7 tablet became the first device where it replaced the system's old browser. In November 2026 Chrome had 71% of the world's mobile page views, counting its iPhone version.",
+     "For years the address bar stayed at the top, and only in June 2025 did Google let people move it down. In December 2026 a separate bottom toolbar with a Gemini button arrived as well, and many users went straight to looking for the off switch."
+    ],
+    "f": [
+     "Google nearly shipped a similar double bar in 2020 but dropped it: people in tests got lost.",
+     "The new bottom toolbar can be turned off in Settings, Appearance, and the old interface returns without a restart.",
+     "The first version did not support Flash, although the old Android browser did."
+    ]
+   },
+   "sources": [
+    "https://www.theverge.com/2012/2/7/2782600/android-browser-aosp-chromium",
+    "http://blog.gsmarena.com/chrome-for-android-is-the-default-browser-for-nexus-7-maybe-for-jelly-bean-too/",
+    "https://android.gadgethacks.com/news/chrome-android-bottom-navigation-bar-redesign-explained/",
+    "https://9to5google.com/2026/08/31/chrome-redesign-too-much-ui/",
+    "https://piunikaweb.com/2026/12/14/chrome-android-bottom-toolbar-turn-off/",
+    "https://play.google.com/store/apps/details?id=com.android.chrome",
+    "https://gs.statcounter.com/browser-market-share/mobile/worldwide/#monthly-200901-202611",
+    "https://chromiumdash.appspot.com/fetch_releases?channel=Stable&platform=Android&num=3"
+   ],
+   "mobileOf": "chrome",
+   "sim": {
+    "skin": "ChromiumAndroid",
+    "desk": "android",
+    "ver": "Chrome 159 (Android)",
+    "year": 2026,
+    "caps": "modern",
+    "lat": 120,
+    "device": [
+     412,
+     892
+    ]
+   },
+   "mk": [
+    "conic-gradient(from 30deg,#d93025 0 120deg,#f9ab00 0 240deg,#1e8e3e 0)",
+    "#fff",
+    "C",
+    "c"
+   ]
+  },
+  {
+   "id": "chrome-ios",
+   "name": "Chrome (iPhone)",
+   "nameRu": "Chrome (iPhone)",
+   "born": "2012-06",
+   "died": null,
+   "status": "alive",
+   "engine": "webkit",
+   "engineName": "WebKit (required by Apple)",
+   "parents": [
+    {
+     "id": "chrome",
+     "kind": "people"
+    },
+    {
+     "id": "safari-ios",
+     "kind": "engine"
+    }
+   ],
+   "maker": "Google",
+   "makerRu": "Google",
+   "os": "iOS",
+   "osRu": "iOS",
+   "url": "https://apps.apple.com/us/app/google-chrome/id535886823",
+   "bracket": 4,
+   "evidence": "Users unmeasured: StatCounter counts Chrome on iPhone and Android together. In July 2024 The Information reported that about 30% of iPhone searches go through Google's own apps and that raising this to 50% would mean 300 million more people. The bracket is an estimate from that report.",
+   "evidenceSource": "https://www.forbes.com/sites/zakdoffman/2024/07/07/google-tracking-on-apples-ios-chrome-wants-300-million-more-iphones/",
+   "simVer": "Chrome 160 (iPhone)",
+   "simYear": 2026,
+   "screen": null,
+   "ru": {
+    "h": "Снаружи Chrome, внутри Safari.",
+    "s": [
+     "Google выпустила Chrome для iPhone 28 июня 2012 года, в день конференции Google I/O. Apple требует, чтобы все браузеры на iOS работали на её движке, поэтому страницы здесь рисует WebKit, а от настоящего Chrome остались интерфейс и синхронизация.",
+     "Выбирают его именно за это: вкладки, пароли и закладки с компьютера оказываются в телефоне. С сентября 2026 года внизу постепенно появляется новая панель из трёх кнопок, где место «Назад» заняла «Спросить Gemini», а стрелки переехали наверх, к адресу."
+    ],
+    "f": [
+     "В первой версии JavaScript работал в несколько раз медленнее, чем в Safari: быстрый режим Apple чужим браузерам не давала.",
+     "Адресную строку внизу на iPhone разрешили в октябре 2023 года, а на Android ждали ещё полтора года.",
+     "У новой панели нет выключателя в настройках. Старую возвращают через скрытую страницу chrome://flags."
+    ]
+   },
+   "en": {
+    "h": "Chrome on the outside, Safari inside.",
+    "s": [
+     "Google released Chrome for the iPhone on 28 June 2012, during its I/O conference. Apple requires every browser on iOS to use its engine, so the pages here are drawn by WebKit, and what is left of the real Chrome is the interface and sync.",
+     "That is what people pick it for: tabs, passwords and bookmarks from the computer turn up on the phone. Since September 2026 a new three-button bar has been arriving at the bottom, with Ask Gemini where Back used to be and the arrows moved up next to the address."
+    ],
+    "f": [
+     "In the first version JavaScript ran several times slower than in Safari: Apple kept its fast mode from other browsers.",
+     "The iPhone got the bottom address bar in October 2023, and Android waited another year and a half.",
+     "The new bar has no switch in Settings. The old one comes back through the hidden chrome://flags page."
+    ]
+   },
+   "sources": [
+    "https://anandtech.lostweb.net/show/6060/",
+    "https://itunes.apple.com/lookup?id=535886823&country=us",
+    "https://blog.google/products-and-platforms/products/chrome/customize-chrome-ios-address-bar/",
+    "https://www.macobserver.com/news/google-tests-major-chrome-ios-redesign-built-around-gemini/",
+    "https://pageauthority.com/news/chrome-iphone-gemini-bottom-bar/",
+    "https://android.gadgethacks.com/news/chrome-android-bottom-navigation-bar-redesign-explained/",
+    "https://www.forbes.com/sites/zakdoffman/2024/07/07/google-tracking-on-apples-ios-chrome-wants-300-million-more-iphones/",
+    "https://www.windowscentral.com/software-apps/apple-throws-critical-privacy-jabs-at-google-chrome-to-keep-millions-of-iphone-users-hooked-on-safari"
+   ],
+   "mobileOf": "chrome",
+   "sim": {
+    "skin": "ChromeIOS",
+    "desk": "ios",
+    "ver": "Chrome 160 (iPhone)",
+    "year": 2026,
+    "caps": "modern",
+    "lat": 120,
+    "device": [
+     402,
+     874
+    ]
+   },
+   "mk": [
+    "#4285f4",
+    "#fff",
+    "Ci",
+    "c"
+   ]
+  },
+  {
+   "id": "firefox-android",
+   "name": "Firefox (Android)",
+   "nameRu": "Firefox (Android)",
+   "born": "2011-03",
+   "died": null,
+   "status": "alive",
+   "engine": "gecko",
+   "engineName": "Gecko (GeckoView since 2020)",
+   "parents": [
+    {
+     "id": "firefox",
+     "kind": "code"
+    }
+   ],
+   "maker": "Mozilla",
+   "makerRu": "Mozilla",
+   "os": "Android",
+   "osRu": "Android",
+   "url": "https://www.firefox.com/browsers/mobile/android/",
+   "bracket": 3,
+   "evidence": "StatCounter worldwide, November 2026: 0.6% of mobile page views, roughly 20 million people by proxy. Mozilla's public report gives one number for computers and phones together. Google Play: 500M+ installs.",
+   "evidenceSource": "https://gs.statcounter.com/browser-market-share/mobile/worldwide/#monthly-200901-202611",
+   "simVer": "Firefox 162 (Android)",
+   "simYear": 2026,
+   "screen": null,
+   "ru": {
+    "h": "Крупный браузер для Android со своим движком.",
+    "s": [
+     "Мобильный Firefox вырос из проекта Fennec, названного в честь маленькой пустынной лисицы. Первая версия вышла в январе 2010 года для системы Maemo, а в марте 2011 года он добрался до Android. Внутри с самого начала Gecko, а не движок Google.",
+     "В августе 2020 года Mozilla переписала приложение заново и спустила адресную строку вниз, но дополнений сначала осталось девять. Полный каталог вернулся в декабре 2023 года: больше 450 расширений, которые ставятся прямо на телефон."
+    ],
+    "f": [
+     "В 2026 году Mozilla снова перекроила панель и меню. Один из недовольных написал, что пользуется Firefox со времён Phoenix 0.1 и хуже обновления не видел.",
+     "Кнопку на панели можно назначить самому: новая вкладка, закладка, перевод, домой, назад или «Поделиться».",
+     "Обновление 2020 года вышло под именем Firefox Daylight, по образцу настольного Quantum."
+    ]
+   },
+   "en": {
+    "h": "A major Android browser with an engine of its own.",
+    "s": [
+     "Mobile Firefox grew out of a project called Fennec, after the small desert fox. The first version came out in January 2010 for the Maemo system, and it reached Android in March 2011. Inside, from the very start, is Gecko rather than Google's engine.",
+     "In August 2020 Mozilla rewrote the app from scratch and let the address bar sit at the bottom, but only nine add-ons survived at first. The full catalogue returned in December 2023: more than 450 extensions that install right on the phone."
+    ],
+    "f": [
+     "In 2026 Mozilla reworked the toolbar and the menu again. One unhappy user, with Firefox since Phoenix 0.1, called it the worst interface change they had seen.",
+     "You choose what the toolbar button does: new tab, bookmark, translate, home, back or share.",
+     "The 2020 version was called Firefox Daylight, following the desktop Quantum."
+    ]
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Firefox_for_Android",
+    "https://blog.mozilla.org/en/firefox/introducing-a-new-firefox-for-android-experience/",
+    "https://techcrunch.com/2023/12/14/three-years-after-its-revamp-firefoxs-android-browser-adds-450-new-extensions/",
+    "https://connect.mozilla.org/t5/discussions/thoughts-on-the-new-android-ui/m-p/121286",
+    "https://wiki.mozilla.org/Support/Firefox148",
+    "https://www.itechguides.com/firefox-browser-updated-with-new-ui-and-material-3-expressive-hint/",
+    "https://play.google.com/store/apps/details?id=org.mozilla.firefox",
+    "https://gs.statcounter.com/browser-market-share/mobile/worldwide/#monthly-200901-202611"
+   ],
+   "mobileOf": "firefox",
+   "sim": {
+    "skin": "FirefoxAndroid",
+    "desk": "android",
+    "ver": "Firefox 162 (Android)",
+    "year": 2026,
+    "caps": "modern",
+    "lat": 120,
+    "device": [
+     412,
+     892
+    ]
+   },
+   "mk": [
+    "linear-gradient(135deg,#ffbd4f,#ff3750 60%,#9059ff)",
+    "#fff",
+    "F",
+    "c"
+   ]
+  },
+  {
+   "id": "edge-mobile",
+   "name": "Microsoft Edge (Android)",
+   "nameRu": "Microsoft Edge (Android)",
+   "born": "2017-11",
+   "died": null,
+   "status": "alive",
+   "engine": "blink",
+   "engineName": "Blink (Chromium)",
+   "parents": [
+    {
+     "id": "edge",
+     "kind": "people"
+    },
+    {
+     "id": "chrome",
+     "kind": "engine"
+    },
+    {
+     "id": "kiwi",
+     "kind": "code"
+    }
+   ],
+   "maker": "Microsoft",
+   "makerRu": "Microsoft",
+   "os": "Android (a separate iOS version runs on WebKit)",
+   "osRu": "Android (версия для iOS работает на WebKit)",
+   "url": "https://play.google.com/store/apps/details?id=com.microsoft.emmx",
+   "bracket": 3,
+   "evidence": "StatCounter worldwide, November 2026: 0.38% of mobile page views, roughly 14 million people by proxy. The peak was 0.61% in May 2026. Google Play: 100M+ installs.",
+   "evidenceSource": "https://gs.statcounter.com/browser-market-share/mobile/worldwide/#monthly-200901-202611",
+   "simVer": "Microsoft Edge 159 (Android)",
+   "simYear": 2026,
+   "screen": null,
+   "ru": {
+    "h": "Перешёл на Chromium раньше своего старшего брата.",
+    "s": [
+     "Windows на телефонах проиграла, и в ноябре 2017 года Microsoft выпустила Edge для Android и iPhone, чтобы телефон не выпадал из связки с компьютером: страницу можно было одним нажатием отправить на ПК. Движок взяли чужой, Chromium, хотя настольный Edge ещё два с лишним года работал на собственном EdgeHTML.",
+     "Теперь главный в нём Copilot. С мая 2026 года он сравнивает сведения из открытых вкладок, помнит прошлые разговоры и может смотреть на экран, пока вы обсуждаете страницу голосом."
+    ],
+    "f": [
+     "Когда закрылся Kiwi, браузер для Android с расширениями Chrome, его код для расширений пошёл в Edge.",
+     "Адресную строку внизу Microsoft вернула в феврале 2025 года. На Windows Phone она стояла там ещё в 2011-м.",
+     "Функция Journeys собирает историю просмотров в темы и предлагает, что делать дальше. На телефонах она пока доступна только в США."
+    ]
+   },
+   "en": {
+    "h": "It moved to Chromium before its big brother.",
+    "s": [
+     "Windows lost on phones, so in November 2017 Microsoft released Edge for Android and iPhone to keep the phone tied to the computer: one tap sent a page to the PC. The engine was borrowed, Chromium, while desktop Edge ran on its own EdgeHTML for two more years.",
+     "Today the main thing in it is Copilot. Since May 2026 it compares information across open tabs, remembers earlier conversations and can watch the screen while you talk about a page out loud."
+    ],
+    "f": [
+     "When Kiwi, an Android Chromium known for running Chrome extensions, shut down, its extension code went to Edge.",
+     "Microsoft brought the bottom address bar back in February 2025. On Windows Phone it had been there in 2011.",
+     "Journeys gathers your browsing history into topics and suggests a next step. On phones it is available only in the US so far."
+    ]
+   },
+   "sources": [
+    "https://blogs.windows.com/windowsexperience/2017/11/30/microsoft-edge-now-available-for-ios-and-android/",
+    "https://arstechnica.com/gadgets/2017/10/microsoft-kinda-brings-edge-to-ios-android-to-improve-cross-device-experience/",
+    "https://blogs.windows.com/msedgedev/2026/05/13/new-updates-to-edge-across-desktop-and-mobile/",
+    "https://www.windowscentral.com/phones/windows-phone-fans-get-loved-feature-for-microsoft-edge-on-android-ios",
+    "https://www.neowin.net/news/kiwi-browser-takes-final-breath-but-at-least-some-of-it-will-live-on-in-microsoft-edge/",
+    "https://www.androidauthority.com/chrome-vs-edge-3298624/",
+    "https://play.google.com/store/apps/details?id=com.microsoft.emmx",
+    "https://gs.statcounter.com/browser-market-share/mobile/worldwide/#monthly-200901-202611"
+   ],
+   "mobileOf": "edge",
+   "sim": {
+    "skin": "EdgeMobile",
+    "desk": "android",
+    "ver": "Microsoft Edge 159 (Android)",
+    "year": 2026,
+    "caps": "modern",
+    "lat": 120,
+    "device": [
+     412,
+     892
+    ]
+   },
+   "mk": [
+    "linear-gradient(135deg,#0c59a4,#39c2b0)",
+    "#fff",
+    "e",
+    "c"
+   ]
+  },
+  {
+   "id": "opera-android",
+   "name": "Opera (Android)",
+   "nameRu": "Opera (Android)",
+   "born": "2013-05",
+   "died": null,
+   "status": "alive",
+   "engine": "blink",
+   "engineName": "Blink (first releases on Chromium with WebKit)",
+   "parents": [
+    {
+     "id": "opera-mobile",
+     "kind": "successor"
+    },
+    {
+     "id": "chrome",
+     "kind": "engine"
+    }
+   ],
+   "maker": "Opera",
+   "makerRu": "Opera",
+   "os": "Android",
+   "osRu": "Android",
+   "url": "https://www.opera.com/opera/android",
+   "bracket": 4,
+   "evidence": "Opera: Opera for Android passed 80 million monthly active users in Q4 2020; no newer separate figure. All Opera mobile browsers together had 185 million in Q3 2026. StatCounter, November 2026: 1.76% of mobile page views, Opera Mini included.",
+   "evidenceSource": "https://blogs.opera.com/mobile/2026/07/100-versions-in-a-look-back-at-opera-for-android/",
+   "simVer": "Opera 105 (Android)",
+   "simYear": 2026,
+   "screen": null,
+   "ru": {
+    "h": "Opera, которая начала жизнь заново на чужом движке.",
+    "s": [
+     "В мае 2013 года вышла Opera 14 для Android, первая на Chromium вместо собственного Presto. Вместе со старым движком пропали закладки, и пользователи так возмутились, что их вскоре вернули.",
+     "С тех пор Opera складывает в одно приложение то, за чем другие отправляют в магазин: бесплатный VPN, блокировщик рекламы, счёт футбольных матчей, прогноз погоды. Посередине нижней панели стоит кнопка ИИ, а открытые вкладки сами собираются в острова по темам."
+    ],
+    "f": [
+     "В июле 2026 года вышла версия 100 с игрой Jump на стартовой странице. Она появляется и на экране ошибки, когда нет сети.",
+     "Опустить адресную строку вниз Opera разрешила только в версии 73.",
+     "Папки закладок можно помечать эмодзи. В Opera удивились, насколько эта мелочь пришлась по душе."
+    ]
+   },
+   "en": {
+    "h": "The Opera that started over on someone else's engine.",
+    "s": [
+     "Opera 14 for Android came out in May 2013, the first on Chromium instead of Opera's own Presto. Bookmarks vanished along with the old engine, and users were so upset that they soon came back.",
+     "Since then Opera has packed into one app what others send you to the store for: a free VPN, an ad blocker, football scores, a weather forecast. An AI button sits in the middle of the bottom bar, and open tabs sort themselves into islands by topic."
+    ],
+    "f": [
+     "Version 100 arrived in July 2026 with a game called Jump on the start page. It also shows up on the error screen when there is no connection.",
+     "The address bar could be moved to the bottom only from version 73.",
+     "Bookmark folders can be marked with emoji. Opera was surprised by how well that small thing went down."
+    ]
+   },
+   "sources": [
+    "https://ja.wikipedia.org/wiki/Opera",
+    "https://blogs.opera.com/mobile/2026/07/opera-for-android-just-turned-100/",
+    "https://blogs.opera.com/mobile/2026/07/100-versions-in-a-look-back-at-opera-for-android/",
+    "https://blogs.opera.com/mobile/2026/01/say-hello-to-opera-browser-ai-on-opera-for-android/",
+    "https://www.androidauthority.com/opera-android-update-fifa-world-cup-3675852/",
+    "https://opera.gcs-web.com/static-files/d5229078-a9c5-4c9e-af9d-e5c0a5296c69",
+    "https://play.google.com/store/apps/details?id=com.opera.browser",
+    "https://gs.statcounter.com/browser-market-share/mobile/worldwide/#monthly-200901-202611"
+   ],
+   "mobileOf": "opera",
+   "sim": {
+    "skin": "OperaAndroid",
+    "desk": "android",
+    "ver": "Opera 105 (Android)",
+    "year": 2026,
+    "caps": "modern",
+    "lat": 120,
+    "device": [
+     412,
+     892
+    ]
+   },
+   "mk": [
+    "#fa1e32",
+    "#fff",
+    "O",
+    "c"
+   ]
+  },
+  {
+   "id": "yandex-mobile",
+   "name": "Yandex Browser (Android)",
+   "nameRu": "Яндекс Браузер (Android)",
+   "born": "2013-06",
+   "died": null,
+   "status": "alive",
+   "engine": "blink",
+   "engineName": "Blink (Chromium)",
+   "parents": [
+    {
+     "id": "yandex",
+     "kind": "code"
+    },
+    {
+     "id": "chrome",
+     "kind": "engine"
+    }
+   ],
+   "maker": "Yandex",
+   "makerRu": "Яндекс",
+   "os": "Android",
+   "osRu": "Android",
+   "url": "https://browser.yandex.ru/",
+   "bracket": 4,
+   "evidence": "Yandex: 104 million monthly active devices in September 2026, computers and phones together; phones alone are not published. StatCounter, November 2026: 22.71% of mobile page views in Russia, 0.21% worldwide. Google Play: 100M+ installs.",
+   "evidenceSource": "https://browser.yandex.ru/c/for_media",
+   "simVer": "Яндекс Браузер с Алисой AI (Android, 2026)",
+   "simYear": 2026,
+   "screen": null,
+   "ru": {
+    "h": "Опустил адресную строку вниз ещё в 2013 году.",
+    "s": [
+     "Мобильный Яндекс Браузер вышел 18 июня 2013 года с решением, которое тогда выглядело чудачеством: адресная строка стояла внизу, под большим пальцем. Через десять с лишним лет к тому же пришли Safari и Chrome.",
+     "Сейчас вокруг строки живёт Алиса AI: отвечает на вопросы, слушает голос, смотрит через камеру. Ещё браузер переводит и озвучивает видео по-русски с восьми языков. В ноябре 2026 года на него приходилось почти 23% мобильных просмотров в России, больше было только у Chrome."
+    ],
+    "f": [
+     "В сентябре 2016 года альфа-версия научилась ставить расширения для Chrome на Android. Сборка сначала выдала около 600 ошибок.",
+     "В первой версии новая вкладка открывалась, если потянуть адресную строку вверх.",
+     "При переводе видео мужчин озвучивает мужской голос, женщин женский, и есть режим, который сохраняет интонацию и тембр."
+    ]
+   },
+   "en": {
+    "h": "It moved the address bar down back in 2013.",
+    "s": [
+     "Yandex Browser for phones came out on 18 June 2013 with a choice that looked eccentric then: the address bar sat at the bottom, under your thumb. More than ten years later Safari and Chrome had come round to the same idea.",
+     "Today Alice AI lives around that bar: it answers questions, listens to your voice and looks through the camera. The browser also translates videos and voices them over in Russian from eight languages. In November 2026 it had almost 23% of mobile page views in Russia, second only to Chrome."
+    ],
+    "f": [
+     "In September 2016 the alpha version learned to install Chrome extensions on Android. The first build threw about 600 errors.",
+     "In the first version you opened a new tab by pulling the address bar upwards.",
+     "In translated videos men get a male voice and women a female one, and one mode keeps the original tone and timbre."
+    ]
+   },
+   "sources": [
+    "https://habr.com/ru/companies/yandex/articles/183704/",
+    "https://www.cnews.ru/news/line/yandeksbrauzer_stal_mobilnym",
+    "https://browser.yandex.ru/blog/testiruem-novyy-mobilnyy-interfeys-yandeks-brauzera",
+    "https://habr.com/ru/companies/yandex/articles/309014/",
+    "https://www.yandex.ru/support/browser-mobile-android-phone/ru/personal-settings/main-screen",
+    "https://yandex.ru/support/browser-mobile-android-phone/ru/navigation/translation",
+    "https://browser.yandex.ru/c/for_media",
+    "https://gs.statcounter.com/browser-market-share/mobile/russian-federation",
+    "https://play.google.com/store/apps/details?id=com.yandex.browser"
+   ],
+   "mobileOf": "yandex",
+   "sim": {
+    "skin": "YandexMobile",
+    "desk": "android",
+    "ver": "Яндекс Браузер с Алисой AI (Android, 2026)",
+    "year": 2026,
+    "caps": "modern",
+    "lat": 120,
+    "device": [
+     412,
+     892
+    ]
+   },
+   "mk": [
+    "#fc3f1d",
+    "#fff",
+    "Я",
+    "c"
+   ]
+  },
+  {
+   "id": "brave-mobile",
+   "name": "Brave (Android)",
+   "nameRu": "Brave (Android)",
+   "born": "2016-10",
+   "died": null,
+   "status": "alive",
+   "engine": "blink",
+   "engineName": "Blink (Chromium)",
+   "parents": [
+    {
+     "id": "brave",
+     "kind": "people"
+    },
+    {
+     "id": "chrome",
+     "kind": "engine"
+    }
+   ],
+   "maker": "Brave Software",
+   "makerRu": "Brave Software",
+   "os": "Android",
+   "osRu": "Android",
+   "url": "https://brave.com/whats-new/android/",
+   "bracket": 4,
+   "evidence": "Brave: 133.7 million monthly active users on 30 November 2026, computers and phones together; phones alone are not published. Google Play: 100M+ installs. StatCounter shows only 0.02% of mobile page views, far from Brave's own figure.",
+   "evidenceSource": "https://brave.com/transparency/",
+   "simVer": "Brave 1.101 (Android)",
+   "simYear": 2026,
+   "screen": null,
+   "ru": {
+    "h": "Начинался с плавающих пузырей, а стал блокировщиком с браузером вокруг.",
+    "s": [
+     "Первым продуктом Brave был не браузер, а Link Bubble: ссылки из других приложений грузились в кружках поверх экрана. Компания купила его в августе 2015 года у австралийца Криса Лейси, но упёрлась в ограничения Android и в 2016 году за три месяца собрала настоящий браузер на Chromium.",
+     "Щит с головой льва в адресной строке режет рекламу и слежку без всяких расширений, в том числе на YouTube, а ролики продолжают играть с погашенным экраном. Данные одного сайта стирает команда Shred, и из остальных вас при этом не выкидывает."
+    ],
+    "f": [
+     "После покупки Link Bubble стал бесплатным через 22 дня.",
+     "Есть платная версия Brave Origin для тех, кому не нужно всё остальное, что компания встроила в браузер.",
+     "Просьба перенести адресную строку вниз появилась на GitHub в 2018 году, а настройку сделали в 2025-м."
+    ]
+   },
+   "en": {
+    "h": "It began as floating bubbles and became a blocker with a browser around it.",
+    "s": [
+     "Brave's first product was not a browser but Link Bubble: links from other apps loaded in circles floating over the screen. The company bought it in August 2015 from the Australian Chris Lacy, ran into Android's limits, and in 2016 built a real browser on Chromium in three months.",
+     "The lion's head shield in the address bar cuts ads and tracking without any extensions, on YouTube too, and videos keep playing with the screen off. Shred wipes the data of a single site without logging you out of the others."
+    ],
+    "f": [
+     "Link Bubble became free 22 days after the purchase.",
+     "There is a paid version, Brave Origin, for people who do not want everything else the company has built in.",
+     "A request to move the address bar to the bottom was filed on GitHub in 2018. The setting arrived in 2025."
+    ]
+   },
+   "sources": [
+    "https://brave.com/blog/the-road-to-brave-one-dot-zero/",
+    "https://brave.com/whats-new/android/",
+    "https://brave.com/whats-new/bottom-address-bar/",
+    "https://github.com/brave/brave-browser/issues/7356",
+    "https://community.brave.app/t/android-app-bottom-toolbar-not-working/526590",
+    "https://brave.com/transparency/",
+    "https://play.google.com/store/apps/details?id=com.brave.browser",
+    "https://gs.statcounter.com/browser-market-share/mobile/worldwide/#monthly-200901-202611"
+   ],
+   "mobileOf": "brave",
+   "sim": {
+    "skin": "BraveMobile",
+    "desk": "android",
+    "ver": "Brave 1.101 (Android)",
+    "year": 2026,
+    "caps": "modern",
+    "lat": 120,
+    "device": [
+     412,
+     892
+    ]
+   },
+   "mk": [
+    "#fb542b",
+    "#fff",
+    "B",
+    "s"
+   ]
+  },
+  {
+   "id": "duckduckgo-mobile",
+   "name": "DuckDuckGo (iPhone)",
+   "nameRu": "DuckDuckGo (iPhone)",
+   "born": "2018-01",
+   "died": null,
+   "status": "alive",
+   "engine": "webkit",
+   "engineName": "WebKit on iPhone",
+   "parents": [
+    {
+     "id": "safari-ios",
+     "kind": "engine"
+    }
+   ],
+   "maker": "DuckDuckGo",
+   "makerRu": "DuckDuckGo",
+   "os": "iOS (a separate Android version exists)",
+   "osRu": "iOS (есть отдельная версия для Android)",
+   "url": "https://duckduckgo.com/app",
+   "bracket": 3,
+   "evidence": "Users unmeasured: DuckDuckGo does not count them. It reports 9 million app downloads a month on phones and computers, and its best guess of over 100 million people covers search as well. Google Play: 50M+ installs. The bracket is an estimate.",
+   "evidenceSource": "https://duckduckgo.com/app",
+   "simVer": "DuckDuckGo 7.250 (iPhone)",
+   "simYear": 2026,
+   "screen": null,
+   "ru": {
+    "h": "Браузер с кнопкой, которая сжигает всё.",
+    "s": [
+     "Приложение DuckDuckGo было оболочкой для поиска, пока 23 января 2018 года его не переделали в браузер, который сам блокирует слежку и ставит сайтам оценки за приватность. Высшую получали единицы: основатель компании признал, что пятёрки почти никто не заслуживает.",
+     "Главная кнопка здесь огонёк. Одно нажатие, анимация пламени, и вкладки с данными исчезают. В 2026 году рядом поселился чат Duck.ai, но в настройках есть кнопка, которая убирает из браузера весь ИИ разом."
+    ],
+    "f": [
+     "Есть вкладки Fire: они живут отдельно от обычных и сгорают вместе со своими данными.",
+     "Сколько людей пользуется браузером, компания не знает сама: она никого не считает и оценивает аудиторию по числу поисков.",
+     "В 2026 году браузер научился вырезать рекламу из YouTube, и у большинства это включено сразу."
+    ]
+   },
+   "en": {
+    "h": "A browser with a button that burns everything.",
+    "s": [
+     "DuckDuckGo's app was a shell for its search until 23 January 2018, when it was rebuilt as a browser that blocks tracking by itself and grades sites for privacy. Top marks were rare: the founder admitted that hardly any site deserved an A.",
+     "The main button here is a flame. One tap, an animation of fire, and the tabs and their data are gone. By 2026 a chat called Duck.ai had moved in next to it, but settings have a button that removes all AI from the browser at once."
+    ],
+    "f": [
+     "There are Fire Tabs, kept apart from normal ones and burned together with their data.",
+     "The company itself does not know how many people use the browser: it counts nobody and estimates from the number of searches.",
+     "In 2026 the browser learned to cut ads out of YouTube, and for most people this is on from the start."
+    ]
+   },
+   "sources": [
+    "https://spreadprivacy.com/privacy-simplified/",
+    "https://techcrunch.com/2018/01/23/duckduckgo-adds-tracker-blocking-to-help-curb-the-wider-surveillance-web/",
+    "https://9to5mac.com/2018/01/23/duckduckgo-ios-app-revamp/",
+    "https://duckduckgo.com/updates",
+    "https://duckduckgo.com/app",
+    "https://github.com/duckduckgo/apple-browsers/blob/main/iOS/DuckDuckGo/UserInterfaceResources/en.lproj/Localizable.strings",
+    "https://itunes.apple.com/lookup?id=663592361&country=us",
+    "https://play.google.com/store/apps/details?id=com.duckduckgo.mobile.android"
+   ],
+   "mobileOf": "duckduckgo",
+   "sim": {
+    "skin": "DuckDuckGoMobile",
+    "desk": "ios",
+    "ver": "DuckDuckGo 7.250 (iPhone)",
+    "year": 2026,
+    "caps": "modern",
+    "lat": 120,
+    "device": [
+     402,
+     874
+    ]
+   },
+   "mk": [
+    "#de5833",
+    "#fff",
+    "D",
+    "c"
+   ]
+  },
+  {
+   "id": "arc-search",
+   "name": "Arc Search",
+   "nameRu": "Arc Search",
+   "born": "2024-01",
+   "died": null,
+   "status": "sunset",
+   "engine": "webkit",
+   "engineName": "WebKit on iPhone",
+   "parents": [
+    {
+     "id": "arc",
+     "kind": "people"
+    },
+    {
+     "id": "safari-ios",
+     "kind": "engine"
+    }
+   ],
+   "maker": "The Browser Company",
+   "makerRu": "The Browser Company",
+   "os": "iOS, Android",
+   "osRu": "iOS, Android",
+   "url": "https://resources.arc.net/hc/en-us/articles/25482329571479-Arc-for-iOS-Android-Arc-Search",
+   "bracket": 1,
+   "evidence": "Users unmeasured: The Browser Company never published a count. Google Play shows 500K+ installs, the App Store 25 thousand US ratings (December 2026).",
+   "evidenceSource": "https://play.google.com/store/apps/details?id=company.thebrowser.arc",
+   "simVer": "Arc Search 1.0 (iPhone, January 2024)",
+   "simYear": 2024,
+   "screen": null,
+   "ru": {
+    "h": "Браузер, который сам читал шесть сайтов и писал за них страницу.",
+    "s": [
+     "Arc Search вышел на iPhone 28 января 2024 года. Клавиатура открывалась сразу при запуске, а кнопка «Browse for Me» отправляла ИИ читать не меньше шести страниц и собирала из них одну: с подзаголовками, картинками и ссылками на источники.",
+     "Жизнь у идеи вышла короткой. 23 ноября 2026 года вместе с закрытием всего Arc отключили и ИИ, и синхронизацию, а 22 декабря приложение уходит из Google Play. На iPhone остался простой браузер, который компания обещает связать со своим новым Dia."
+    ],
+    "f": [
+     "Избранное лежало прямо над клавиатурой, куда достаёт большой палец, а не в верхней половине экрана.",
+     "Вкладки закрывали смахиванием вверх, как приложения на iPhone, а старые сами уходили в архив через день.",
+     "Адреса сайта на нижней панели не было совсем: только вкладки, поиск и меню страницы."
+    ]
+   },
+   "en": {
+    "h": "The browser that read six sites and wrote one page from them.",
+    "s": [
+     "Arc Search came to the iPhone on 28 January 2024. The keyboard was open the moment you launched it, and the Browse for Me button sent an AI to read at least six pages and build one out of them, with subheadings, pictures and links to the sources.",
+     "The idea had a short life. On 23 November 2026, with the whole of Arc closing down, both the AI and sync were switched off, and on 22 December the app leaves Google Play. What remains on the iPhone is a plain browser that the company promises to tie in with its new one, Dia."
+    ],
+    "f": [
+     "Favorites sat right above the keyboard, within reach of your thumb, instead of in the top half of the screen.",
+     "You closed tabs by swiping them up, like apps on an iPhone, and old ones moved to the archive by themselves after a day.",
+     "The bottom toolbar showed no site address at all: just tabs, search and the page menu."
+    ]
+   },
+   "sources": [
+    "https://www.macstories.net/reviews/arc-search-for-iphone/",
+    "https://techcrunch.com/2024/01/28/arcs-new-iphone-browser-wants-to-be-your-search-companion/",
+    "https://www.inverse.com/tech/arc-search-ios-app-interview-lead-designer-engineer",
+    "https://gizmodo.com/arc-search-iphone-ai-browser-safari-1851209004",
+    "https://resources.arc.net/hc/en-us/articles/44412972248471-Arc-Sunset-Key-Dates-and-What-to-Expect",
+    "https://piunikaweb.com/2026/11/03/the-browser-company-confirms-arc-search-on-ios-isnt-going-away/",
+    "https://play.google.com/store/apps/details?id=company.thebrowser.arc",
+    "https://itunes.apple.com/lookup?id=6472513080&country=us"
+   ],
+   "mobileOf": "arc",
+   "sim": {
+    "skin": "ArcSearch",
+    "desk": "ios",
+    "ver": "Arc Search 1.0 (iPhone, January 2024)",
+    "year": 2024,
+    "caps": "modern",
+    "lat": 120,
+    "device": [
+     402,
+     874
+    ]
+   },
+   "mk": [
+    "linear-gradient(135deg,#ff6b6b,#5b6cff)",
+    "#fff",
+    "As",
+    "c"
+   ]
+  },
+  {
+   "id": "upbrowser",
+   "name": "UP.Browser",
+   "nameRu": "UP.Browser",
+   "born": "1996-06",
+   "died": "2008-06",
+   "status": "dead",
+   "engine": "wap",
+   "engineName": "HDML and WML microbrowser",
+   "engines": [
+    [
+     "wap",
+     1996
+    ]
+   ],
+   "parents": [],
+   "maker": "Unwired Planet, then Phone.com and Openwave",
+   "makerRu": "Unwired Planet, затем Phone.com и Openwave",
+   "os": "Phone firmware (feature phones)",
+   "osRu": "Прошивки кнопочных телефонов",
+   "url": "https://www.wired.com/1997/04/the-whole-web-in-your-hands/",
+   "bracket": 4,
+   "evidence": "Peak, by shipments, not by users: the buyer of the business said in July 2008 that the Openwave browser and messaging products had shipped in more than 1.5 billion phones. Openwave's successor says that by mid-2001 about 97% of Internet-ready phones in the US used its browser. Active users were never published; StatCounter still showed 2.61% of mobile page views in January 2009.",
+   "evidenceSource": "https://lwn.net/Articles/288522/",
+   "simVer": "UP.Browser 4.0",
+   "simYear": 1999,
+   "screen": [
+    96,
+    65
+   ],
+   "ru": {
+    "h": "Интернет в четыре строчки и две кнопки.",
+    "s": [
+     "Летом 1996 года калифорнийская Unwired Planet выпустила браузер для сотовых телефонов. Обычные страницы на экран в несколько строк не помещались, поэтому компания придумала свой язык HDML: сайт превращался в колоду карточек, а по ним ходили стрелками и двумя программируемыми клавишами.",
+     "В 1997 году Unwired Planet вместе с Ericsson, Motorola и Nokia взялась за общий стандарт, и из этой работы вырос WAP. К середине 2001 года браузер, уже под маркой Openwave, стоял примерно в 97% телефонов с интернетом в США, а в 2008 году этот бизнес продали французской Purple Labs."
+    ],
+    "f": [
+     "Первый телефон с ним, AT&T PocketNet, стоил около 500 долларов. В меню были отслеживание посылок FedEx, гороскоп и десятка лучших шуток Дэвида Леттермана.",
+     "Клавиша «назад» на телефонах с UP.Browser была настоящей кнопкой, а не надписью на экране.",
+     "Компания трижды сменила имя: Libris, Unwired Planet, Phone.com, Openwave. В 2012 году она снова стала Unwired Planet, но уже без браузера."
+    ]
+   },
+   "en": {
+    "h": "The Internet in four lines and two buttons.",
+    "s": [
+     "In the summer of 1996 Unwired Planet of California released a browser for cell phones. Ordinary pages could not fit a screen a few lines tall, so the company invented its own language, HDML: a site became a deck of cards, and you moved through it with arrows and two programmable keys.",
+     "In 1997 Unwired Planet joined Ericsson, Motorola and Nokia to write a common standard, and WAP grew out of that work. By mid-2001 the browser, now under the Openwave name, was in about 97% of Internet-ready phones in the US, and in 2008 the business was sold to Purple Labs of France."
+    ],
+    "f": [
+     "The first phone to carry it, the AT&T PocketNet, cost around $500. Its menu offered FedEx tracking, a horoscope and David Letterman's Top Ten list.",
+     "On UP.Browser phones Back was a real hardware key, not a label on the screen.",
+     "The company changed its name three times: Libris, Unwired Planet, Phone.com, Openwave. In 2012 it became Unwired Planet again, this time without the browser."
+    ]
+   },
+   "sources": [
+    "https://rcrwireless.com/19991220/archived-articles/wap-milestones",
+    "https://rcrwireless.com/19960715/archived-articles/new-software-platform-enables-cell-phones-access-to-internet",
+    "https://www.wired.com/1997/04/the-whole-web-in-your-hands/",
+    "https://www.sec.gov/Archives/edgar/data/1082506/000119312515319576/d95734d10k.htm",
+    "https://www.sec.gov/Archives/edgar/data/1082506/000119312508146735/dex991.htm",
+    "https://lwn.net/Articles/288522/",
+    "http://www.wapforum.org/new/111099_phone.htm",
+    "https://www.codemag.com/Article/0102041/Introduction-to-Wireless-Application-Protocol",
+    "https://gs.statcounter.com/browser-market-share/mobile/worldwide/#monthly-200901-202611"
+   ],
+   "mobileOf": null,
+   "sim": {
+    "skin": "UpBrowser",
+    "desk": "wapphone",
+    "ver": "UP.Browser 4.0",
+    "year": 1999,
+    "caps": "text",
+    "lat": 1500,
+    "device": [
+     96,
+     65
+    ]
+   },
+   "mk": [
+    "#5c6b3c",
+    "#fff",
+    "UP",
+    "s"
+   ]
+  },
+  {
+   "id": "netfront",
+   "name": "NetFront",
+   "nameRu": "NetFront",
+   "born": "1996-02",
+   "died": null,
+   "status": "alive",
+   "engine": "netfront",
+   "engineName": "NetFront, then WebKit (NX) and Blink (BE)",
+   "engines": [
+    [
+     "netfront",
+     1996
+    ],
+    [
+     "webkit",
+     2011
+    ],
+    [
+     "blink",
+     2014
+    ]
+   ],
+   "parents": [],
+   "maker": "ACCESS",
+   "makerRu": "ACCESS (Япония)",
+   "os": "i-mode phones, Pocket PC, Palm OS, Symbian, Linux, TVs, game consoles",
+   "osRu": "Телефоны i-mode, Pocket PC, Palm OS, Symbian, Linux, телевизоры, игровые приставки",
+   "url": "https://www.access-company.com/en/",
+   "bracket": 4,
+   "evidence": "Peak, by installations, not by users: ACCESS counted 1,024,281,000 devices with NetFront products by January 2011, TVs and consoles included. StatCounter mobile peak: 4.05% of page views in August 2011. The bracket is an estimate between those two numbers.",
+   "evidenceSource": "https://www.access-company.com/en/news_event/archives/2011/20110214a_nf1b/",
+   "simVer": "NetFront v3.1",
+   "simYear": 2004,
+   "screen": [
+    240,
+    320
+   ],
+   "ru": {
+    "h": "Японский браузер, который стоял в миллиарде чужих устройств.",
+    "s": [
+     "Токийская ACCESS сделала NetFront в 1996 году для интернет-телевизоров и текстовых процессоров. В 1998 году появился Compact NetFront для телефонов, и через год он оказался в аппаратах i-mode, с которых японцы выходили в сеть задолго до смартфонов.",
+     "Под своим именем его мало кто знал: браузер покупали производители и встраивали в телефоны, карманные компьютеры, навигаторы и приставки. К январю 2011 года ACCESS насчитала больше миллиарда таких устройств. Позже компания перешла с собственного движка на WebKit, а затем и на Blink."
+    ],
+    "f": [
+     "Веб-браузер портативной приставки Sony PSP построен на NetFront.",
+     "Режим Smart-Fit Rendering перекладывал широкую страницу в экран 240 на 320 так, чтобы её не приходилось двигать вбок.",
+     "К концу ноября 2006 года NetFront стоял в 1017 моделях разных устройств."
+    ]
+   },
+   "en": {
+    "h": "The Japanese browser inside a billion devices made by others.",
+    "s": [
+     "ACCESS of Tokyo built NetFront in 1996 for Internet TVs and word processors. Compact NetFront for phones followed in 1998, and a year later it was inside the i-mode handsets that took Japan online long before smartphones.",
+     "Few people knew its name: device makers licensed the browser and built it into phones, handhelds, car navigation and consoles. By January 2011 ACCESS counted more than a billion such devices. Later the company moved from its own engine to WebKit and then to Blink."
+    ],
+    "f": [
+     "The web browser of the Sony PSP handheld console is built on NetFront.",
+     "Smart-Fit Rendering re-flowed a wide page into a 240 by 320 screen so you never had to scroll sideways.",
+     "By the end of November 2006 NetFront was in 1,017 different device models."
+    ]
+   },
+   "sources": [
+    "https://www.access-company.com/en/company/history/",
+    "https://www.access-company.com/news_event/archives/20031010-2/",
+    "https://www.access-company.com/en/news_event/archives/2011/20110214a_nf1b/",
+    "https://www.access-company.com/en/news_event/archives/2003/12082003/",
+    "https://www.svetmobilne.cz/recenze-netfront-31-s-jv-lite-tak-trochu-jiny-prohlizec/94",
+    "https://en.wikipedia.org/wiki/NetFront",
+    "https://gs.statcounter.com/browser-market-share/mobile/worldwide/#monthly-200901-202611"
+   ],
+   "mobileOf": null,
+   "sim": {
+    "skin": "NetFront",
+    "desk": "featurephone",
+    "ver": "NetFront v3.1",
+    "year": 2004,
+    "caps": "y1996",
+    "lat": 900,
+    "device": [
+     240,
+     320
+    ]
+   },
+   "mk": [
+    "#004c97",
+    "#fff",
+    "NF",
+    "s"
+   ]
+  },
+  {
+   "id": "pocketie",
+   "name": "Pocket Internet Explorer",
+   "nameRu": "Pocket Internet Explorer",
+   "born": "1996-11",
+   "died": "2010",
+   "status": "dead",
+   "engine": "trident",
+   "engineName": "Its own lightweight engine (written from scratch, not desktop Trident)",
+   "parents": [
+    {
+     "id": "ie",
+     "kind": "people"
+    }
+   ],
+   "maker": "Microsoft",
+   "makerRu": "Microsoft",
+   "os": "Windows CE, Pocket PC, Windows Mobile",
+   "osRu": "Windows CE, Pocket PC, Windows Mobile",
+   "url": "https://en.wikipedia.org/wiki/Internet_Explorer_Mobile",
+   "bracket": 3,
+   "evidence": "Peak, by licenses, not by users: Microsoft sold more than 18 million Windows Mobile licenses in the year to June 2008, each with this browser. StatCounter showed 1.49% of mobile page views in January 2009. Active users are unmeasured.",
+   "evidenceSource": "https://arstechnica.com/information-technology/2008/07/microsoft-misses-windows-mobile-goal-by-2-million-licenses/",
+   "simVer": "Pocket Internet Explorer (Windows Mobile 2003)",
+   "simYear": 2003,
+   "screen": [
+    240,
+    320
+   ],
+   "ru": {
+    "h": "Internet Explorer для стилуса, написанный с нуля.",
+    "s": [
+     "Он появился в ноябре 1996 года вместе с Windows CE 1.0. От настольного Internet Explorer ему достались имя и буква «e», а код был свой, написанный заново, чтобы поместиться в память карманного компьютера.",
+     "В 2000 году, с выходом Pocket PC, он научился ужимать страницы под узкий экран 240 на 320, а страницы из «Мобильного избранного» синхронизировались с компьютером и читались без связи. Во времена Windows Mobile его переименовали в Internet Explorer Mobile."
+    ],
+    "f": [
+     "Обновление и остановка делили одну кнопку: пока страница грузилась, значок менялся. Обозреватели жаловались, что он иногда застревал не в том виде.",
+     "Версия для Pocket PC 2002 умела открывать WAP-сайты, чего настольный Internet Explorer не делал.",
+     "Адресную строку можно было спрятать галочкой в меню View, чтобы отдать странице ещё немного места."
+    ]
+   },
+   "en": {
+    "h": "Internet Explorer for the stylus, written from scratch.",
+    "s": [
+     "It arrived in November 1996 with Windows CE 1.0. It shared the name and the letter e with desktop Internet Explorer, but the code was its own, written anew to fit the memory of a handheld.",
+     "In 2000, on the Pocket PC, it learned to shrink pages to a narrow 240 by 320 screen, while pages saved as Mobile Favorites synced from the computer and could be read offline. In the Windows Mobile years it was renamed Internet Explorer Mobile."
+    ],
+    "f": [
+     "Refresh and Stop shared one button: the icon changed while a page was loading. Reviewers complained that it sometimes got stuck in the wrong state.",
+     "The Pocket PC 2002 version could open WAP sites, something desktop Internet Explorer did not do.",
+     "A checkbox in the View menu hid the address bar to give the page a little more room."
+    ]
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Internet_Explorer_Mobile",
+    "https://www.hpcfactor.com/support/cesd/200010/pocket_internet_explorer_for_handheld_pc_overview/",
+    "https://news.microsoft.com/2000/02/24/microsoft-unveils-internet-explorer-for-the-pocket-pc-at-cebit/",
+    "https://learn.microsoft.com/en-us/archive/technet-wiki/4380.windows-mobile",
+    "https://the-gadgeteer.com/2001/01/26/using_pocket_internet_explorer_on_the_pocket_pc_article/",
+    "https://www.pencomputing.com/frames/windowsmobile2003.html",
+    "https://pdaclub.pl/newsy/archiwum/pdastart-pocket-internet-explorer.html",
+    "https://arstechnica.com/information-technology/2008/07/microsoft-misses-windows-mobile-goal-by-2-million-licenses/",
+    "https://gs.statcounter.com/browser-market-share/mobile/worldwide/#monthly-200901-202611"
+   ],
+   "mobileOf": "ie",
+   "sim": {
+    "skin": "PocketIE",
+    "desk": "pocketpc",
+    "ver": "Pocket Internet Explorer (Windows Mobile 2003)",
+    "year": 2003,
+    "caps": "y1996",
+    "lat": 700,
+    "device": [
+     240,
+     320
+    ]
+   },
+   "mk": [
+    "#2b7bd6",
+    "#fff",
+    "pe",
+    "c"
+   ]
+  },
+  {
+   "id": "opera-mobile",
+   "name": "Opera Mobile",
+   "nameRu": "Opera Mobile",
+   "born": "2000",
+   "died": "2013",
+   "status": "dead",
+   "engine": "presto",
+   "engineName": "Elektra, then Presto",
+   "engines": [
+    [
+     "presto",
+     2000
+    ]
+   ],
+   "parents": [
+    {
+     "id": "presto",
+     "kind": "code"
+    }
+   ],
+   "maker": "Opera Software",
+   "makerRu": "Opera Software",
+   "os": "EPOC, Symbian, Windows Mobile, Android, MeeGo",
+   "osRu": "EPOC, Symbian, Windows Mobile, Android, MeeGo",
+   "url": "https://www.theredo.org/browsers/mobile/",
+   "bracket": 3,
+   "evidence": "Peak, by shipments, not by users: Opera said in February 2008 that Opera Mobile had shipped on more than 100 million phones, and Tek.no counted 40 million smartphones with it sold in 2007 alone. StatCounter counts it together with Opera Mini, so its own share is unmeasured.",
+   "evidenceSource": "https://press.opera.com/2008/02/27/opera-brings-google-search-to-your-pocket/",
+   "simVer": "Opera Mobile 8.60",
+   "simYear": 2006,
+   "screen": [
+    240,
+    320
+   ],
+   "ru": {
+    "h": "Настоящая Opera, ужатая до экрана телефона.",
+    "s": [
+     "Норвежцы перенесли свой браузер на карманные компьютеры Psion в 2000 году, а позже на смартфоны Symbian и Windows Mobile. Это была полная Opera с тем же движком, без сервера-посредника, как у Opera Mini.",
+     "Чтобы обычный сайт влез в экран шириной 240 точек, её режим Small-Screen Rendering перестраивал страницу в одну колонку. В 2013 году Opera отказалась от собственного движка: версию 14 для Android собрали уже на Chromium, и старый Opera Mobile закончился."
+    ],
+    "f": [
+     "Вкладки на карманном компьютере у неё были, когда Internet Explorer Mobile 6 ещё открывал по одной странице.",
+     "За программу платили: обозреватель в 2008 году называл цену около 24 долларов, а пробный период длился 30 дней.",
+     "Версию 9.0 объявили в феврале 2007 года и потом тихо отменили: после 8.65 сразу вышла 9.5."
+    ]
+   },
+   "en": {
+    "h": "The real Opera, squeezed onto a phone screen.",
+    "s": [
+     "The Norwegians brought their browser to Psion handhelds in 2000 and later to Symbian and Windows Mobile smartphones. It was the full Opera with the same engine, without the server in the middle that Opera Mini relied on.",
+     "To fit an ordinary site into a screen 240 pixels wide, its Small-Screen Rendering rebuilt the page as a single column. In 2013 Opera gave up its own engine: version 14 for Android was built on Chromium, and the old Opera Mobile came to an end."
+    ],
+    "f": [
+     "It had tabs on a Pocket PC while Internet Explorer Mobile 6 still opened one page at a time.",
+     "It was paid software: a 2008 reviewer put the price at about $24, after a 30-day trial.",
+     "Version 9.0 was announced in February 2007 and then quietly cancelled: 8.65 was followed straight by 9.5."
+    ]
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Opera_Mobile",
+    "https://www.tek.no/nyheter/nyhet/i/kJb0rQ/norges-store-mobileventyr",
+    "https://press.opera.com/2006/05/04/smooth-surfing-introducing-the-opera-mobile-8-60-web-browser-for-series-60/",
+    "https://press.opera.com/2007/10/01/opera-mobile-8-65-for-windows-mobile-now-available-for-smartphone-and-pocket-pc-enthusiasts-handset-oems-and-mobile-carriers/",
+    "https://researchwizard.vivaldi.net/2007/04/01/opera865beta1/",
+    "https://www.brighthub.com/computing/windows-platform/articles/5923/",
+    "https://www.theredo.org/browsers/mobile/",
+    "https://press.opera.com/2008/02/27/opera-brings-google-search-to-your-pocket/"
+   ],
+   "mobileOf": "presto",
+   "sim": {
+    "skin": "OperaMobile",
+    "desk": "pocketpc",
+    "ver": "Opera Mobile 8.60",
+    "year": 2006,
+    "caps": "y2006",
+    "lat": 600,
+    "device": [
+     240,
+     320
+    ]
+   },
+   "mk": [
+    "#cc0f16",
+    "#fff",
+    "Om",
+    "c"
+   ]
+  },
+  {
+   "id": "s60browser",
+   "name": "Nokia S60 Web Browser",
+   "nameRu": "Браузер Nokia S60",
+   "born": "2005-11",
+   "died": "2013",
+   "status": "dead",
+   "engine": "webkit",
+   "engineName": "S60WebKit (WebCore and JavaScriptCore)",
+   "parents": [
+    {
+     "id": "safari",
+     "kind": "engine"
+    }
+   ],
+   "maker": "Nokia",
+   "makerRu": "Nokia",
+   "os": "S60 on Symbian",
+   "osRu": "S60 на Symbian",
+   "url": "https://trac.webkit.org/wiki/S60Webkit",
+   "bracket": 4,
+   "evidence": "Peak, by devices, not by users: researchers estimate 370 million phones with the Series 60 interface sold in 2000-2010 (older ones had other browsers). StatCounter counted Nokia browsers, Series 40 included, at 20.84% of mobile page views in October 2009. Active users of this browser are unmeasured.",
+   "evidenceSource": "http://www.joelwest.org/Papers/WestWood2013-WP.pdf",
+   "simVer": "Web Browser for S60 (3rd Edition, Feature Pack 1)",
+   "simYear": 2007,
+   "screen": [
+    240,
+    320
+   ],
+   "ru": {
+    "h": "WebKit в телефоне за полтора года до iPhone.",
+    "s": [
+     "2 ноября 2005 года Nokia показала новый браузер для смартфонов S60. Внутри были те же WebCore и JavaScriptCore, на которых Apple строила Safari, и страницы открывались в том виде, в каком их нарисовал дизайнер, а не одной узкой колонкой.",
+     "Экран был маленький, сенсора не было, и команда Nokia Research Center придумала карту: если долго держать стрелку, поверх страницы всплывала её миниатюра. По ссылкам ходили курсором, которым управлял джойстик. Последние партии Symbian-телефонов Nokia отгрузила летом 2013 года, и браузер ушёл вместе с ними."
+    ],
+    "f": [
+     "Миниатюра страницы появлялась только через секунду непрерывной прокрутки. В первых прототипах она выскакивала сразу, и людям было невозможно читать.",
+     "Назад ходили по «визуальной истории»: вместо списка адресов листались картинки открытых страниц.",
+     "В мае 2006 года Nokia открыла исходный код своей версии движка под лицензией BSD."
+    ]
+   },
+   "en": {
+    "h": "WebKit in a phone a year and a half before the iPhone.",
+    "s": [
+     "On 2 November 2005 Nokia showed a new browser for S60 smartphones. Inside were the same WebCore and JavaScriptCore that Apple used for Safari, and pages opened the way their designers drew them instead of as one narrow column.",
+     "The screen was small and there was no touch, so a team at Nokia Research Center came up with a map: hold an arrow key and a miniature of the page floats over it. Links were clicked with a cursor steered by the joystick. Nokia shipped its last Symbian phones in the summer of 2013, and the browser went with them."
+    ],
+    "f": [
+     "The page miniature appeared only after a second of continuous scrolling. In early prototypes it popped up at once and people could not read.",
+     "Going back meant flipping through visual history: pictures of the pages you had opened instead of a list of addresses.",
+     "In May 2006 Nokia released the source of its version of the engine under a BSD license."
+    ]
+   },
+   "sources": [
+    "https://web.archive.org/web/20120325025928/http:/press.nokia.com/2005/11/02/nokia-introduces-a-new-web-browser-for-s60-3rd-edition/",
+    "https://aaltodoc.aalto.fi/server/api/core/bitstreams/5d85faf6-6627-4544-bfba-4b2894dff838/content",
+    "https://allaboutsymbian.com/news/item/3884_Web_Browser_source_code_releas.php",
+    "https://www.fierce-network.com/europe/nokia-to-stop-shipping-symbian-smartphones-summer",
+    "http://www.joelwest.org/Papers/WestWood2013-WP.pdf",
+    "https://nokia-n95.helpdoc.net/en/contents/web-browser/browse-the-web/page-overview/",
+    "https://www.mobiletechreview.com/phones/Nokia-N95.htm",
+    "https://gs.statcounter.com/browser-market-share/mobile/worldwide/#monthly-200901-202611"
+   ],
+   "mobileOf": null,
+   "sim": {
+    "skin": "S60",
+    "desk": "symbian",
+    "ver": "Web Browser for S60 (3rd Edition, Feature Pack 1)",
+    "year": 2007,
+    "caps": "y2006",
+    "lat": 700,
+    "device": [
+     240,
+     320
+    ]
+   },
+   "mk": [
+    "#124191",
+    "#fff",
+    "S60",
+    "s"
+   ]
+  },
+  {
+   "id": "blackberry",
+   "name": "BlackBerry Browser",
+   "nameRu": "BlackBerry Browser",
+   "born": "2002-03",
+   "died": "2022-01",
+   "status": "dead",
+   "engine": "own-mobile",
+   "engineName": "RIM's own engine, WebKit since BlackBerry 6",
+   "engines": [
+    [
+     "own-mobile",
+     2002
+    ],
+    [
+     "webkit",
+     2010
+    ]
+   ],
+   "parents": [],
+   "maker": "Research In Motion (BlackBerry)",
+   "makerRu": "Research In Motion (BlackBerry)",
+   "os": "BlackBerry OS, BlackBerry 10",
+   "osRu": "BlackBerry OS, BlackBerry 10",
+   "url": "https://www.blackberry.com/en/secure-communications/support/end-of-life",
+   "bracket": 4,
+   "evidence": "Peak: RIM reported about 80 million BlackBerry subscribers in September 2012, each with this browser on the phone. StatCounter mobile peak: 19.05% of page views in November 2010. It has shown 0% since October 2021.",
+   "evidenceSource": "https://www.sec.gov/Archives/edgar/data/1070235/000134100412001222/form6k.htm",
+   "simVer": "BlackBerry Browser (Curve 8300)",
+   "simYear": 2007,
+   "screen": [
+    320,
+    240
+   ],
+   "ru": {
+    "h": "Браузер из телефона, который покупали ради почты.",
+    "s": [
+     "В марте 2002 года вышел BlackBerry 5810 с телефоном, почтой и собственным браузером. Сначала тот понимал только страницы WAP и показывал один текст, позже выучил HTML, картинки и JavaScript, но на больших сайтах так и буксовал.",
+     "Владельцы прощали это ради клавиатуры и почты, а самые упорные ставили Opera Mini. В августе 2009 года RIM купила Torch Mobile, авторов браузера Iris на WebKit, и через год новый браузер вышел вместе с BlackBerry 6 на телефоне, который назвали Torch. 4 января 2022 года компания отключила серверы старых аппаратов."
+    ],
+    "f": [
+     "На каждое действие была буква: G открывала адрес, K закладки, R обновляла страницу, Z переключала вид в одну колонку и обратно.",
+     "Пробел в адресной строке ставил точку, а Shift с пробелом косую черту.",
+     "Имя телефона Torch взяли у купленной компании: слово месяцами звучало в коридорах RIM, пока его не предложили для продукта."
+    ]
+   },
+   "en": {
+    "h": "The browser in a phone people bought for email.",
+    "s": [
+     "The BlackBerry 5810 came out in March 2002 with a phone, email and a browser of its own. At first it understood only WAP pages and showed plain text; later it learned HTML, pictures and JavaScript, but large sites still bogged it down.",
+     "Owners forgave this for the keyboard and the mail, and the stubborn ones installed Opera Mini. In August 2009 RIM bought Torch Mobile, makers of the WebKit browser Iris, and a year later a new browser arrived with BlackBerry 6 on a phone named Torch. On 4 January 2022 the company switched off the services behind its old devices."
+    ],
+    "f": [
+     "Every action had a letter: G went to an address, K opened bookmarks, R refreshed the page, Z switched to a single column and back.",
+     "In the address field Space typed a dot, and Shift with Space typed a slash.",
+     "The Torch phone took its name from the acquired company: the word had been around RIM's offices for months before someone proposed it for a product."
+    ]
+   },
+   "sources": [
+    "https://www.blackberry.com/news/connection/200201.shtml",
+    "https://museum.eecs.yorku.ca/items/show/214",
+    "https://www.nbcnews.com/id/wbna3078379",
+    "https://arstechnica.com/gadgets/2010/02/rim-woos-consumers-with-new-webkit-browser-for-blackberry/",
+    "https://anandtech.lostweb.net/show/3880/6/",
+    "https://crackberry.com/blackberry-torch-9800-review",
+    "http://i.smartphone.ua/docs/instr/instr_blackberry-curve-8300_eng.pdf",
+    "https://www.sec.gov/Archives/edgar/data/1070235/000134100412001222/form6k.htm",
+    "https://www.blackberry.com/en/secure-communications/support/end-of-life",
+    "https://gs.statcounter.com/browser-market-share/mobile/worldwide/#monthly-200901-202611"
+   ],
+   "mobileOf": null,
+   "sim": {
+    "skin": "BlackBerry",
+    "desk": "blackberry",
+    "ver": "BlackBerry Browser (Curve 8300)",
+    "year": 2007,
+    "caps": "y1996",
+    "lat": 900,
+    "device": [
+     320,
+     240
+    ]
+   },
+   "mk": [
+    "#1a1a1a",
+    "#fff",
+    "BB",
+    "s"
+   ]
+  },
+  {
+   "id": "safari-2007",
+   "name": "Safari (iPhone OS 1)",
+   "nameRu": "Safari (первый iPhone)",
+   "born": "2007-06",
+   "died": "2008-07",
+   "status": "dead",
+   "engine": "webkit",
+   "engineName": "WebKit",
+   "parents": [
+    {
+     "id": "safari",
+     "kind": "code"
+    }
+   ],
+   "maker": "Apple",
+   "makerRu": "Apple",
+   "os": "iPhone OS 1",
+   "osRu": "iPhone OS 1",
+   "url": "https://www.macworld.com/article/186775/iphone_inet.html",
+   "bracket": 3,
+   "evidence": "Peak: 6.1 million first-generation iPhones sold in the five quarters before the iPhone 3G, and Safari was the only browser on them. Here the station means the first version; today's Safari has its own.",
+   "evidenceSource": "https://www.sec.gov/Archives/edgar/data/320193/000119312508213642/0001193125-08-213642.txt",
+   "simVer": "Safari (iPhone OS 1.0)",
+   "simYear": 2007,
+   "screen": [
+    320,
+    480
+   ],
+   "ru": {
+    "h": "Весь сайт целиком, а дальше двумя пальцами.",
+    "s": [
+     "29 июня 2007 года в продажу поступил iPhone, и в нём был не «мобильный интернет», а уменьшенная копия настоящего. Страница открывалась целиком, как на компьютере, а двойной тап по колонке или разведённые пальцы делали её читаемой.",
+     "Вместо вкладок были отдельные страницы, до восьми штук, и между ними листали пальцем. Flash и Java не работали, по сотовой сети EDGE сайты ползли, но обозреватели писали, что пользоваться мобильным вебом впервые приятно."
+    ],
+    "f": [
+     "Если пролистать страницу вниз и потерять адресную строку, хватало тапа по самому верху экрана, чтобы вернуться.",
+     "Широкая клавиатура в повёрнутом телефоне работала только в Safari.",
+     "Скопировать ссылку было нельзя: на первом iPhone не существовало копирования и вставки."
+    ]
+   },
+   "en": {
+    "h": "The whole site at once, then two fingers.",
+    "s": [
+     "The iPhone went on sale on 29 June 2007, and what it carried was not the mobile internet but a scaled-down copy of the real one. A page opened in full, as on a computer, and a double tap on a column or a spread of two fingers made it readable.",
+     "Instead of tabs there were separate pages, up to eight, flicked through with a finger. Flash and Java did not work and sites crawled over the EDGE network, yet reviewers wrote that the web on a phone was a pleasure for the first time."
+    ],
+    "f": [
+     "If you scrolled down and lost the address bar, a tap at the very top of the screen brought you back.",
+     "The wide keyboard on a rotated phone worked only in Safari.",
+     "You could not copy a link: the first iPhone had no copy and paste at all."
+    ]
+   },
+   "sources": [
+    "https://arstechnica.com/gadgets/2007/07/iphone-review/",
+    "https://www.macworld.com/article/186775/iphone_inet.html",
+    "https://www.macworld.com/article/186335/original-iphone-review-2.html",
+    "https://en.wikipedia.org/wiki/IPhone_(1st_generation)",
+    "https://www.sec.gov/Archives/edgar/data/320193/000119312508213642/0001193125-08-213642.txt"
+   ],
+   "mobileOf": "safari",
+   "sim": {
+    "skin": "SafariIphone1",
+    "desk": "iphone1",
+    "ver": "Safari (iPhone OS 1.0)",
+    "year": 2007,
+    "caps": "y2008",
+    "lat": 900,
+    "device": [
+     320,
+     480
+    ]
+   },
+   "mk": [
+    "#6b8fb8",
+    "#fff",
+    "S1",
+    "c"
+   ]
+  },
+  {
+   "id": "android-browser",
+   "name": "Android Browser",
+   "nameRu": "Браузер Android",
+   "born": "2008-10",
+   "died": "2014",
+   "status": "dead",
+   "engine": "webkit",
+   "engineName": "WebKit",
+   "parents": [
+    {
+     "id": "safari",
+     "kind": "engine"
+    }
+   ],
+   "maker": "Google (Android Open Source Project)",
+   "makerRu": "Google (Android Open Source Project)",
+   "os": "Android",
+   "osRu": "Android",
+   "url": "https://www.theverge.com/2012/2/7/2782600/android-browser-aosp-chromium",
+   "bracket": 4,
+   "evidence": "Peak: 31.54% of mobile page views worldwide in February 2013 (StatCounter, category Android). In the month of its largest audience, June 2014, that meant 6.5% of all page views on computers, phones and tablets. User count unmeasured.",
+   "evidenceSource": "https://gs.statcounter.com/browser-market-share/mobile/worldwide/#monthly-200901-202611",
+   "simVer": "Browser (Android 1.0, T-Mobile G1)",
+   "simYear": 2008,
+   "screen": [
+    320,
+    480
+   ],
+   "ru": {
+    "h": "Просто «Браузер», без имени и без Chrome.",
+    "s": [
+     "Осенью 2008 года вышел первый телефон на Android, T-Mobile G1, и с ним приложение, которое так и называлось: Browser. Оно работало на WebKit и не имело отношения к Chrome, который Google выпустила на компьютерах тогда же.",
+     "Несколько лет этот глобус был главным окном в сеть для владельцев Android: в феврале 2013 года на него приходилось больше 31% мобильных просмотров. Но Google уже делала ставку на Chrome. С Nexus 7 в 2012 году старый браузер начал исчезать из новых устройств, а к сентябрю 2014 года компания его не поддерживала."
+    ],
+    "f": [
+     "На первом Android не было мультитача: страницу увеличивали кнопками плюс и минус, а по уменьшенной копии водили лупой.",
+     "Экранной клавиатуры у G1 тоже не было. Чтобы набрать адрес, телефон раскрывали и печатали на кнопках.",
+     "Уязвимость, раскрытая в сентябре 2014 года, затронула около 75% Android-устройств, и исправить её обновлением из магазина было нельзя: браузер жил внутри системы."
+    ]
+   },
+   "en": {
+    "h": "Just Browser, with no name and no Chrome.",
+    "s": [
+     "In the autumn of 2008 the first Android phone, the T-Mobile G1, came out with an app called simply Browser. It ran on WebKit and had nothing to do with Chrome, which Google had just released for computers.",
+     "For several years that globe icon was the main window to the web for Android owners: in February 2013 it had more than 31% of mobile page views. But Google was already betting on Chrome. From the Nexus 7 in 2012 the old browser began to vanish from new devices, and by September 2014 the company no longer supported it."
+    ],
+    "f": [
+     "The first Android had no multitouch: you zoomed with plus and minus buttons and moved a magnifier over a shrunken page.",
+     "The G1 had no on-screen keyboard either. To type an address you slid the phone open and used real keys.",
+     "A flaw disclosed in September 2014 affected about 75% of Android devices, and no store update could fix it: the browser lived inside the system."
+    ]
+   },
+   "sources": [
+    "https://www.phonescoop.com/articles/article.php?a=229&p=1623",
+    "http://web.archive.org/web/20090106015240/http:/androidcentral.com/review-android-tmobile-g1/",
+    "https://www.gsmarena.com/t_mobile_g1-review-337p8.php",
+    "https://gizmodo.com/t-mobile-g1-google-android-phone-review-5062977",
+    "https://www.androidauthority.com/nexus-7-stock-aosp-browser-replace-google-chrome-103893/",
+    "https://www.theverge.com/2012/2/7/2782600/android-browser-aosp-chromium",
+    "https://www.darkreading.com/mobile-security/browser-vulnerability-privacy-disaster-for-3-of-4-android-users",
+    "https://www.siliconrepublic.com/enterprise/massive-privacy-flaw-within-android-browser-through-harmful-javascript",
+    "https://gs.statcounter.com/browser-market-share/mobile/worldwide/#monthly-200901-202611"
+   ],
+   "mobileOf": null,
+   "sim": {
+    "skin": "AndroidBrowser",
+    "desk": "androidg1",
+    "ver": "Browser (Android 1.0, T-Mobile G1)",
+    "year": 2008,
+    "caps": "y2008",
+    "lat": 800,
+    "device": [
+     320,
+     480
+    ]
+   },
+   "mk": [
+    "#a4c639",
+    "#1c2b00",
+    "AB",
+    "c"
+   ]
+  },
+  {
+   "id": "iemobile",
+   "name": "Internet Explorer Mobile",
+   "nameRu": "Internet Explorer Mobile",
+   "born": "2010",
+   "died": "2017-07",
+   "status": "dead",
+   "engine": "trident",
+   "engineName": "Trident (the desktop Internet Explorer engine)",
+   "parents": [
+    {
+     "id": "pocketie",
+     "kind": "successor"
+    },
+    {
+     "id": "ie",
+     "kind": "engine"
+    }
+   ],
+   "maker": "Microsoft",
+   "makerRu": "Microsoft",
+   "os": "Windows Phone 7, 8 and 8.1",
+   "osRu": "Windows Phone 7, 8 и 8.1",
+   "url": "https://blogs.windows.com/windowsexperience/2012/12/07/whats-new-in-internet-explorer-10-for-windows-phone/",
+   "bracket": 3,
+   "evidence": "Peak: 2.4% of mobile page views worldwide in July 2014 (StatCounter, category IEMobile). Microsoft published no user count for the browser.",
+   "evidenceSource": "https://gs.statcounter.com/browser-market-share/mobile/worldwide/#monthly-200901-202611",
+   "simVer": "Internet Explorer 10 (Windows Phone 8)",
+   "simYear": 2012,
+   "screen": [
+    480,
+    800
+   ],
+   "ru": {
+    "h": "Адресная строка внизу, за десять лет до Safari.",
+    "s": [
+     "Для Windows Phone Microsoft переделала мобильный Internet Explorer, а в 2011 году дала ему тот же движок, что у Internet Explorer 9 на компьютерах. Тогда же адресная строка переехала вниз, а всё лишнее спряталось под три точки: команда хотела, чтобы сайту достался почти весь экран.",
+     "В Internet Explorer 10 для Windows Phone 8 осталась одна полоска: кнопка, адрес и меню. Телефонов с Windows продавалось мало, и в лучший месяц, июль 2014 года, у браузера было 2,4% мобильных просмотров. В Windows 10 Mobile его сменил Edge, а 11 июля 2017 года закончилась поддержка Windows Phone 8.1."
+    ],
+    "f": [
+     "Microsoft убрала кнопки вкладок и избранного, потому что статистика показывала, что ими почти не пользуются. Их возвращение стало самой частой просьбой о браузере.",
+     "Компромисс вышел такой: единственную кнопку слева от адреса можно было назначить самому. Обновление, избранное или вкладки.",
+     "Найденное на странице слово подсвечивалось цветом, который хозяин выбрал для всего телефона."
+    ]
+   },
+   "en": {
+    "h": "The address bar at the bottom, ten years before Safari.",
+    "s": [
+     "For Windows Phone Microsoft rebuilt mobile Internet Explorer, and in 2011 gave it the same engine as Internet Explorer 9 on computers. The address bar moved to the bottom at the same time, and the rest hid under three dots: the team wanted the site to have almost the whole screen.",
+     "Internet Explorer 10 on Windows Phone 8 was down to one strip: a button, the address and a menu. Windows phones sold poorly, and in its best month, July 2014, the browser had 2.4% of mobile page views. Edge replaced it in Windows 10 Mobile, and support for Windows Phone 8.1 ended on 11 July 2017."
+    ],
+    "f": [
+     "Microsoft removed the tabs and favorites buttons because usage data said few people tapped them. Bringing them back became the top browser request.",
+     "The compromise: you chose what the single button next to the address did. Refresh, favorites or tabs.",
+     "Find on Page highlighted matches in the accent colour the owner had picked for the whole phone."
+    ]
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Internet_Explorer_Mobile",
+    "https://blogs.windows.com/windowsexperience/2011/09/22/designing-ie9-mobile-putting-sites-in-the-spotlight/",
+    "https://blogs.windows.com/windowsexperience/2012/12/07/whats-new-in-internet-explorer-10-for-windows-phone/",
+    "https://www.wapreview.com/18960/",
+    "https://learn.microsoft.com/en-us/lifecycle/announcements/windows-phone-8-1-end-of-support",
+    "https://en.wikipedia.org/wiki/Windows_10_Mobile",
+    "https://www.theverge.com/2023/10/31/23940005/chrome-ios-address-bar-bottom-of-the-screen",
+    "https://gs.statcounter.com/browser-market-share/mobile/worldwide/#monthly-200901-202611"
+   ],
+   "mobileOf": "ie",
+   "sim": {
+    "skin": "IEMobile",
+    "desk": "winphone",
+    "ver": "Internet Explorer 10 (Windows Phone 8)",
+    "year": 2012,
+    "caps": "y2012",
+    "lat": 300,
+    "device": [
+     480,
+     800
+    ]
+   },
+   "mk": [
+    "#1ba1e2",
+    "#fff",
+    "iM",
+    "s"
+   ]
+  },
+  {
+   "id": "dolphin",
+   "name": "Dolphin Browser",
+   "nameRu": "Dolphin",
+   "born": "2010",
+   "died": null,
+   "status": "alive",
+   "engine": "blink",
+   "engineName": "The system WebView: WebKit, Chromium since Android 4.4",
+   "engines": [
+    [
+     "webkit",
+     2010
+    ],
+    [
+     "blink",
+     2013
+    ]
+   ],
+   "parents": [
+    {
+     "id": "android-browser",
+     "kind": "engine"
+    }
+   ],
+   "maker": "MoboTap",
+   "makerRu": "MoboTap",
+   "os": "Android, iOS",
+   "osRu": "Android, iOS",
+   "url": "https://play.google.com/store/apps/details?id=mobi.mgeek.TunnyBrowser",
+   "bracket": 3,
+   "evidence": "Peak unmeasured. Reported: 4 million monthly users in July 2011 and 50 million installs in October 2012; Google Play still shows 50M+ installs. The bracket is an estimate between monthly users and installs. Not listed by StatCounter.",
+   "evidenceSource": "https://venturebeat.com/business/dolphin-browser-twice-as-fast-as-chrome/",
+   "simVer": "Dolphin Browser HD 8.8",
+   "simYear": 2012,
+   "screen": [
+    360,
+    640
+   ],
+   "ru": {
+    "h": "Нарисуй букву, и откроется сайт.",
+    "s": [
+     "В 2010 году встроенный браузер Android был прост, и бывший архитектор Microsoft Юнчжи Ян сделал другой: с вкладками, темами, дополнениями и жестами. Нарисуешь на экране круг, и страница обновится, нарисуешь букву N, и откроется новая вкладка.",
+     "Своего движка у Dolphin не было, страницы рисовал системный компонент Android. Людей он брал удобством: за два года набралось 50 миллионов установок, а Sequoia вложила в компанию деньги. Потом жесты, дополнения и синхронизация стали обычным делом, и Dolphin ушёл в тень."
+    ],
+    "f": [
+     "Голосовой поиск назывался Sonar, и его можно было вызвать, встряхнув телефон.",
+     "В октябре 2011 года выяснилось, что Dolphin HD отправлял адрес каждой открытой страницы на свой сервер открытым текстом. Это исправили в следующем обновлении.",
+     "До июля 2011 года версия без рекламы стоила 4,99 доллара, потом компания сделала её бесплатной."
+    ]
+   },
+   "en": {
+    "h": "Draw a letter and a site opens.",
+    "s": [
+     "In 2010 the browser built into Android was plain, and Yongzhi Yang, a former Microsoft architect, made another: with tabs, themes, add-ons and gestures. Draw a circle on the screen and the page reloads, draw an N and a new tab opens.",
+     "Dolphin had no engine of its own, the pages were drawn by a system component of Android. It won people over with convenience: 50 million installs in about two years and an investment from Sequoia. Then gestures, add-ons and sync became ordinary, and Dolphin faded from view."
+    ],
+    "f": [
+     "Voice search was called Sonar, and you could start it by shaking the phone.",
+     "In October 2011 it turned out that Dolphin HD sent the address of every opened page to its own server in plain text. The next update fixed it.",
+     "Until July 2011 the version without ads cost $4.99, then the company made it free."
+    ]
+   },
+   "sources": [
+    "https://techcrunch.com/2011/07/18/sequoia-leads-10-million-investment-in-dolphin-the-customizable-android-browser/",
+    "https://www.techinasia.com/dolphin-browsers-success-story-plans-dive-southeast-asian-waters",
+    "https://venturebeat.com/business/dolphin-browser-twice-as-fast-as-chrome/",
+    "https://web.archive.org/web/20171205182836/https:/www.pcmag.com/article2/0,2817,2383132,00.asp",
+    "https://mobilesyrup.com/2012/04/12/dolphin-browser-hd-8-0-launches-with-redesigned-sonar-and-gesture/",
+    "https://en.wikipedia.org/wiki/Dolphin_Browser",
+    "https://blog.chromium.org/2013/11/introducing-chromium-powered-android.html",
+    "https://play.google.com/store/apps/details?id=mobi.mgeek.TunnyBrowser"
+   ],
+   "mobileOf": null,
+   "sim": {
+    "skin": "Dolphin",
+    "desk": "android",
+    "ver": "Dolphin Browser HD 8.8",
+    "year": 2012,
+    "caps": "y2012",
+    "lat": 350,
+    "device": [
+     360,
+     640
+    ]
+   },
+   "mk": [
+    "#4ba82e",
+    "#fff",
+    "Do",
+    "c"
+   ]
+  },
+  {
+   "id": "puffin",
+   "name": "Puffin",
+   "nameRu": "Puffin",
+   "born": "2010",
+   "died": null,
+   "status": "alive",
+   "engine": "proxy",
+   "engineName": "Pages are rendered on CloudMosa servers",
+   "parents": [],
+   "maker": "CloudMosa",
+   "makerRu": "CloudMosa",
+   "os": "Android (iOS until 2019)",
+   "osRu": "Android (iOS до 2019 года)",
+   "url": "https://www.puffin.com/",
+   "bracket": 3,
+   "evidence": "Peak unmeasured. CloudMosa claimed more than 100 million users in total over the years (May 2019), 10 million of them in Puffin Academy. StatCounter peak: 0.26% of mobile page views in July 2020, about 0.13% of all page views. Google Play: 100M+ installs.",
+   "evidenceSource": "https://medium.com/cloudmosa-en/puffin-web-browser-and-puffin-academy-will-be-discontinued-on-the-ios-platform-on-july-1-2019-ad73b51d91e4",
+   "simVer": "Puffin Web Browser 4.0",
+   "simYear": 2014,
+   "screen": [
+    360,
+    640
+   ],
+   "ru": {
+    "h": "Браузер, у которого страница открыта на чужом сервере.",
+    "s": [
+     "Шиоупин Шен ушёл из Google в 2009 году, чтобы проверить странную идею: пусть страницу целиком собирает мощный сервер, а телефон только рисует готовую картинку. Puffin вышел в 2010 году и сразу стал хитом на iPad, потому что на нём работал Flash, которого Apple к себе не пускала.",
+     "Чтобы играть во флеш-игры пальцем, поверх страницы включали виртуальный тачпад с курсором или геймпад. Apple со временем перестала пропускать обновления, ссылаясь на правило, что браузеры обязаны использовать WebKit, и в 2019 году Puffin закрыли на iOS. На Android он живёт до сих пор."
+    ],
+    "f": [
+     "За несколько лет CloudMosa выросла с горстки арендованных серверов до десяти тысяч в собственных центрах.",
+     "Файл можно было скачать прямо из облака в облако: он попадал в Dropbox, не тратя трафик телефона.",
+     "Отдельный Puffin Academy открывал школам учебные сайты на Flash, и им пользовались больше 10 миллионов человек."
+    ]
+   },
+   "en": {
+    "h": "A browser whose page is open on someone else's server.",
+    "s": [
+     "Shioupyn Shen left Google in 2009 to test an odd idea: let a powerful server build the whole page and have the phone only draw the result. Puffin came out in 2010 and was an instant hit on the iPad, because it ran Flash, which Apple would not allow.",
+     "To play Flash games with a finger you laid a virtual trackpad with a cursor, or a gamepad, over the page. Over time Apple stopped approving updates, citing the rule that browsers must use WebKit, and in 2019 Puffin was shut down on iOS. On Android it is still alive."
+    ],
+    "f": [
+     "In a few years CloudMosa grew from a handful of rented servers to ten thousand in its own data centers.",
+     "A file could be downloaded from cloud to cloud: it landed in Dropbox without using the phone's data.",
+     "A separate Puffin Academy opened Flash learning sites to schools and passed 10 million users."
+    ]
+   },
+   "sources": [
+    "https://medium.com/cloudmosa-en/puffin-web-browser-and-puffin-academy-will-be-discontinued-on-the-ios-platform-on-july-1-2019-ad73b51d91e4",
+    "https://www.cloudmosa.com/overview",
+    "https://en.wikipedia.org/wiki/Puffin_Browser",
+    "https://reclaimthenet.org/puffin-browser-ios-gone",
+    "https://www.puffin.com/news",
+    "http://androappdeveloper.blogspot.com/2014/12/choosing-browser-for-android-devices.html",
+    "https://play.google.com/store/apps/details?id=com.cloudmosa.puffinFree",
+    "https://gs.statcounter.com/browser-market-share/mobile/worldwide/#monthly-200901-202611"
+   ],
+   "mobileOf": null,
+   "sim": {
+    "skin": "Puffin",
+    "desk": "android",
+    "ver": "Puffin Web Browser 4.0",
+    "year": 2014,
+    "caps": "y2014",
+    "lat": 300,
+    "device": [
+     360,
+     640
+    ]
+   },
+   "mk": [
+    "#1e73be",
+    "#fff",
+    "Pu",
+    "c"
+   ]
+  },
+  {
+   "id": "kaios",
+   "name": "KaiOS Browser",
+   "nameRu": "Браузер KaiOS",
+   "born": "2017-03",
+   "died": null,
+   "status": "alive",
+   "engine": "gecko",
+   "engineName": "Gecko",
+   "parents": [
+    {
+     "id": "firefox",
+     "kind": "engine"
+    }
+   ],
+   "maker": "KaiOS Technologies",
+   "makerRu": "KaiOS Technologies",
+   "os": "KaiOS",
+   "osRu": "KaiOS",
+   "url": "https://www.kaiostech.com/",
+   "bracket": 3,
+   "evidence": "Peak: more than 100 million KaiOS phones shipped by May 2019 (devices, not browser users). StatCounter peak: 1.13% of mobile page views in December 2018, about 0.55% of all page views; 0.01% in November 2026.",
+   "evidenceSource": "https://gs.statcounter.com/browser-market-share/mobile/worldwide/#monthly-200901-202611",
+   "simVer": "Browser (KaiOS 2.5)",
+   "simYear": 2019,
+   "screen": [
+    240,
+    320
+   ],
+   "ru": {
+    "h": "Firefox OS умерла и воскресла в кнопочном телефоне.",
+    "s": [
+     "Mozilla закрыла Firefox OS, но её код подхватила гонконгская KaiOS Technologies и приспособила к телефонам с кнопками. Самым известным стал индийский JioPhone, который продавался за 1500 рупий: больше 50 миллионов штук меньше чем за два года.",
+     "Браузер внутри построен на Gecko, том же движке, что у Firefox. Сенсорного экрана нет, поэтому по странице водят стрелкой с помощью джойстика, а цифры на клавиатуре меняют масштаб и перекидывают к началу страницы. Версия KaiOS 4.0 с движком Gecko 123 вышла в 2025 году."
+    ],
+    "f": [
+     "Клавиши 1 и 3 меняют масштаб, 2 переключает курсор на прокрутку, а 5 и 8 прыгают к краям страницы.",
+     "Сайт можно закрепить прямо в меню приложений, рядом с камерой и калькулятором.",
+     "Kai по-китайски значит «открытый»."
+    ]
+   },
+   "en": {
+    "h": "Firefox OS died and came back in a keypad phone.",
+    "s": [
+     "Mozilla shut down Firefox OS, but KaiOS Technologies of Hong Kong picked up the code and fitted it to phones with buttons. The best known is India's JioPhone at 1,500 rupees: more than 50 million sold in under two years.",
+     "The browser inside is built on Gecko, the engine of Firefox. There is no touchscreen, so you steer an arrow over the page with the joystick, while digits on the keypad change the zoom and jump to the start of the page. KaiOS 4.0, with Gecko 123, arrived in 2025."
+    ],
+    "f": [
+     "Keys 1 and 3 change the zoom, 2 switches the cursor to scrolling, and 5 and 8 jump to the ends of the page.",
+     "A site can be pinned straight into the app menu, next to the camera and the calculator.",
+     "Kai is Chinese for open."
+    ]
+   },
+   "sources": [
+    "https://kaios.dev/2023/01/history-of-kaios/",
+    "https://en.wikipedia.org/wiki/KaiOS",
+    "https://medium.com/design-at-kai/what-you-didnt-know-about-kaios-browser-53937ea1636",
+    "https://nolanlawson.com/2019/09/22/the-joy-and-challenge-of-developing-for-kaios/",
+    "https://kaios.dev/faq/",
+    "https://gs.statcounter.com/browser-market-share/mobile/worldwide/#monthly-200901-202611"
+   ],
+   "mobileOf": null,
+   "sim": {
+    "skin": "KaiOS",
+    "desk": "kaios",
+    "ver": "Browser (KaiOS 2.5)",
+    "year": 2019,
+    "caps": "y2014",
+    "lat": 500,
+    "device": [
+     240,
+     320
+    ]
+   },
+   "mk": [
+    "#6f3cff",
+    "#fff",
+    "Kai",
+    "s"
+   ]
+  }
+ ]
+}

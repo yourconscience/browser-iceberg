@@ -1,0 +1,4 @@
+<!-- The sign of this Neon: a soft two-tone bead, not a company logo. -->
+<script lang="ts">let { size = 18, busy = false }: { size?: number; busy?: boolean } = $props(); const id = "nb" + Math.random().toString(36).slice(2, 8);</script>
+<svg class:busy width={size} height={size} viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient {id} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f7bff" /><stop offset=".5" stop-color="#43c6ee" /><stop offset="1" stop-color="#7cf7d4" /></linearGradient></defs><rect x="3" y="3" width="34" height="34" rx="12" fill="url(#{id})" /><path d="M13 27V15.500l14 10.500V13" fill="none" stroke="#0c0d14" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+<style>svg { flex: none; display: block; } .busy { animation: nm 1s ease-in-out infinite alternate; } @keyframes nm { to { filter: hue-rotate(70deg) brightness(1.15); } } @media (prefers-reduced-motion: reduce) { .busy { animation: none; } }</style>

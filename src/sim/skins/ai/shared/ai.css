@@ -1,0 +1,5 @@
+/* What the built-in extensions of the chat browsers do to pages. */
+.ext-links .vp a[href], .ext-links .aipv a[href] { outline: 2px solid #ffb020; outline-offset: 1px; border-radius: 3px; background: rgba(255, 176, 32, .16); }
+.ext-calm .vp marquee, .ext-calm .vp .blink, .ext-calm .vp .gc img { display: none !important; }
+.ext-calm .vp .gc { background: none !important; }
+.ext-wide .vp .site, .ext-wide .aipv .site { font-size: 1.2em; line-height: 1.75; }
