@@ -62,7 +62,7 @@
     </div>
   {/if}
   <button class="hb ic" onclick={oninfo} title={tr("Карточка браузера", "Browser card")} aria-label={tr("Карточка браузера", "Browser card")}><Icon name="info" /></button>
-  <button class="hb ic" onclick={toggleSound} aria-pressed={prefs.sound} title={tr("Звуки эпохи", "Period sounds")} aria-label={tr("Звуки эпохи", "Period sounds")}>
+  <button class="hb ic" onclick={toggleSound} aria-pressed={prefs.sound} title={tr("Звук и музыка", "Sound and music")} aria-label={tr("Звук и музыка", "Sound and music")}>
     <Icon name={prefs.sound ? "speaker-high" : "speaker-slash"} />
   </button>
   {#if b.sim.year < 2000 && b.sim.screen}

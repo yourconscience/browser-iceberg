@@ -1,4 +1,5 @@
-<!-- The site header over the ocean: name, which iceberg, depth, search, random, sounds, language, theme. -->
+<!-- The site header over the ocean: name, which iceberg, depth, deeper, search, random, sound, language, theme, source.
+     Up to 1040px the iceberg switch, deeper and source sit at the bottom, under the thumb. -->
 <script lang="ts">
   import { prefs, tr, type Mode } from "$lib/prefs.svelte";
   import { play } from "$lib/audio";
@@ -6,8 +7,8 @@
   import ModeSwitch from "./ModeSwitch.svelte";
   import { REPO } from "./text";
 
-  interface Props { depth: string; tier: string; onsearch: () => void; onrandom: () => void; onhome: () => void; onmode: (m: Mode) => void }
-  let { depth, tier, onsearch, onrandom, onhome, onmode }: Props = $props();
+  interface Props { depth: string; tier: string; onsearch: () => void; onrandom: () => void; onhome: () => void; onmode: (m: Mode) => void; ondeeper: () => void; deepest: boolean }
+  let { depth, tier, onsearch, onrandom, onhome, onmode, ondeeper, deepest }: Props = $props();
 
   const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
   const themes = ["auto", "light", "dark", "cursed"] as const;
@@ -17,7 +18,8 @@
   );
   function cycleTheme() { prefs.setTheme(themes[(themes.indexOf(prefs.theme) + 1) % themes.length]); play("click"); }
   function toggleSound() { prefs.setSound(!prefs.sound); play("chime"); }
-  function toggleMusic() { prefs.setMusic(!prefs.music); }
+  const deepLabel = $derived(deepest ? tr("Наверх", "Back to the surface") : tr("Глубже", "Deeper"));
+  const source = $derived(tr("Исходный код на GitHub", "Source code on GitHub"));
   function toggleLang() { prefs.setLang(prefs.lang === "ru" ? "en" : "ru"); play("click"); }
 </script>
 
@@ -26,15 +28,17 @@
     <span class="bi" aria-hidden="true"><i></i></span><span class="bt">{tr("Айсберг браузеров", "The Browser Iceberg")}</span>
   </a>
   <ModeSwitch {onmode} />
+  <button class="dock dl" onclick={ondeeper} title={deepLabel} aria-label={deepLabel}><Icon name={deepest ? "arrow-up" : "arrow-down"} size="22px" /></button>
+  <a class="dock dr" href={REPO} target="_blank" rel="noopener" title={source} aria-label={source}><Icon name="github-logo" size="22px" /></a>
   <div class="right">
     <div class="depth" aria-live="polite"><b>{depth}</b><span>{tier}</span></div>
+    <button class="ib deep" onclick={ondeeper} title={deepLabel} aria-label={deepLabel}><Icon name={deepest ? "arrow-up" : "arrow-down"} size="20px" /></button>
     <button class="search" onclick={onsearch} aria-label={tr("Найти браузер", "Find a browser")} title={tr("Найти браузер", "Find a browser") + (mac ? " (⌘K)" : " (Ctrl K)")} aria-keyshortcuts={mac ? "Meta+K /" : "Control+K /"}><Icon name="magnifying-glass" size="20px" /></button>
     <button class="ib wide" onclick={onrandom} title={tr("Случайный браузер", "Random browser")} aria-label={tr("Случайный браузер", "Random browser")}><Icon name="shuffle" size="20px" /></button>
-    <button class="ib wide" onclick={toggleSound} aria-pressed={prefs.sound} title={prefs.sound ? tr("Звуки включены", "Sounds on") : tr("Звуки выключены", "Sounds off")} aria-label={tr("Звуки", "Sounds")}><Icon name={prefs.sound ? "speaker-high" : "speaker-slash"} size="20px" /></button>
-    <button class="ib" class:playing={prefs.music} onclick={toggleMusic} aria-pressed={prefs.music} title={prefs.music ? tr("Музыка глубины: играет", "Music of the depths: on") : tr("Музыка глубины: выключена", "Music of the depths: off")} aria-label={tr("Музыка глубины", "Music of the depths")}><Icon name="music-notes" size="20px" /></button>
+    <button class="ib" class:playing={prefs.sound} onclick={toggleSound} aria-pressed={prefs.sound} title={prefs.sound ? tr("Звук и музыка: включены", "Sound and music: on") : tr("Звук и музыка: выключены", "Sound and music: off")} aria-label={tr("Звук и музыка", "Sound and music")}><Icon name={prefs.sound ? "speaker-high" : "speaker-slash"} size="20px" /></button>
     <button class="ib lang" onclick={toggleLang} title={prefs.lang === "ru" ? "English" : "Русский"} aria-label={prefs.lang === "ru" ? "Switch to English" : "Переключить на русский"}>{prefs.lang === "ru" ? "EN" : "RU"}</button>
     <button class="ib" onclick={cycleTheme} title={themeLabel} aria-label={themeLabel}><Icon name={themeIcon} size="20px" /></button>
-    <a class="ib" href={REPO} target="_blank" rel="noopener" title={tr("Исходный код на GitHub", "Source code on GitHub")} aria-label={tr("Исходный код на GitHub", "Source code on GitHub")}><Icon name="github-logo" size="20px" /></a>
+    <a class="ib" href={REPO} target="_blank" rel="noopener" title={source} aria-label={source}><Icon name="github-logo" size="20px" /></a>
   </div>
 </header>
 
@@ -60,8 +64,20 @@
   .lang { font: 700 13px/1 var(--font-m); letter-spacing: .04em; }
   @media (max-width: 1320px) { .depth span { display: none; } }
   @media (max-width: 1180px) { .depth { display: none; } }
-  /* On narrow screens this link stands with the buttons of the first screen. */
-  @media (max-width: 820px) { a.ib { display: none; } }
+  .dock { display: none; }
+  @media (max-width: 1040px) {
+    .deep, a.ib { display: none; }
+    /* The header's blur makes it the containing block, so this is measured from the header, like the switch. */
+    .dock { position: absolute; top: calc(100dvh - 62px - env(safe-area-inset-bottom)); width: 50px; height: 50px; display: grid; place-items: center; border-radius: 999px; color: var(--ink);
+      background: color-mix(in srgb, var(--panel) 94%, transparent); box-shadow: 0 0 0 1px var(--line-soft), var(--shadow-l); backdrop-filter: blur(14px) saturate(1.3); }
+    .dl { left: max(12px, env(safe-area-inset-left)); }
+    .dr { right: max(12px, env(safe-area-inset-right)); }
+  }
+  @media (max-width: 400px) {
+    .dock { width: 44px; height: 44px; top: calc(100dvh - 59px - env(safe-area-inset-bottom)); }
+    .dl { left: max(6px, env(safe-area-inset-left)); }
+    .dr { right: max(6px, env(safe-area-inset-right)); }
+  }
   @media (max-width: 700px) {
     .top { padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(6px, env(safe-area-inset-right)); gap: 6px; }
     .brand { font-size: 13.5px; flex: 0 1 auto; }

@@ -23,10 +23,8 @@ class Prefs {
   lang = $state<Lang>(((new URLSearchParams(location.search).get("lang")?.match(/^(en|ru)$/)?.[0]) ?? get("lang", navigator.language?.toLowerCase().startsWith("ru") ? "ru" : "en")) as Lang);
   /** A ?cursed link shows the cursed look for this visit. */
   theme = $state<Theme>(new URLSearchParams(location.search).has("cursed") ? "cursed" : (get("theme", "auto") as Theme));
-  /** Period sounds: off until the user turns them on. */
+  /** Period sounds and the music of the depths, one switch: off until the user turns it on. */
   sound = $state(get("sound", "0") === "1");
-  /** Music for every depth: off until the user turns it on. */
-  music = $state(get("music", "0") === "1");
   /** Which iceberg: desktop browsers or mobile browsers. The switch on the page remembers the choice. */
   mode = $state<Mode>((get("mode", "") as Mode) || (detectMobile() ? "mobile" : "desktop"));
   /** CRT look for screens before 2000. */
@@ -43,7 +41,6 @@ class Prefs {
   setLang(v: Lang) { this.lang = v; put("lang", v); document.documentElement.lang = v; }
   setTheme(v: Theme) { this.theme = v; put("theme", v); }
   setSound(v: boolean) { this.sound = v; put("sound", v ? "1" : "0"); }
-  setMusic(v: boolean) { this.music = v; put("music", v ? "1" : "0"); }
   /** Show the other version without remembering it: a link led to a browser that lives there. */
   showMode(v: Mode) { this.mode = v; document.documentElement.dataset.mode = v; }
   setMode(v: Mode) { this.mode = v; put("mode", v); document.documentElement.dataset.mode = v; }

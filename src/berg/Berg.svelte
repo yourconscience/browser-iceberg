@@ -72,7 +72,7 @@
   let light = $state<{ tops: number[]; peak: [number, number, number] }>({ tops: [], peak: [0, 0, 1] });
   let sceneTimer = 0;
   $effect(() => {
-    const id = prefs.music && !paused ? (`${prefs.cursed ? "c" : "n"}${kind(tierNow)}` as SceneId) : null;
+    const id = prefs.sound && !paused ? (`${prefs.cursed ? "c" : "n"}${kind(tierNow)}` as SceneId) : null;
     clearTimeout(sceneTimer);
     // A fast scroll passes several depths: only the one where it stops gets its music.
     if (id) sceneTimer = window.setTimeout(() => music(id), 220); else music(null);
@@ -131,8 +131,10 @@
   // ---------- depth ----------
   let tierNow = $state(0);
   let depthNow = $state(0);
+  let atEnd = $state(false);
   function gauge() {
     if (marks.length < 2) return;
+    atEnd = scrollY >= maxY() - 8;
     const y = scrollY + innerHeight * 0.5;
     let i = 0;
     while (i < tiers.length - 1 && marks[i + 1].top <= y) i++;
@@ -193,7 +195,13 @@
   function top() { void glide(0); }
   function home() { play("click"); if (selected) onselect(null); top(); }
   function curse() { play("chime"); if (selected) onselect(null); prefs.setTheme(prefs.cursed ? "auto" : "cursed"); void tick().then(() => scrollTo({ top: 0, behavior: "instant" })); }
-  function dive() { play("click"); void glide(marks[1].top - HDR() + 1, 900); }
+  /** One tier deeper from where the screen stands; from the seabed, back up to the surface. */
+  function deeper() {
+    play("click");
+    if (atEnd) { top(); return; }
+    const y = scrollY + HDR() + 2, next = marks.find((m, i) => i > 0 && m.top > y);
+    void glide((next ? next.top : maxY()) - HDR() + 1, 900);
+  }
 
   // ---------- relatives ----------
   let hoverId = $state<string | null>(null);
@@ -287,7 +295,7 @@
 <svelte:window onscroll={gauge} onwheel={stop} ontouchstart={stop} onpointermove={watch} {onkeydown} />
 
 <div class="page" class:paused inert={paused}>
-  <Header depth={metres(depthNow)} tier={tiers[tierNow][L].n} onsearch={() => (searchOpen = true)} onrandom={random} onhome={home} {onmode} />
+  <Header depth={metres(depthNow)} tier={tiers[tierNow][L].n} onsearch={() => (searchOpen = true)} onrandom={random} onhome={home} {onmode} ondeeper={deeper} deepest={atEnd} />
 
   <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
   <main class="ocean" bind:this={root} class:hl={!!hoverId && rel.size > 0 && !swim} class:open={!!selected} class:cursed={!!look} onclick={onbg}>
@@ -305,11 +313,9 @@
               <h1 class:long={prefs.mode === "mobile"}>{title}</h1>
               <p class="lead">{lead}</p>
               <div class="ctas">
-                <button class="cta" onclick={dive}><Icon name="arrow-down" size="20px" /><span>{tr("Нырнуть", "Dive in")}</span></button>
-                <button class="cta two" onclick={random}><Icon name="shuffle" size="20px" /><span>{tr("Случайный", "Random")}</span></button>
+                <button class="cta" onclick={random}><Icon name="shuffle" size="20px" /><span>{tr("Случайный", "Random")}</span></button>
                 <button class="cta two" onclick={() => { play("click"); video.open(); }}><Icon name="play" size="20px" /><span>{tr("Видео", "Video")}</span></button>
                 {#if look}<a class="cta two" href="/cursed/{prefs.mode}-{L}.jpg" download="browser-iceberg.jpg"><Icon name="arrow-down" size="20px" /><span>{tr("Картинка", "Image")}</span></a>{/if}
-                <a class="cta two gh" href={REPO} target="_blank" rel="noopener" title={tr("Исходный код на GitHub", "Source code on GitHub")} aria-label={tr("Исходный код на GitHub", "Source code on GitHub")}><Icon name="github-logo" size="22px" /></a>
               </div>
               <button class="other" onclick={() => onmode(other)}>
                 <Icon name={other === "desktop" ? "desktop" : "device-mobile"} size="26px" />
@@ -462,8 +468,6 @@
   .cta:active { transform: scale(.98); }
   .two { background: var(--panel); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-soft), var(--shadow-s); }
   /* On wide screens this link is in the header. */
-  .gh { display: none; width: 50px; padding: 0; text-decoration: none; }
-  @media (max-width: 820px) { .gh { display: inline-flex; } }
   .hint { margin: 18px 0 0; font-size: 13px; color: var(--muted); }
   /* Where the iceberg switch is small or far away: under 1041px, and on touch screens. */
   .other { display: none; align-items: center; gap: 14px; width: 100%; max-width: 440px; min-height: 64px; margin-top: 16px; padding: 10px 16px; border: 1px solid var(--line-soft); border-radius: 18px;
