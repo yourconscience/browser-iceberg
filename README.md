@@ -33,7 +33,7 @@ npm run build      # static site in dist/
 - `src/lib/sim.svelte.ts`, `src/lib/web/`: the browser engine all skins drive, and the `.ice` web.
 - `docs/SIMULATIONS.md`: the rules and the contracts for skins and devices.
 
-**Cursed look** ([browsers.gamrevinu.com/cursed](https://browsers.gamrevinu.com/cursed/), or the theme button until it shows a skull): the
+**Cursed look** ([browsers.gamrevinu.com/cursed](https://browsers.gamrevinu.com/cursed/), or the skull button next to the theme button, bottom left on a phone): the
 same iceberg as a meme chart with scattered labels, a penguin that gets worse with every depth, and lore lines that are all true
 and open the browser they are about. `src/berg/cursed.css`, `src/berg/cursed.json`; the photo and the penguin are ray marched by
 `tools/cursed/make.sh`, so there is nothing borrowed in them.
@@ -51,6 +51,18 @@ The site is static: `npm run build` fills `dist/`, and any web server can serve 
 Fonts: Unbounded, Onest, JetBrains Mono (SIL OFL, via Fontsource); interface fonts of the retro
 systems in `public/fonts/ui/` with their licences in `LICENSES.md`, among them PxPlus IBM VGA 8x16 by
 VileR (int10h.org, CC BY-SA 4.0). Icons: Phosphor (MIT). Browser marks are monograms, not the real logos.
+
+## How it was made
+
+Five days of December 2026. The simulations were written in parallel git worktrees, a group of browsers each,
+and every one was checked in a real browser.
+
+- Research came first. Dates, engines, lineage and popularity are in `research/*.json` with a source for every
+  fact; `research/*-notes.md` say how popularity was measured and which candidates were left out and why.
+- `docs/SIMULATIONS.md` is the contract every simulation follows: no dead controls, the default interface of its
+  year, the fictional `.ice` web, both languages, dark mode, phones.
+- The two audits above click every control and look for overflow on a phone; what they flag gets fixed or explained.
+- The cursed pictures are rendered by `tools/cursed/` from nothing: a ray-marched iceberg and penguin, no stock images.
 
 ## Licence
 

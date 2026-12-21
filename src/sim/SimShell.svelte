@@ -9,6 +9,7 @@
   import { prefs, tr } from "$lib/prefs.svelte";
   import { play, stopAll, type SoundName } from "$lib/audio";
   import { loadSkin, loadDesk } from "./registry";
+  import { count } from "$lib/count";
   import Screen from "./Screen.svelte";
   import Hud from "./Hud.svelte";
   import "./pages.css";
@@ -43,7 +44,7 @@
       let again = false;
       try { again = !sessionStorage.getItem(key); sessionStorage.setItem(key, "1"); } catch { /* private mode */ }
       if (again) location.reload();
-      else if (alive) failed = true;
+      else if (alive) { failed = true; count(`err ${b.id}`); }
     });
     return () => { alive = false; };
   });
