@@ -24,16 +24,30 @@ SKIN = {
     # Arc's heirs share its skin (src/sim/skins/ai/arc/kin.ts says how each one differs).
     "ardia": ("Arc", "macos", "Ar", "s"), "cra": ("Arc", "macos", "C", "s"), "crest": ("Arc", "macos", "Cr", "s"),
     "nook": ("Arc", "macos", "N", "s"), "ora": ("Arc", "macos", "O", "c"), "zephium": ("Arc", "macos", "Z", "s"),
+    # Browsers for agents: each agent task runs in its own set of tabs (src/sim/skins/ai/crew/).
+    "aside": ("Aside", "macos", "As", "c"), "egolite": ("EgoLite", "macos", "eg", "s"), "browseros": ("BrowserOS", "macos", "OS", "s"),
+    # Chromium relatives with their own skins in chromium/ (parts in chromium/thorium, mighty, beaker).
+    "thorium": ("Thorium", "win11", "Th", "c"), "mighty": ("Mighty", "macos", "M", "s"), "beaker": ("Beaker", "macos", "Bk", "s"),
+    "sigmaos": ("SigmaOS", "macos", "Σ", "s"),
+    # Classics of the 2000s, each on the desktop of its year.
+    "camino": ("Camino", "aqua", "Ca", "c"), "icab": ("ICab", "aqua", "iC", "s"), "flock": ("Flock", "winxp", "Fk", "c"),
 }
 # Monogram colours where the palette's accent is not the icon's colour: background, letters.
 MARK = {"ora": ("linear-gradient(160deg, #3a3a3c, #0c0c0d)", "#fff"), "zephium": ("linear-gradient(160deg, #4a4b4f, #1b1c1f)", "#fff"),
         "nook": ("#f2f1ea", "#17442f"), "cra": ("linear-gradient(135deg, #f2e3c4, #e8d3aa)", "#3b5bea"),
         "ardia": ("linear-gradient(170deg, #a9c6e2, #24566f)", "#fff"), "crest": ("linear-gradient(160deg, #2b4a6b, #101b2e)", "#fff"),
-        "seamonkey": ("linear-gradient(160deg, #5f9bff, #15239c)", "#fff")}
-SCREEN = {"supermium": [1366, 768]}
+        "seamonkey": ("linear-gradient(160deg, #5f9bff, #15239c)", "#fff"), "egolite": ("#24479b", "#fff"),
+        "thorium": ("linear-gradient(150deg, #5aa2ff, #1f4fb8)", "#fff"), "mighty": ("linear-gradient(135deg, #285de4, #c567ff 55%, #ffa34f)", "#fff"),
+        "beaker": ("linear-gradient(160deg, #3a7bf0, #1f4fbf)", "#fff"),
+        "sigmaos": ("linear-gradient(140deg, #ffa36c, #f0567c)", "#fff"),
+        "camino": ("radial-gradient(circle at 38% 32%, #9fd0ff, #2b65c8 62%, #133a7c)", "#fff"), "icab": ("linear-gradient(160deg, #ffe066, #e2a400)", "#1b1b1b"),
+        "flock": ("linear-gradient(160deg, #7db8ff, #2f6fd0 70%)", "#fff")}
+SCREEN = {"supermium": [1366, 768], "camino": [1280, 800], "icab": [1280, 800], "flock": [1280, 800]}
 ENGINE = {"own": "flow"}
 # Engine history beyond the first engine, where it matters for the map.
-ENGINES = {"epiphany": [["gecko", 2002], ["webkit", 2009]]}
+ENGINES = {"epiphany": [["gecko", 2002], ["webkit", 2009]], "flock": [["gecko", 2005], ["blink", 2010]], "icab": [["icab", 1999], ["webkit", 2008]]}
+# Browsers set in their own past (research simYear, simVer): capability preset and page latency of that year.
+ERA = {"camino": ("y2006", 320), "icab": ("y2006", 360), "flock": ("y2008", 280)}
 
 def fg(hexcol):
     h = hexcol.lstrip("#")
@@ -53,12 +67,14 @@ for a in d["added"]:
     if not re.match(r"^#[0-9a-fA-F]{6}$", bg): bg = "#555"
     e = dict(a)
     e["engine"] = ENGINE.get(a["engine"], a["engine"])
-    e["sim"] = {"skin": skin, "desk": desk, "ver": a["name"], "year": int((a.get("died") or "2026")[:4]), "caps": "modern"}
+    e["sim"] = {"skin": skin, "desk": desk, "ver": a.get("simVer") or a["name"], "year": a.get("simYear") or int((a.get("died") or "2026")[:4]), "caps": "modern"}
+    if a["id"] in ERA: e["sim"]["caps"], e["sim"]["lat"] = ERA[a["id"]]
     if a["id"] in SCREEN: e["sim"]["screen"] = SCREEN[a["id"]]
     if a["id"] in ENGINES: e["engines"] = ENGINES[a["id"]]
     bg, ink = MARK.get(a["id"], (bg, fg(bg)))
     e["mk"] = [bg, ink, letters, shape]
     e.pop("ui", None)  # notes for drawing the skin, not for the page
+    e.pop("doubts", None)
     out.append(e)
 
 (ROOT / "src/data/added.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")

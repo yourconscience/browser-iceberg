@@ -33,6 +33,8 @@ T = {
     "dolphin": ("Dolphin Browser", "Dolphin", "android", [360, 640], 2012, "y2012", 350, "webkit", 2010, None, ["#4ba82e", "#fff", "Do", "c"]),
     "puffin": ("Puffin", "Puffin", "android", [360, 640], 2014, "y2014", 300, "proxy", 2010, None, ["#1e73be", "#fff", "Pu", "c"]),
     "kaios": ("KaiOS Browser", "KaiOS", "kaios", [240, 320], 2019, "y2014", 500, "gecko", 2017, None, ["#6f3cff", "#fff", "Kai", "s"]),
+    "skyfire": ("Skyfire", "Skyfire", "androidg1", [320, 480], 2010, "y2008", 650, "proxy", 2008, None, ["linear-gradient(135deg,#ff9a2e,#e4471b)", "#fff", "Sf", "c"]),
+    "coast": ("Opera Coast", "Coast", "ios7", [320, 568], 2014, "y2014", 260, "webkit", 2013, None, ["linear-gradient(160deg,#3d4652,#0e1116)", "#fff", "Co", "s"]),
 }
 
 out = []
@@ -58,7 +60,7 @@ NOTES = {
     "WAP": ["upbrowser"],
     "Android 4.4": ["android-browser", "dolphin"],
     "January 2009": ["chrome-android", "safari-2007"],
-    "Opera Mini": ["operamini", "ucbrowser", "puffin"],
+    "Opera Mini": ["operamini", "ucbrowser", "puffin", "skyfire"],
 }
 notes = []
 for n in d.get("notes", []):

@@ -4,7 +4,7 @@
 
 ![The Browser Iceberg](public/og.jpg)
 
-83 browsers on an iceberg, from the ones everyone uses above the water to the first browser of 1990
+95 browsers on an iceberg, from the ones everyone uses above the water to the first browser of 1990
 on the seabed. Every one opens as a working, full-screen simulation of its default interface inside
 the operating system or the phone of its time, browsing a small fictional web (`*.ice`). The card of
 a browser tells its story and links its parents and children.

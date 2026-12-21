@@ -41,6 +41,23 @@ Spread: Blink 14, Gecko 5, Goanna 1, WebKit 3, Servo 1, own engine 1. AI browser
 
 Date notes: `born` is the first public release. Helium uses its first public GitHub build (public beta announced September 2025). Orion uses the public Mac beta (1.0 came 2025-11-25). DuckDuckGo uses the open Mac beta. Servo uses the first tagged servoshell release (the engine started in 2012). Floorp uses 7.0.0, the first public build (a developer-only Chromium build came on 2021-08-22).
 
+## Added on 2026-12-21 (10)
+
+Agentic browsers, current alternatives and legends of the 2000s, picked by the site's author.
+
+| id | Name | Line | Born | Status | Bracket | Evidence |
+|---|---|---|---|---|---|---|
+| aside | Aside | Blink | 2026-06-23 | alive | 1 | More than 250,000 users since the June 2026 launch, by Aside's own count on 4 December 2026. ([source](https://aside.com/)) |
+| egolite | ego lite | Blink | 2026-05-29 | alive | 1 | Unmeasured: no user counts. The GitHub repository of its agent skill has 28.9k stars (December 2026); stars are not users. ([source](https://github.com/citrolabs/ego-lite)) |
+| browseros | BrowserOS | Blink | 2025-06-24 | alive | 1 | No current user counts. 14.8k GitHub stars (December 2026); the 2025 YC launch post cited 25,000+ downloads. ([source](https://github.com/browseros-ai/BrowserOS)) |
+| thorium | Thorium | Blink | 2021-10-18 | alive | 1 | Users unmeasured. GitHub: 7,716 stars on the main repository and about 3.07 million release-asset downloads across its seven release repositories (Linux, Windows, macOS, Android, Raspberry Pi, Windows on ARM, Legacy), counted on 2026-12-21. Deleted older releases are not counted. ([source](https://github.com/Alex313031/thorium)) |
+| sigmaos | SigmaOS | WebKit | 2021-08-16 | alive | 1 | Monthly users unmeasured. The founders' Y Combinator profiles say SigmaOS was used by 100,000+ people (undated, cumulative); in November 2022 the company spoke of tens of thousands of users. Its update feed lists no release after 1.19.0 of 4 February 2025; the site still offers the download. ([source](https://news.ycombinator.com/item?id=28197537)) |
+| mighty | Mighty | cloud (server renders) | 2021-04-27 | dead 2022-11-13 | 1 | Unmeasured: Mighty never published user counts. It was a paid, invite-only beta with a waitlist ($30, later $35 a month), for macOS only, from April 2021 to November 2022. ([source](https://web.archive.org/web/20210427142519/https://blog.mightyapp.com/mightys-secret-plan-to-invent-the-future-of-computing/)) |
+| beaker | Beaker Browser | Blink | 2016-08-10 | dead 2022-12-27 | 1 | Users unmeasured. GitHub: 6,725 stars and about 1.15 million release-asset downloads across all versions from 0.1 (2016) to 1.1 (2020), counted on 2026-12-21. ([source](https://github.com/beakerbrowser/beaker)) |
+| flock | Flock | Gecko | 2005-10-20 | dead 2011-04-26 | 2 | Peak by the company's own count, November 2010: 2.36 million monthly active users, 9.5 million users in total, 21 million downloads. ([source](https://venturebeat.com/business/flock-browser-finally-out-for-public-use)) |
+| camino | Camino | Gecko | 2002-02-13 | dead 2013-05-30 | 1 | Users were never counted. In a talk at Google in 2007 project lead Mike Pinkerton gave a very rough guess of 200,000 to 250,000 users over all versions, from 100,000 to 200,000 downloads per release. ([source](https://caminobrowser.org/releases/0.1/)) |
+| icab | iCab | own (iCab) | 1999-02 | alive | 1 | Unmeasured: in 2011 the author said he never kept statistics for the Mac version. Version 6.3.7 came out on 10 April 2026. ([source](https://icab.de/news.html)) |
+
 ## Rejected or deferred
 
 | Candidate | Why |
@@ -48,11 +65,11 @@ Date notes: `born` is the first public release. Helium uses its first public Git
 | Mi Browser (Xiaomi) | 1B+ Play installs ([Play](https://play.google.com/store/apps/details?id=com.mi.globalbrowser)), but I could not verify its engine or first-release date from a primary source. Good candidate once those are found; its 2020 incognito data story is well documented ([Forbes](https://www.forbes.com/sites/thomasbrewster/2020/04/30/exclusive-warning-over-chinese-mobile-giant-xiaomi-recording-millions-of-peoples-private-web-and-phone-use/)). |
 | Huawei Browser | Not on Google Play, no public user numbers found. |
 | Opera Air | Opera does not report its users separately ([20-F](https://www.sec.gov/Archives/edgar/data/1737450/000173745026000005/opra-20251231.htm)); less distinct than GX and Neon. |
-| Thorium | 7.7k stars ([GitHub](https://github.com/Alex313031/thorium)); performance-tuned Chromium, close to Supermium and ungoogled-chromium, which are more distinct. |
+| Thorium (added 2026-12-21) | 7.7k stars ([GitHub](https://github.com/Alex313031/thorium)); performance-tuned Chromium, close to Supermium and ungoogled-chromium, which are more distinct. |
 | Min | 9.3k stars ([GitHub](https://github.com/minbrowser/min)); Electron shell, low measured use. Next in line if a 26th slot opens. |
 | Mercury | 1.5k stars ([GitHub](https://github.com/Alex313031/Mercury)); low measured use, overlaps LibreWolf and Waterfox. |
 | GNU IceCat | No usage data found; overlaps LibreWolf. |
-| Sidekick, SigmaOS | No usage data found and current status not verified; skipped rather than guessed. |
+| Sidekick, SigmaOS (SigmaOS added 2026-12-21) | No usage data found and current status not verified; skipped rather than guessed. |
 | Ecosia browser | 0.03% worldwide on StatCounter ([StatCounter](https://gs.statcounter.com/browser-market-share)); distinctive (tree planting) but smaller than the picks. |
 | Sogou Explorer | 0.55% in China on StatCounter ([StatCounter](https://gs.statcounter.com/browser-market-share/all/china)); QQ and 360 already cover the dual-engine Chinese model. |
 

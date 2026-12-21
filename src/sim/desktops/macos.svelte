@@ -66,7 +66,7 @@
   // ---------- clock ----------
   let now = $state(new Date());
   $effect(() => { const id = setInterval(() => (now = new Date()), 10000); return () => clearInterval(id); });
-  const simNow = $derived.by(() => { const d = new Date(now); d.setFullYear(b.sim.year); if (b.id === "atlas") d.setMonth(6, 20); return d; }); // Atlas closed on 9 August 2026
+  const simNow = $derived.by(() => { const d = new Date(now); d.setFullYear(b.sim.year); if (b.id === "atlas") d.setMonth(6, 20); if (b.id === "mighty") d.setMonth(9, 20); return d; }); // Atlas closed on 9 August 2026, Mighty on 13 November 2022
   const loc = $derived(prefs.lang === "ru" ? "ru-RU" : "en-US");
   const hm = $derived(simNow.toLocaleTimeString(loc, { hour: "numeric", minute: "2-digit" }));
   const day = $derived(simNow.toLocaleDateString(loc, { weekday: "short", day: "numeric", month: "short" }).replace(/\./g, "").replace(/,/g, ""));
@@ -144,6 +144,7 @@
         { label: t(`О программе ${name}`, `About ${name}`), act: () => (fly = "about") },
         SEP,
         { label: t("Настройки...", "Settings..."), key: "⌘,", act: () => press(",", () => (fly = "settings")) },
+        ...(((sim as any).macAppItems?.() ?? []) as MenuItem[]),
         SEP,
         { label: t(`Скрыть ${name}`, `Hide ${name}`), key: "⌘H", act: () => (min = true) },
         { label: t("Показать все", "Show All"), disabled: !min, act: () => (min = false) },
@@ -230,8 +231,10 @@
       ],
     },
   ]);
+  // A skin may add menus before Help (sim.macMenus, Mighty's Debug menu) and items to its app menu (sim.macAppItems).
+  const own = $derived<Menu[]>((sim as any).macMenus?.() ?? []);
   // Narrow windows keep the first menus; the rest would not fit beside the status items.
-  const shownMenus = $derived(w < 900 ? [...menus.slice(0, 3), ...menus.slice(5, 7), menus[8]] : menus);
+  const shownMenus = $derived(w < 900 ? [...menus.slice(0, 3), ...menus.slice(5, 7), ...own, menus[8]] : [...menus.slice(0, 8), ...own, menus[8]]);
 
   function goFull() { full = !full; if (full) { min = false; say(t("Чтобы выйти, подведите указатель к верхнему краю или нажмите Esc", "Move the pointer to the top edge or press Esc to exit")); } }
 
@@ -270,7 +273,9 @@
   });
   const toggle = (f: Fly) => { q = ""; mon = null; fly = fly === f ? null : f; };
 
-  const osName = $derived(b.sim.year >= 2025 ? "macOS Tahoe" : b.sim.year === 2024 ? "macOS Sequoia" : "macOS Sonoma");
+  const osName = $derived(b.sim.year >= 2025 ? "macOS Tahoe" : b.sim.year === 2024 ? "macOS Sequoia" : b.sim.year === 2023 ? "macOS Sonoma"
+    // Earlier years by release date: Ventura 2022-10-24, Monterey 2021-10-25, Big Sur 2020-11-12, Catalina before.
+    : simNow >= new Date(2022, 9, 24) ? "macOS Ventura" : simNow >= new Date(2021, 9, 25) ? "macOS Monterey" : simNow >= new Date(2020, 10, 12) ? "macOS Big Sur" : "macOS Catalina");
   const WALLS: { n: [string, string]; l: string[]; d: string[] }[] = [
     { n: ["Озеро", "Lake"], l: ["#dff0ff", "#a9d2ff", "#6fb1fb", "#3a86ee", "#1c5fd6", "#7fe0e6"], d: ["#070b1c", "#0e1b46", "#14307c", "#1547a8", "#0b2b6e", "#1c8fa8"] },
     { n: ["Закат", "Sunset"], l: ["#fff0dd", "#ffcf9e", "#ff9f78", "#f26a6f", "#b8458c", "#ffe08a"], d: ["#150a16", "#3a1430", "#6e1f45", "#a5374c", "#4a1a52", "#d98a3c"] },

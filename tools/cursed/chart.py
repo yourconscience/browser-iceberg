@@ -2,13 +2,16 @@
 # dependencies = ["numpy", "pillow", "opencv-python-headless"]
 # ///
 """The iceberg chart as one picture. `uv run chart.py` writes the four share pictures for the site; labels.json holds the page's own labels."""
-import json, os, sys, numpy as np, cv2
+import json, os, re, sys, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 W_ = os.path.dirname(os.path.abspath(__file__)); ART = W_ + "/"; sys.path.insert(0, ART)
 from photo import sky, water, put
 SUP = "/System/Library/Fonts/Supplemental/"; _f = {}
 def F(s, n="Verdana.ttf"): return _f.setdefault((s, n), ImageFont.truetype(SUP + n, s))
 LABELS = json.load(open(W_ + "/labels.json"))
+for _v in LABELS.values():  # Verdana has no Chinese: drop a name in brackets that needs it
+    for _t in _v["tiers"]:
+        for _it in _t["items"]: _it[1] = re.sub(r" \([^)]*[\u4e00-\u9fff][^)]*\)", "", _it[1])
 LINE = ["#a04fa2", "#a04fa2", "#8a408d", "#6c3070", "#4f2253", "#331537", "#1c0b1f"]
 TX = [("#000000", "#000000"), ("#ffffff", "#ffffff"), ("#ffffff", "#ff5247"), ("#ff4a3e", "#ff4a3e"), ("#fb3a30", "#fb3a30"), ("#ea2e25", "#d42a22"), ("#d0231b", "#b01d17")]
 REACT = [Image.open(f"{ART}r{i}.png").convert("RGB") for i in range(7)]

@@ -2040,6 +2040,1004 @@
         "https://www.seamonkey-project.org/releases/",
         "https://en.wikipedia.org/wiki/SeaMonkey"
       ]
+    },
+    {
+      "id": "aside",
+      "name": "Aside",
+      "born": "2026-06-23",
+      "died": null,
+      "status": "alive",
+      "engine": "blink",
+      "engineName": "Blink",
+      "parents": [
+        {
+          "id": "chrome",
+          "kind": "fork"
+        },
+        {
+          "id": "arc",
+          "kind": "idea"
+        }
+      ],
+      "maker": "Aside Computer Inc.",
+      "makerRu": "Aside Computer Inc.",
+      "os": "macOS, Windows",
+      "osRu": "macOS, Windows",
+      "url": "https://aside.com/",
+      "bracket": 1,
+      "evidence": "More than 250,000 users since the June 2026 launch, by Aside's own count on 4 December 2026.",
+      "evidenceSource": "https://aside.com/blog/aside-raises-6m-seed-round",
+      "ru": {
+        "h": "Браузер, чей агент работает на сайтах, где вы уже вошли.",
+        "s": [
+          "Aside сделали три школьных друга, Чжун Ким, Чханхи Ли и Санхун Ли. Осенью 2025 года они прошли Y Combinator с другим продуктом: подсказчиком для продавцов на звонках. В январе 2026 года команда бросила его ради браузера, и 23 июня 2026 года Aside вышел для macOS, а потом и для Windows.",
+          "Агент выполняет задачи в своих фоновых вкладках, входит на сайты с паролями из встроенного хранилища, не видя их, и всегда спрашивает разрешения перед оплатой картой, а по просьбе и перед постами и сообщениями. Память он хранит в Markdown-файлах на вашем компьютере. В декабре 2026 года вышел Aside 2.0 с «Активностью агентов», живыми превью всех вкладок, где работают агенты. К тому времени у браузера было больше 250 тысяч пользователей."
+        ],
+        "f": [
+          "По словам сооснователя, Aside попал в Y Combinator с седьмой заявки, после пяти смен продукта. Браузер стал последней.",
+          "Две раскладки вкладок называются «Сан-Франциско» (вкладки сверху) и «Нью-Йорк» (вкладки сбоку).",
+          "Хранилище паролей вписывает логин прямо в страницу, поэтому модель его не видит, и записывает в журнал каждый раз, когда агент им воспользовался."
+        ]
+      },
+      "en": {
+        "h": "A browser whose agent works in the sites you are already signed in to.",
+        "s": [
+          "Aside was built by three high school friends, Jun Kim, Chanhee Lee and Sanghun Lee. In autumn 2025 they went through Y Combinator with a different product, a tool that fed sales reps answers during calls. In January 2026 they dropped it for a browser, and on 23 June 2026 Aside came out for macOS, later for Windows too.",
+          "The agent runs tasks in background tabs of its own, signs in with passwords from a built-in vault without ever seeing them, and always asks before it uses a payment card; on request it also stops before posts and messages. It keeps its memory in Markdown files on your computer. Aside 2.0 arrived in December 2026 with Agent Activity, live previews of every tab the agents are using. By then the browser had more than 250,000 users."
+        ],
+        "f": [
+          "According to a co-founder, Aside got into Y Combinator on its seventh application, after five pivots. The browser was the last one.",
+          "Its two tab layouts are called San Francisco (tabs on top) and New York (tabs down the side).",
+          "The password vault fills a login straight into the page, so the model never sees it, and logs every time an agent used one."
+        ]
+      },
+      "ui": {
+        "platform": "macos",
+        "layout": "Aside 2.0 (December 2026). Default for new installs is the San Francisco layout: a tab strip on top with an Agent Tabs button and the profile avatar at its right end, a toolbar below with back, forward, reload, the address field, the vault and extension buttons and an Ask Aside button, and a sidebar for tasks and projects that Cmd+S shows or hides. The New York layout puts the tabs into that sidebar. Light, dark or system theme. Proportions taken from the two changelog images, not pixel-measured; whether the strip shows a single tab was not checked.",
+        "palette": {
+          "bg": "#ffffff",
+          "tool": "#f4f4f3",
+          "accent": "#0a99ff",
+          "ink": "#1d1d1f"
+        },
+        "newTab": "The Aside mark, a large box with a Search | Ask switch (Search by default), and under it Tasks and Routines with cards of recent and running tasks ('Working for 50s' with its current steps). Before the first task the cards are example tasks.",
+        "features": [
+          {
+            "name": "Tasks in agent tabs",
+            "what": "A task runs in background tabs grouped as Agent Tabs; the sidebar shows each task with its status and elapsed time. Simulate each task as its own tab set driven by the shared agent."
+          },
+          {
+            "name": "Agent Activity",
+            "what": "The tab icon at the top shows live previews of every tab the agents control, with the agent's cursor. Simulate with scaled live views of the task tabs."
+          },
+          {
+            "name": "Aside Vault",
+            "what": "Fills logins and cards into the page without passing them to the model; payment cards always need approval with Touch ID; every use is logged. Simulate on a local shop with a login and checkout."
+          },
+          {
+            "name": "Approvals and handoffs",
+            "what": "Ask first or Skip confirmation per task; approval cards before posts, messages and payments; handoff cards when a site needs a human (captcha, code). Simulate with cards in the task and a take-over bar."
+          },
+          {
+            "name": "Ask Aside and Memory",
+            "what": "Cmd+E side panel that reads the open page; Markdown memory and optional Context Awareness from browsing history. Simulate with page answers and a memory page built from local history."
+          }
+        ],
+        "refs": [
+          "https://aside.com/changelog/261204",
+          "https://aside.com/changelog/261218",
+          "https://docs.aside.com/help/browser-basics.md",
+          "https://docs.aside.com/help/tasks.md",
+          "https://docs.aside.com/help/security.md",
+          "https://docs.aside.com/help/passwords.md"
+        ]
+      },
+      "sources": [
+        "https://aside.com/",
+        "https://aside.com/blog/aside-raises-6m-seed-round",
+        "https://aside.com/changelog/261204",
+        "https://aside.com/changelog/261218",
+        "https://aside.com/blog/how-we-built-the-sota-browser-agent-that-outperforms-fable",
+        "https://www.ycombinator.com/companies/aside",
+        "https://www.eomag.io/article/aside-chanhee-lee",
+        "https://docs.aside.com/help/browser-basics.md",
+        "https://docs.aside.com/help/how-aside-works.md"
+      ]
+    },
+    {
+      "id": "egolite",
+      "name": "ego lite",
+      "born": "2026-05-29",
+      "died": null,
+      "status": "alive",
+      "engine": "blink",
+      "engineName": "Blink",
+      "parents": [
+        {
+          "id": "chrome",
+          "kind": "fork"
+        }
+      ],
+      "maker": "CitroLabs",
+      "makerRu": "CitroLabs",
+      "os": "macOS, Windows",
+      "osRu": "macOS, Windows",
+      "url": "https://lite.ego.app/",
+      "bracket": 1,
+      "evidence": "Unmeasured: no user counts. The GitHub repository of its agent skill has 28.9k stars (December 2026); stars are not users.",
+      "evidenceSource": "https://github.com/citrolabs/ego-lite",
+      "ru": {
+        "h": "Браузер, которым управляют ИИ-агенты, каждый в своём «пространстве».",
+        "s": [
+          "CitroLabs выложила ego lite на GitHub 29 мая 2026 года: бесплатный Chromium для macOS, которым Claude Code, Codex, Cursor и другие агенты для программистов управляют через навык ego-browser. Позже появилась версия для Windows. Репозиторий с навыком открыт под лицензией MIT, а сам браузер скачивается отдельно, бесплатно.",
+          "Каждый агент работает в своём пространстве (Space), отдельном наборе вкладок внутри того же браузера: с вашими входами на сайты, но не трогая ваших вкладок. За ним можно смотреть, перехватить управление или остановить его, а когда сайт просит код или капчу, агент сам отдаёт управление человеку. Вместо одной команды на каждый щелчок агент пишет короткую программу на JavaScript, и ego выполняет её целиком."
+        ],
+        "f": [
+          "К декабрю 2026 года у репозитория было около 29 тысяч звёзд на GitHub, хотя сам браузер не открыт: открыт только навык, который им управляет.",
+          "ego lite лишь бесплатная часть замысла: «ego» без приставки задуман как личный агент на всех устройствах, и на него пока есть только лист ожидания.",
+          "Страницу агент получает как «снимок»: список элементов с короткими метками вроде @3. Его строит сам изменённый Chromium, поэтому снимок видит и содержимое чужих iframe."
+        ]
+      },
+      "en": {
+        "h": "A browser that AI agents drive, each in a Space of its own.",
+        "s": [
+          "CitroLabs put ego lite on GitHub on 29 May 2026: a free Chromium browser for macOS that Claude Code, Codex, Cursor and other coding agents drive through the ego-browser skill. A Windows version followed. The repository with the skill is open under the MIT licence; the browser itself is a separate free download.",
+          "Each agent works in its own Space, a separate set of tabs inside the same browser, with your logins but away from your tabs. You can watch it, take over or stop it, and when a site asks for a code or a captcha the agent hands control back to you. Instead of one command per click, the agent writes a short JavaScript program and ego runs it in one go."
+        ],
+        "f": [
+          "By December 2026 the repository had about 29,000 GitHub stars, though the browser is not open source: the open part is the skill that drives it.",
+          "ego lite is only the free part of the plan: plain 'ego' is meant to be a personal agent across devices, and for now it has a waitlist.",
+          "The agent gets a page as a Snapshot, a list of elements with short labels like @3. The modified Chromium builds it itself, so it sees inside cross-origin iframes too."
+        ]
+      },
+      "ui": {
+        "platform": "macos",
+        "layout": "A Chrome-like window: tabs on top (a vertical tab strip is an option chosen in onboarding), a Space button at the right end of the tab strip, a toolbar with back, forward, reload, the address field, bookmark star and profile. The Space button opens the Space menu (Spaces grouped as Needs attention, Running, Done) and the Spaces Overview, a grid of live Space cards with a new Space card. An agent's Space glows blue and shows a floating control bar: 'Agent is in control' with Take over and Stop. The built-in chat sidebar is off by default since 18 December 2026. Proportions from the docs screenshots, not pixel-measured.",
+        "palette": {
+          "bg": "#ffffff",
+          "tool": "#f1f3f6",
+          "accent": "#3d6bff",
+          "ink": "#1f1f1f"
+        },
+        "newTab": "A Chrome-like new tab: a grey search wordmark, a search box and round shortcut tiles.",
+        "features": [
+          {
+            "name": "Spaces for agents",
+            "what": "Every agent task opens its own Space; the user's tabs stay put. Simulate each Space as a separate set of tabs with its own page area."
+          },
+          {
+            "name": "Watch, take over, stop",
+            "what": "A floating control bar on the agent's Space with Take over and Stop; the Space button counts Spaces waiting for you (yellow) and finished ones (blue)."
+          },
+          {
+            "name": "Hand-off",
+            "what": "When a site needs a login, code or captcha the agent calls handOff() and the Space waits for you. Simulate on a local shop with a captcha."
+          },
+          {
+            "name": "ego-browser skill",
+            "what": "Agents write one JavaScript program per step (taskSpace, page.goto, page.snapshot, page.click('@N')) and the CLI runs it. Simulate with an agent terminal next to the browser."
+          }
+        ],
+        "refs": [
+          "https://lite.ego.app/document/en/docs/space",
+          "https://lite.ego.app/document/en/docs/quick-start",
+          "https://lite.ego.app/changelog",
+          "https://github.com/citrolabs/ego-lite"
+        ]
+      },
+      "sources": [
+        "https://github.com/citrolabs/ego-lite",
+        "https://lite.ego.app/",
+        "https://lite.ego.app/document/en/docs/product-introduce",
+        "https://lite.ego.app/document/en/docs/space",
+        "https://lite.ego.app/changelog",
+        "https://dev.to/davidyooo/we-built-ego-a-browser-where-humans-and-ai-agents-work-side-by-side-1g8a",
+        "https://ego.app/"
+      ]
+    },
+    {
+      "id": "browseros",
+      "name": "BrowserOS",
+      "born": "2025-06-24",
+      "died": null,
+      "status": "alive",
+      "engine": "blink",
+      "engineName": "Blink",
+      "parents": [
+        {
+          "id": "chrome",
+          "kind": "fork"
+        },
+        {
+          "id": "ungoogled",
+          "kind": "code"
+        }
+      ],
+      "maker": "Felafax, Inc. (Nithin and Nikhil Sonti)",
+      "makerRu": "Felafax, Inc. (Нитин и Никхил Сонти)",
+      "os": "macOS, Windows, Linux",
+      "osRu": "macOS, Windows, Linux",
+      "url": "https://www.browseros.com/",
+      "bracket": 1,
+      "evidence": "No current user counts. 14.8k GitHub stars (December 2026); the 2025 YC launch post cited 25,000+ downloads.",
+      "evidenceSource": "https://github.com/browseros-ai/BrowserOS",
+      "ru": {
+        "h": "Открытый Chromium, который стал браузером для чужих агентов.",
+        "s": [
+          "Близнецы Нитин и Никхил Сонти из летнего потока Y Combinator 2024 года выпустили первую сборку 24 июня 2025 года под именем Nxtscape, «некстскейп», в честь Netscape. 2 июля 2025 года он стал BrowserOS: открытый Chromium с агентом в боковой панели, который работал на ваших ключах API или на локальных моделях, альтернатива Comet и Dia.",
+          "В июле 2026 года команда выпустила BrowserClaw, версию для внешних агентов вроде Claude Code, Codex и Cursor, а в августе переименовала её в BrowserOS neo. Каждый агент получает свою группу вкладок, новая вкладка показывает, чем занят каждый агент, любой сеанс можно пересмотреть как видео, а застряв на входе, агент зовёт вас помочь."
+        ],
+        "f": [
+          "У Nxtscape был логотип с лисой, а README обещал переизобрести браузер «впервые со времён Netscape в 1994 году».",
+          "В декабре 2025 года BrowserOS вернул расширения Manifest V2, и uBlock Origin снова заработал.",
+          "Код открыт под AGPL-3.0, а для сборки самого браузера на C++ и Python нужно около 100 ГБ места на диске."
+        ]
+      },
+      "en": {
+        "h": "An open-source Chromium that became a browser for other people's agents.",
+        "s": [
+          "Twin brothers Nithin and Nikhil Sonti, from Y Combinator's summer 2024 batch, released the first build on 24 June 2025 as Nxtscape, 'next-scape', a nod to Netscape. On 2 July 2025 it became BrowserOS: an open-source Chromium with an agent in the side panel that ran on your own API keys or local models, an alternative to Comet and Dia.",
+          "In July 2026 the team launched BrowserClaw, a version built for outside agents such as Claude Code, Codex and Cursor, and in August renamed it BrowserOS neo. Each agent gets its own tab group, the new tab shows what every agent is doing, any session can be replayed like a video, and an agent stuck at a login asks you to step in."
+        ],
+        "f": [
+          "Nxtscape had a fox logo, and its README promised to reimagine the browser 'for the first time since Netscape in 1994'.",
+          "In December 2025 BrowserOS brought back Manifest V2 extensions, so uBlock Origin worked again.",
+          "The code is under AGPL-3.0, and building the browser itself, in C++ and Python, takes about 100 GB of disk."
+        ]
+      },
+      "ui": {
+        "platform": "macos",
+        "layout": "BrowserOS neo 0.52 (late 2026): a Chromium window with tabs on top; each agent's tabs sit in a coloured tab group named after the agent and task (claude/launch post). The neo pages (cockpit, MCP connections, audit trail with replays, skills) have a narrow left rail of icons. The July 2026 screenshots show a collapsed vertical tab strip; whether that is still the default in 0.52 was not checked. Mono capitals for labels, navy activity cards. Proportions from release screenshots, not pixel-measured.",
+        "palette": {
+          "bg": "#f5f8ff",
+          "tool": "#ffffff",
+          "accent": "#1a56db",
+          "ink": "#1f2937"
+        },
+        "newTab": "The cockpit: 'What are your agents working on right now?' with live cards per task (agent, LIVE, site, duration, tool count, the chain of tools), each task's open tabs and a link to all activity.",
+        "features": [
+          {
+            "name": "Connect agents",
+            "what": "One local MCP endpoint (http://127.0.0.1:9200/mcp) and one-click Connect for Claude Code, Cursor, VS Code, Zed and Codex."
+          },
+          {
+            "name": "Own tab group per agent",
+            "what": "Every agent works in its own tab group; your tabs stay yours."
+          },
+          {
+            "name": "Cockpit and replays",
+            "what": "The new tab shows running tasks live; every session is recorded with an action timeline and can be replayed at 1x, 2x or 4x. Simulate with recorded frames of the agent's pages."
+          },
+          {
+            "name": "Take over",
+            "what": "When an agent waits for you, neo takes you to the page, you do the step and hand control back with an optional note."
+          },
+          {
+            "name": "Skills",
+            "what": "Saved workflows shown as cards with site icons; simulate as saved goals that run again."
+          }
+        ],
+        "refs": [
+          "https://github.com/browseros-ai/BrowserOS/releases/tag/v0.47.10",
+          "https://github.com/browseros-ai/BrowserOS/releases/tag/browserclaw%2Fv0.51.0",
+          "https://github.com/browseros-ai/BrowserOS/releases/tag/browserclaw%2Fv0.52.0",
+          "https://www.browseros.com/"
+        ]
+      },
+      "sources": [
+        "https://github.com/browseros-ai/BrowserOS",
+        "https://github.com/browseros-ai/BrowserOS/releases/tag/v0.1.0",
+        "https://github.com/browseros-ai/BrowserOS/releases/tag/v0.8.0",
+        "https://github.com/browseros-ai/BrowserOS/releases/tag/v0.31.0.14",
+        "https://github.com/browseros-ai/BrowserOS/releases/tag/v0.47.10",
+        "https://github.com/browseros-ai/BrowserOS/releases/tag/browserclaw%2Fv0.49.3",
+        "https://github.com/browseros-ai/BrowserOS/blob/44d403e7/README.md",
+        "https://www.ycombinator.com/companies/browseros",
+        "https://www.browseros.com/"
+      ]
+    },
+    {
+      "id": "thorium",
+      "name": "Thorium",
+      "born": "2021-10-18",
+      "died": null,
+      "status": "alive",
+      "engine": "blink",
+      "engineName": "Blink",
+      "parents": [
+        {
+          "id": "chrome",
+          "kind": "fork"
+        },
+        {
+          "id": "ungoogled",
+          "kind": "code"
+        }
+      ],
+      "maker": "Alexander Frick (Alex313031)",
+      "makerRu": "Александр Фрик (Alex313031)",
+      "os": "Linux, Windows, macOS, Android, Raspberry Pi; Windows XP to 8.1 as Thorium Legacy",
+      "osRu": "Linux, Windows, macOS, Android, Raspberry Pi; Windows от XP до 8.1 в версии Thorium Legacy",
+      "url": "https://thorium.rocks/",
+      "bracket": 1,
+      "evidence": "Users unmeasured. GitHub: 7,716 stars on the main repository and about 3.07 million release-asset downloads across its seven release repositories (Linux, Windows, macOS, Android, Raspberry Pi, Windows on ARM, Legacy), counted on 2026-12-21. Deleted older releases are not counted.",
+      "evidenceSource": "https://github.com/Alex313031/thorium",
+      "ru": {
+        "h": "Chromium, собранный ради скорости, с переключателем на каждую привычку.",
+        "s": [
+          "Александр Фрик выложил первую сборку Thorium 18 октября 2021 года: Chromium 97 с подписью «Thorium для масс». Имя взято у элемента номер 90. Идея в том, чтобы собрать Chromium с настройками компилятора, которые Google не включает: инструкции AVX и AVX2, ThinLTO, PGO и оптимизации циклов LLVM. Сайт проекта обещает от 8 до 38 процентов прироста по сравнению с обычным Chromium, смотря какой тест и какая система.",
+          "Сборка для новых процессоров на старом даже не запустится, поэтому Thorium выходит в вариантах: SSE2, SSE3, SSE4, AVX, AVX2, AVX-512, а ещё для macOS, Android, Raspberry Pi и Windows от XP до 8.1. Сверху лежат собственные правки: адреса thorium://, расширения Manifest V2, старая панель загрузок, кодеки HEVC и AC-3, ссылки ftp://, которые Chromium больше не открывает, и десятки своих флагов."
+        ],
+        "f": [
+          "Если скачать сборку для процессора новее вашего, Thorium не будет работать медленно: он упадёт ещё до запуска. Чтобы выбрать вариант, в проекте есть скрипт check_simd.py.",
+          "Офлайн-динозавр в Thorium называется Thorium Dino Game и в режиме аркады играет фоновую музыку.",
+          "Ctrl+Shift+D здесь не добавляет все вкладки в закладки, а дублирует вкладку; Ctrl+Shift+Q закрывает браузер."
+        ]
+      },
+      "en": {
+        "h": "Chromium compiled for speed, with a switch for every habit.",
+        "s": [
+          "Alexander Frick published the first Thorium build on 18 October 2021: Chromium 97, captioned 'Thorium for da masses'. The name comes from element No. 90. The idea is to build Chromium with compiler settings Google leaves off: AVX and AVX2 instructions, ThinLTO, PGO and LLVM loop optimisations. The project site claims 8 to 38 percent over plain Chromium, depending on the benchmark and the OS.",
+          "A build for newer processors will not even start on an older one, so Thorium comes in variants: SSE2, SSE3, SSE4, AVX, AVX2, AVX-512, plus builds for macOS, Android, Raspberry Pi and Windows XP to 8.1. On top sit its own patches: thorium:// addresses, Manifest V2 extensions, the old download shelf, HEVC and AC-3 codecs, ftp:// links that Chromium no longer opens, and dozens of its own flags."
+        ],
+        "f": [
+          "Download the build for a newer CPU than yours and Thorium does not run slowly: it fails before it starts. The project ships a script, check_simd.py, to tell you which variant to take.",
+          "Thorium's offline dinosaur is called Thorium Dino Game and plays background music in arcade mode.",
+          "Ctrl+Shift+D does not bookmark all tabs here: it duplicates the tab. Ctrl+Shift+Q quits the browser."
+        ]
+      },
+      "ui": {
+        "platform": "windows",
+        "layout": "Chromium window of the 2023 refresh with Thorium's defaults: Home button on, bookmarks bar always shown, a Chrome Labs flask in the toolbar, a three-line app menu button, internal pages shown as thorium://, the tab strip combo button (tab search) on the right. Thorium 2024 UI (Th24) is optional, from thorium://flags or Chrome Labs: translucent inactive tabs, older density and squarer controls. Palette approximated from the project's screenshots in docs/imgs and its logo, not pixel-measured.",
+        "palette": {
+          "bg": "#ffffff",
+          "tool": "#ffffff",
+          "accent": "#2f6fdc",
+          "ink": "#1f1f1f"
+        },
+        "newTab": "Chromium's New Tab page: search box and shortcut tiles (Welcome!, Web Store), a 'Customize Thorium' button in the lower right; the bookmarks bar shows above it.",
+        "features": [
+          {
+            "name": "Thorium flags",
+            "what": "thorium://flags carries Thorium's own entries (Enable Experimental Thorium 2024 (Th24) UI, Thorium Rectangular Tabs UI, Classic Omnibox UI, Restore Tab Button, Double Click to Close Tab, Restore Download Shelf, Custom Tab Width, Close Confirmation and more). Simulate with the real titles and descriptions from thorium_flag_entries.h; Relaunch applies them to the window."
+          },
+          {
+            "name": "Chrome Labs",
+            "what": "A flask button lists Thorium's experiments: Enable Thorium 2024 UI and Restore Tab Button, with a Relaunch button."
+          },
+          {
+            "name": "Build variants",
+            "what": "x86 builds for SSE2 to AVX-512; a binary for an instruction set the CPU lacks fails before the browser starts. Simulate a variant switch on thorium://version with a check of the simulated CPU, as check_simd.py does."
+          },
+          {
+            "name": "thorium:// alias",
+            "what": "Internal pages show as thorium:// (flag thorium-internal-url-scheme, on by default); chrome:// still works."
+          },
+          {
+            "name": "Download shelf",
+            "what": "The classic download bar at the bottom of the window instead of the toolbar bubble (flag download-shelf)."
+          },
+          {
+            "name": "Keyboard shortcuts",
+            "what": "Ctrl+Shift+D duplicates the tab, Ctrl+Shift+K opens a new tab to the right, Ctrl+Shift+Q quits (flag thorium-keyboard-shortcuts, on by default)."
+          }
+        ],
+        "refs": [
+          "https://github.com/Alex313031/thorium",
+          "https://github.com/Alex313031/thorium/blob/main/docs/TH24.md",
+          "https://github.com/Alex313031/thorium/blob/main/docs/ABOUT_RELEASES.md",
+          "https://github.com/Alex313031/thorium/blob/main/src/chrome/browser/thorium_flag_entries.h",
+          "https://github.com/Alex313031/thorium/tree/main/docs/imgs"
+        ]
+      },
+      "sources": [
+        "https://github.com/Alex313031/thorium",
+        "https://github.com/Alex313031/thorium/releases/tag/M97.0.4674.0",
+        "https://thorium.rocks/",
+        "https://github.com/Alex313031/thorium/blob/main/docs/PATCHES.md",
+        "https://github.com/Alex313031/thorium/blob/main/docs/ABOUT_RELEASES.md",
+        "https://github.com/Alex313031/thorium/blob/main/other/thorium-dino-game.patch",
+        "https://github.com/Alex313031/thorium/blob/main/other/keyboard_shortcuts.patch"
+      ]
+    },
+    {
+      "id": "mighty",
+      "name": "Mighty",
+      "born": "2021-04-27",
+      "died": "2022-11-13",
+      "status": "dead",
+      "engine": "proxy",
+      "engineName": "Blink (Chromium) on Mighty's servers",
+      "parents": [
+        {
+          "id": "chrome",
+          "kind": "fork"
+        }
+      ],
+      "maker": "Mighty (Suhail Doshi)",
+      "makerRu": "Mighty (Сухейл Доши)",
+      "os": "macOS 10.14 and later (the client app)",
+      "osRu": "macOS 10.14 и новее (приложение-клиент)",
+      "url": "https://www.mightyapp.com/",
+      "bracket": 1,
+      "evidence": "Unmeasured: Mighty never published user counts. It was a paid, invite-only beta with a waitlist ($30, later $35 a month), for macOS only, from April 2021 to November 2022.",
+      "evidenceSource": "https://web.archive.org/web/20220418235351/https://www.mightyapp.com/download",
+      "ru": {
+        "h": "Chrome, который работал в дата-центре и приходил на Mac видеопотоком.",
+        "s": [
+          "Сухейл Доши, один из основателей Mixpanel, показал Mighty 27 апреля 2021 года: Chromium работает на мощном компьютере в облаке, а на Mac приходит в маленькое приложение, «как видео в Netflix». Каждому браузеру давали свой сервер с 16 виртуальными ядрами и 16 ГБ памяти, а приложение на Mac обещало не больше 500 МБ памяти при 4K и 60 кадрах в секунду.",
+          "Пускали по приглашениям, за 30, потом за 35 долларов в месяц, только на Mac. 13 ноября 2022 года Доши написал, что после трёх с половиной лет прекращает работу над Mighty: большая часть веба упирается в скорость одного ядра для JavaScript, и Mighty мог ускорить всё в 2 раза, а не в 5 или 10. Команда ушла делать генератор картинок Playground."
+        ],
+        "f": [
+          "Сначала команда собиралась передавать по сети целую Windows и перешла на браузер, только поговорив с пользователями.",
+          "Чтобы обогнать процессор M1 в скорости одного ядра, команда пыталась поставить разогнанные настольные Intel i9 в дата-центр.",
+          "В апреле 2022 года в списке того, чего Mighty пока не умеет, были VPN, аппаратные ключи безопасности, веб-камеры с микрофонами и буквы с диакритикой вроде á, ç и õ."
+        ]
+      },
+      "en": {
+        "h": "Chrome that ran in a data center and reached your Mac as video.",
+        "s": [
+          "Suhail Doshi, a co-founder of Mixpanel, unveiled Mighty on 27 April 2021: Chromium running on a powerful computer in the cloud and streamed to a small Mac app, 'like a Netflix video'. Each browser got its own server share of 16 vCPUs and 16 GB of memory, and the Mac app promised no more than 500 MB of RAM at 4K and 60 frames a second.",
+          "Access was by invitation, at $30 and later $35 a month, for the Mac only. On 13 November 2022 Doshi wrote that he had stopped working on Mighty after three and a half years: much of the web is bound by the single-core speed of JavaScript, and Mighty could make things 2x faster, not 5 or 10x. The team moved on to an AI image tool, Playground."
+        ],
+        "f": [
+          "The team first set out to stream the whole of Microsoft Windows, and switched to the browser after talking to users.",
+          "To beat Apple's M1 at single-core speed, the team tried to get overclocked desktop Intel i9 processors running in a data center.",
+          "In April 2022 Mighty's FAQ listed what it could not do yet: VPNs, hardware security keys, webcams and microphones, and accented letters like á, ç and õ."
+        ]
+      },
+      "ui": {
+        "platform": "macos",
+        "layout": "A Mac app whose window is a Chromium window rendered on the server: tabs, toolbar and omnibox as in Chrome of 2021 and 2022 (9to5Google: the UI is relatively unchanged from Chrome). Mighty's own parts: a Cmd+M search bar over the page, meeting reminders in the upper right, Option+Tab nudges, and Mighty and Debug menus in the macOS menu bar (Reset Host, Run Internet Speed Test, Remove Graphical Glitches, Logs). Details of the window beyond the help-centre articles are not verified; the palette is an approximation from the brand colours of mightyapp.com.",
+        "palette": {
+          "bg": "#ffffff",
+          "tool": "#ffffff",
+          "accent": "#8063f3",
+          "ink": "#202124"
+        },
+        "newTab": "Not documented. The simulation uses the Chromium New Tab page of 2021 and 2022: search box and shortcut tiles.",
+        "features": [
+          {
+            "name": "Cmd+M search",
+            "what": "Searches open tabs (marked with a purple dot), Google Drive and Notion documents, and commands such as Setup Mighty. Simulate with a palette over local tabs, history and fictional .ice documents."
+          },
+          {
+            "name": "Meeting reminders",
+            "what": "One minute before a calendar meeting a reminder appears in the upper right; Cmd+J joins, Esc dismisses. Simulate with a fictional meeting."
+          },
+          {
+            "name": "Option+Tab",
+            "what": "Cycles through the most recently viewed tabs; a nudge reminds of the shortcut and can be turned off in Mighty > Settings."
+          },
+          {
+            "name": "Debug menu",
+            "what": "Reset Host restarts the remote Chromium in 5 to 10 seconds and keeps the tabs; Run Internet Speed Test checks latency (under 20 ms), jitter (under 10 ms) and bandwidth (over 80 Mbps); Remove Graphical Glitches; Logs > Send logs to Mighty."
+          },
+          {
+            "name": "Server location",
+            "what": "Regions US West, US Central North, US Central South, US East and Europe; moving to another server takes one restart and keeps the tabs."
+          },
+          {
+            "name": "Local connection",
+            "what": "Mighty > Settings > Local Connection Settings: chosen sites load through the Mac's own connection (intranet, VPN, local IP)."
+          }
+        ],
+        "refs": [
+          "https://intercom.help/mightyapp/en/articles/6152341-getting-started-guide",
+          "https://intercom.help/mightyapp/en/articles/6255511-welcome-to-the-debug-menu",
+          "https://intercom.help/mightyapp/en/articles/6449953-traveling-with-mighty",
+          "https://intercom.help/mightyapp/en/articles/6403207-use-your-local-network-to-load-sites-in-mighty",
+          "https://intercom.help/mightyapp/en/articles/5592166-keyboard-shortcuts-in-mighty",
+          "https://9to5google.com/2021/04/27/mighty-browser/"
+        ]
+      },
+      "sources": [
+        "https://web.archive.org/web/20210427142519/https://blog.mightyapp.com/mightys-secret-plan-to-invent-the-future-of-computing/",
+        "https://web.archive.org/web/20210428112613/https://www.mightyapp.com/?ref=producthunt",
+        "https://web.archive.org/web/20220418235351/https://www.mightyapp.com/download",
+        "https://twitter.com/suhail/status/1591813110230568963",
+        "https://blog.chaselambda.com/2022/11/15/mighty-shutting-down.html",
+        "https://www.theverge.com/2021/4/29/22408818/mighty-browser-chrome-cloud-streaming-web",
+        "https://9to5google.com/2021/04/27/mighty-browser/",
+        "https://liliputing.com/not-so-mighty-after-all-web-browser-in-the-cloud-business-winds-down/"
+      ]
+    },
+    {
+      "id": "beaker",
+      "name": "Beaker Browser",
+      "born": "2016-08-10",
+      "died": "2022-12-27",
+      "status": "dead",
+      "engine": "blink",
+      "engineName": "Blink (Electron)",
+      "parents": [
+        {
+          "id": "chrome",
+          "kind": "engine"
+        }
+      ],
+      "maker": "Blue Link Labs (Paul Frazee, Tara Vancil)",
+      "makerRu": "Blue Link Labs (Пол Фрейзи, Тара Ванчил)",
+      "os": "macOS, Windows, Linux",
+      "osRu": "macOS, Windows, Linux",
+      "url": "https://beakerbrowser.com/",
+      "bracket": 1,
+      "evidence": "Users unmeasured. GitHub: 6,725 stars and about 1.15 million release-asset downloads across all versions from 0.1 (2016) to 1.1 (2020), counted on 2026-12-21.",
+      "evidenceSource": "https://github.com/beakerbrowser/beaker",
+      "ru": {
+        "h": "Браузер, который раздавал сайты прямо с вашего компьютера.",
+        "s": [
+          "Пол Фрейзи выпустил Beaker 0.1 10 августа 2016 года, с протоколами Dat и IPFS: сайт скачивают друг у друга, как через BitTorrent, а не с сервера. Демо, где сайт раздавался через Dat, заняло у него две недели, полный редактор сайтов в браузере около двух месяцев. Вместе с Тарой Ванчил он основал вокруг проекта компанию Blue Link Labs.",
+          "Beaker 1.0 вышел 2 декабря 2020 года на протоколе Hypercore с адресами hyper://: один щелчок создавал «гипердрайв», рядом со страницей открывался редактор, и сайт раздавался с вашего ноутбука другим участникам сети. Пользователей так и не стало много. В 2022 году Фрейзи ушёл в Bluesky, а 27 декабря 2022 года заархивировал проект с длинным разбором ошибок."
+        ],
+        "f": [
+          "По словам самого Фрейзи, по-настоящему Beaker помог только учителям, которые в локальной сети учили школьников делать сайты.",
+          "В Beaker был Webterm, командная строка для браузера на Ctrl+~. Автор потом назвал её забавной функцией, которая ничем не сделала браузер полезнее.",
+          "Чтобы снести node_modules и всё пересобрать, в проекте была команда npm run burnthemall, которая, по README, «призывает безумного короля»."
+        ]
+      },
+      "en": {
+        "h": "A browser that hosted websites straight from your own computer.",
+        "s": [
+          "Paul Frazee released Beaker 0.1 on 10 August 2016, with the Dat and IPFS protocols: visitors fetch a site from each other, as with BitTorrent, instead of from a server. A demo hosting a site over Dat took him two weeks, a full in-browser website editor about two months. With Tara Vancil he started a company around it, Blue Link Labs.",
+          "Beaker 1.0 came out on 2 December 2020 on the Hypercore protocol and its hyper:// addresses: one click made a 'hyperdrive', an editor opened beside the page, and the site was served from your laptop to its peers. Usage never took off. In 2022 Frazee joined Bluesky, and on 27 December 2022 he archived the project with a long post-mortem."
+        ],
+        "f": [
+          "By Frazee's own account, the only people Beaker really helped were teachers on a LAN with students learning to make websites.",
+          "Beaker shipped Webterm, a command line for the browser on Ctrl+~. Its author later called it a fun feature that did nothing to make the browser useful.",
+          "To wipe node_modules and rebuild everything, the project had a command, npm run burnthemall, which according to the README 'invokes the mad king'."
+        ]
+      },
+      "ui": {
+        "platform": "macos",
+        "layout": "Electron window: a light tab strip where the active tab has a blue line on top; a toolbar with Back, Forward, Reload, Up (to the parent folder) and Home; a rounded address bar with a site-info chip on the left (the shortened drive key and a pencil on your own drives), then the peer count, a bookmark star and a site menu chevron; the browser menu button with three lines. The editor opens as a pane beside the page, every pane has a small status bar. From the screenshots of the 1.0 release post and the 1.x source (app/fg/shell-window, app/fg/shell-menus); colours approximated.",
+        "palette": {
+          "bg": "#ffffff",
+          "tool": "#ffffff",
+          "accent": "#2864dc",
+          "ink": "#333333"
+        },
+        "newTab": "beaker://desktop/: links in the upper right (+ New Hyperdrive, My Library, Help), a Patreon support banner, a 'Welcome to Beaker 1.1!' release notice and pinned bookmarks as thumbnails with a + tile.",
+        "features": [
+          {
+            "name": "New Hyperdrive",
+            "what": "Browser menu > New Hyperdrive...: Title, Description and Tags, From Folder, From Git Repo. Opens the new drive with the editor ready; the drive starts with index.json and offers to create index.md or index.html."
+          },
+          {
+            "name": "Editor pane",
+            "what": "Cmd+B or Edit Source on the page: file list, Save (Cmd+S), Rename, Delete, New file; the page beside it refreshes after a save."
+          },
+          {
+            "name": "Peers and hosting",
+            "what": "The peer count sits in the address bar; its menu says how many peers are connected and, on other people's drives, has the toggle Host This Hyperdrive."
+          },
+          {
+            "name": "Site info",
+            "what": "The chip on the left: Copy URL, Copy Drive Key, Fork Drive (Tools), the list of forks."
+          },
+          {
+            "name": "Webterm",
+            "what": "Ctrl+~ opens a terminal with ls, cd, pwd, cat, mkdir, rm, go and help."
+          },
+          {
+            "name": "Private drive and library",
+            "what": "My Private Drive (hyper://private/) and My Library (beaker://library) in the browser menu."
+          }
+        ],
+        "refs": [
+          "https://beakerbrowser.com/2020/12/02/beaker-1-0.html",
+          "https://github.com/beakerbrowser/beaker/blob/master/app/fg/shell-window/navbar.js",
+          "https://github.com/beakerbrowser/beaker/blob/master/app/fg/shell-menus/browser.js",
+          "https://github.com/beakerbrowser/beaker/blob/master/app/userland/desktop/js/main.js",
+          "https://www.beakerbrowser.com/docs-sub/advanced/webterm/",
+          "https://www.beakerbrowser.com/docs-sub/beginner/using-the-editor/"
+        ]
+      },
+      "sources": [
+        "https://github.com/beakerbrowser/beaker",
+        "https://github.com/beakerbrowser/beaker/blob/master/archive-notice.md",
+        "https://github.com/beakerbrowser/beaker/releases/tag/0.1.0",
+        "https://beakerbrowser.com/2020/12/02/beaker-1-0.html",
+        "https://beakerbrowser.com/2020/12/08/beaker-1.1.html",
+        "https://www.beakerbrowser.com/docs-sub/getting-started-with-beaker/"
+      ]
+    },
+    {
+      "id": "sigmaos",
+      "name": "SigmaOS",
+      "born": "2021-08-16",
+      "died": null,
+      "status": "alive",
+      "engine": "webkit",
+      "engineName": "WebKit (macOS)",
+      "parents": [
+        {
+          "id": "safari",
+          "kind": "engine"
+        }
+      ],
+      "maker": "SigmaOS (London; Y Combinator, summer 2021)",
+      "makerRu": "SigmaOS (Лондон; Y Combinator, лето 2021)",
+      "os": "macOS",
+      "osRu": "macOS",
+      "url": "https://sigmaos.com/",
+      "bracket": 1,
+      "evidence": "Monthly users unmeasured. The founders' Y Combinator profiles say SigmaOS was used by 100,000+ people (undated, cumulative); in November 2022 the company spoke of tens of thousands of users. Its update feed lists no release after 1.19.0 of 4 February 2025; the site still offers the download.",
+      "evidenceSource": "https://releases.sigmaos.com/appcast.xml",
+      "ru": {
+        "h": "Браузер, в котором вкладки похожи на список дел: их отмечают выполненными.",
+        "s": [
+          "Махьяд Гассеми, Али Аттар и Саурав Митра прошли Y Combinator летом 2021 года и 16 августа показали SigmaOS на Hacker News: родное приложение для Mac на WebKit, одно окно, слева рабочие пространства, а под ними страницы, как задачи. Страницу не закрывают, а отмечают сделанной клавишей D; нужную каждый день запирают на замок.",
+          "Версия 1.0 вышла в ноябре 2022 года вместе с посевным раундом на 4 миллиона долларов, потом появились ИИ-помощник Airis (2023) и перенос пространств из Arc (2024). После версии 1.19.0 от 4 февраля 2025 года обновлений больше не было, хотя сайт по-прежнему предлагает скачать браузер."
+        ],
+        "f": [
+          "Почти все сочетания здесь из одной клавиши, без Cmd: D значит «сделано», W создаёт пространство, пробел открывает Lazy Search. Образцами были Superhuman, Photoshop и Vim.",
+          "Ссылки из других программ попадают в отдельное пространство «Поделились со мной», чтобы не мешать работе.",
+          "Соавтору Али Аттару было 11 лет, когда вышел Rockmelt, социальный браузер 2010 года, и это была первая программа, которую он по-настоящему полюбил."
+        ]
+      },
+      "en": {
+        "h": "A browser that treats tabs as a to-do list: you mark them done.",
+        "s": [
+          "Mahyad Ghassemi, Ali Attar and Saurav Mitra went through Y Combinator in summer 2021 and showed SigmaOS on Hacker News on 16 August: a native Mac app on WebKit with one window, workspaces down the left and pages listed under each, like tasks. A page is not closed but marked done with the D key; one you need every day is locked.",
+          "Version 1.0 came in November 2022 with a 4 million dollar seed round, followed by the AI assistant Airis (2023) and an importer for Arc's spaces (2024). There has been no update after 1.19.0 of 4 February 2025, though the site still offers the download."
+        ],
+        "f": [
+          "Almost every shortcut is a single key with no Cmd: D for done, W for a workspace, the space bar for Lazy Search. The models were Superhuman, Photoshop and Vim.",
+          "Links opened from other apps land in a separate workspace, Shared with me, so they do not clutter the work.",
+          "Co-founder Ali Attar was 11 when Rockmelt, the social browser of 2010, came out, and it was the first program he really cared about."
+        ]
+      },
+      "ui": {
+        "platform": "macos",
+        "layout": "One window. On the left a narrow rail of workspace icons (emoji in rounded squares, + at the bottom) and next to it the page list of the current workspace: its name in large type, then pages with favicons; locked pages show a lock, others a tick on hover to mark them done; subpages are indented under their parent. Under the main list a Side section holds the pages of the split screen. Top bar: traffic lights, sidebar toggle, search, and the address of the page in a pill in the middle. The page sits on a sheet with rounded corners inside a frame tinted by the workspace colour. Lazy Search is a floating panel: Search or ask a question, with Top hits, Recent workspaces and Recent pages. Taken from sigmaos.com screenshots of 2024; colours approximate.",
+        "palette": {
+          "bg": "#fbf7f3",
+          "tool": "#f4ede6",
+          "accent": "#f2766b",
+          "ink": "#2b2622"
+        },
+        "newTab": "No new tab page: the space bar opens Lazy Search, and a new page opens there.",
+        "features": [
+          {
+            "name": "Pages as tasks",
+            "what": "D marks a page done (it disappears, Z brings it back), L locks it, H snoozes it until later, M moves it to another workspace."
+          },
+          {
+            "name": "Workspaces",
+            "what": "A rail of emoji workspaces, each with its own page list; W creates one, Cmd+number switches; Quick Search and Shared with me at the bottom."
+          },
+          {
+            "name": "Lazy Search",
+            "what": "Space bar opens a floating search over open pages, history, workspaces, commands and the web; Option replaces the page, Shift opens it in the split screen."
+          },
+          {
+            "name": "Split screen and Focus",
+            "what": "Cmd+Right shows a side page; F hides everything but the page."
+          },
+          {
+            "name": "Airis",
+            "what": "An assistant that answers about the open page. Simulate locally from the page text."
+          }
+        ],
+        "refs": [
+          "https://sigmaos.com/",
+          "https://docs.sigmaos.com/cheat-sheet",
+          "https://docs.sigmaos.com/tutorial/workspaces",
+          "https://docs.sigmaos.com/tutorial/clearing",
+          "https://sigmaos.com/blog/redesigning-the-browser-language"
+        ]
+      },
+      "sources": [
+        "https://news.ycombinator.com/item?id=28197537",
+        "https://www.ycombinator.com/companies/sigmaos",
+        "https://www.fastcompany.com/90669133/radical-browser-tabs-sigmaos",
+        "https://techcrunch.com/2022/11/16/sigmaos-raises-4-million-to-build-a-browser-for-productivity-nerds/",
+        "https://techcrunch.com/2023/06/02/sigmaos-launches-a-contextual-ai-assistant-for-its-browser/",
+        "https://sigmaos.com/updates/1-18-0",
+        "https://releases.sigmaos.com/appcast.xml",
+        "https://docs.sigmaos.com/cheat-sheet",
+        "https://sigmaos.com/blog/redesigning-the-browser-language",
+        "https://techround.co.uk/news/sigmaos-raises-4-million-in-seed-funding-round/"
+      ]
+    },
+    {
+      "id": "camino",
+      "name": "Camino",
+      "born": "2002-02-13",
+      "died": "2013-05-30",
+      "status": "dead",
+      "engine": "gecko",
+      "engineName": "Gecko",
+      "parents": [
+        {
+          "id": "netscape",
+          "kind": "engine"
+        }
+      ],
+      "maker": "The Camino Project (inside Netscape until 2003, then volunteers)",
+      "makerRu": "The Camino Project (до 2003 года внутри Netscape, потом добровольцы)",
+      "os": "Mac OS X",
+      "osRu": "Mac OS X",
+      "url": "https://caminobrowser.org/",
+      "bracket": 1,
+      "evidence": "Users were never counted. In a talk at Google in 2007 project lead Mike Pinkerton gave a very rough guess of 200,000 to 250,000 users over all versions, from 100,000 to 200,000 downloads per release.",
+      "evidenceSource": "https://www.youtube.com/watch?v=vGTbVz38CNo",
+      "simVer": "Camino 1.5",
+      "simYear": 2007,
+      "ru": {
+        "h": "Gecko внутри, настоящая программа для Mac снаружи.",
+        "s": [
+          "В конце 2001 года Майк Пинкертон и Видур Апарао в Netscape проверяли, можно ли встроить движок Gecko в программу на Cocoa, родном интерфейсе Mac OS X. В начале 2002 года к ним присоединился Дейв Хайятт, и 13 февраля вышла первая сборка под именем Chimera. Летом Хайятт ушёл в Apple делать Safari, а в марте 2003 года браузер вышел под новым именем Camino.",
+          "Дальше проект держался на добровольцах. Camino 1.0 в 2006 году научился блокировать рекламу и всплывающие окна, 1.5 в 2007 году прятал Flash за кнопкой и возвращал вкладки после сбоя. 30 мая 2013 года команда объявила, что развитие окончено: браузер отставал от веба и больше не получал обновлений безопасности."
+        ],
+        "f": [
+          "К выставке Macworld в январе 2003 года Netscape уже напечатала несколько сотен дисков с фирменной версией, но за два дня до открытия AOL закрыла проект.",
+          "Camino 1.0 вышел в День святого Валентина 2006 года и сразу был универсальным: родным и для PowerPC, и для новых Mac на Intel.",
+          "В прощальном посте команда заметила, что бывшие разработчики Camino помогли построить три самых популярных браузера: Chrome, Firefox и Safari."
+        ]
+      },
+      "en": {
+        "h": "Gecko inside, a real Mac app outside.",
+        "s": [
+          "In late 2001 Mike Pinkerton and Vidur Apparao at Netscape tested whether the Gecko engine could live inside a Cocoa program, the native interface of Mac OS X. Early in 2002 Dave Hyatt joined them, and on 13 February the first build came out under the name Chimera. That summer Hyatt left for Apple to build Safari, and in March 2003 the browser shipped under a new name, Camino.",
+          "From then on volunteers kept it going. Camino 1.0 in 2006 learned to block ads and pop-ups, and 1.5 in 2007 hid Flash behind a play button and brought tabs back after a crash. On 30 May 2013 the team announced the end: the browser was falling behind the web and no longer got security updates."
+        ],
+        "f": [
+          "For Macworld in January 2003 Netscape had already pressed several hundred CDs of a branded preview, but two days before the show AOL cancelled the project.",
+          "Camino 1.0 came out on Valentine's Day 2006 as a Universal Binary, native on PowerPC and on the brand new Intel Macs.",
+          "In the farewell post the team noted that former Camino developers had helped build the three most popular browsers: Chrome, Firefox and Safari."
+        ]
+      },
+      "ui": {
+        "platform": "mac",
+        "layout": "Mac OS X 10.4 window with the title bar and toolbar in one light grey gradient. Toolbar: Back, Forward, Reload and Stop as round coloured buttons with labels under them, the Location field with the site icon (and the feed icon when a page offers one), the Search field with a menu of engines, the Bookmarks button at the right end. Bookmark bar under it; the tab bar under the bookmark bar, shown with two or more tabs; a thin status bar at the bottom. Pop-up notices appear as a bar above the page. Bookmarks and history open as the Bookmark Manager inside the tab (about:bookmarks): collections on the left (Bookmark Bar, Bookmark Menu, Top Ten List, History, Bonjour, Address Book), contents on the right, Add, Action and Arrange buttons and a search field at the bottom.",
+        "palette": {
+          "bg": "#ffffff",
+          "tool": "#d6d6d6",
+          "accent": "#2b65c8",
+          "ink": "#000000"
+        },
+        "newTab": "A blank page (Camino 1.x default as far as I could tell; not checked against a 1.5 screenshot).",
+        "features": [
+          {
+            "name": "Annoyance blocking",
+            "what": "Pop-up blocker with a notice bar that can allow a site, ad blocking, and Block Flash animations: Flash waits behind a play icon until clicked (1.0 and 1.5 release notes)."
+          },
+          {
+            "name": "Bookmark Manager in the window",
+            "what": "Collections on the left, the Top Ten List of most visited bookmarks, history search in the bottom right corner (⌘B, ⌘Y)."
+          },
+          {
+            "name": "Session restore",
+            "what": "Camino remembers open pages on quit and offers to restore them after a crash (1.5)."
+          },
+          {
+            "name": "Feed detection",
+            "what": "An icon in the location bar when the page offers a feed; a click passes it to the feed reader (1.5)."
+          },
+          {
+            "name": "Tab jumpback",
+            "what": "Closing a tab opened from a link returns to the tab it came from (1.5)."
+          }
+        ],
+        "refs": [
+          "https://caminobrowser.org/releases/1.0/",
+          "https://caminobrowser.org/releases/1.5/",
+          "https://caminobrowser.org/documentation/bookmarks/",
+          "https://commons.wikimedia.org/wiki/File:Camino104.png",
+          "https://commons.wikimedia.org/wiki/File:Camino_1.6.10.png"
+        ]
+      },
+      "doubts": [
+        "The bracket rests on the lead's own very rough guess; no download totals were published.",
+        "Whether the 1.5 tab bar hid with a single tab by default is not verified; the simulation hides it, as in the 1.0.4 screenshot.",
+        "Toolbar colours and icon shapes are drawn after 1.0 and 1.6 screenshots, not measured."
+      ],
+      "sources": [
+        "https://caminobrowser.org/releases/0.1/",
+        "http://caminobrowser.org/blog/2013/#mozilla-camino-end",
+        "https://caminobrowser.org/releases/",
+        "https://arstechnica.com/gadgets/2004/09/mac-20040923/",
+        "https://en.wikipedia.org/wiki/Camino_(web_browser)"
+      ]
+    },
+    {
+      "id": "flock",
+      "name": "Flock",
+      "born": "2005-10-20",
+      "died": "2011-04-26",
+      "status": "dead",
+      "engine": "gecko",
+      "engineName": "Gecko, then Chromium (Flock 3, 2010)",
+      "parents": [
+        {
+          "id": "firefox",
+          "kind": "code"
+        }
+      ],
+      "maker": "Flock, Inc.",
+      "makerRu": "Flock, Inc.",
+      "os": "Windows, Mac OS X, Linux",
+      "osRu": "Windows, Mac OS X, Linux",
+      "url": "https://web.archive.org/web/20110421044053/http://www.flock.com/",
+      "bracket": 2,
+      "evidence": "Peak by the company's own count, November 2010: 2.36 million monthly active users, 9.5 million users in total, 21 million downloads.",
+      "evidenceSource": "https://om.co/gigaom/flocks-newest-social-browser-finally-supports-mac/",
+      "simVer": "Flock 2.0",
+      "simYear": 2008,
+      "ru": {
+        "h": "Социальный браузер: друзья, фото и блог прямо в окне.",
+        "s": [
+          "Flock придумала команда из Пало-Альто во главе с Бартом Декремом, который до этого помогал Mozilla Foundation строить бизнес-модель Firefox. 20 октября 2005 года вышла открытая сборка для разработчиков на коде Firefox. Идея была в том, что веб стал местом встреч, а значит, браузер должен сам вести блог, показывать фото и делиться закладками.",
+          "Flock 2.0 в октябре 2008 года показывал в боковой панели People, что делают друзья в Facebook, Twitter и MySpace, а медиабар над страницей листал фото и видео. В 2010 году браузер переехал на Chromium. В январе 2011 года команда ушла в Zynga, создателя FarmVille, и 26 апреля 2011 года поддержка Flock закончилась."
+        ],
+        "f": [
+          "Первую сборку отдавали по логину и паролю, которые знали все: caveat и emptor. Вместе это латинское «пусть покупатель будет бдителен».",
+          "MySpace стал в Flock 2.0 двадцать четвёртым встроенным сервисом: о нём пользователи просили чаще всего.",
+          "Zynga наняла команду, но не купила ни браузер, ни сайт flock.com. Последняя страница сайта советовала перейти на Chrome или Firefox."
+        ]
+      },
+      "en": {
+        "h": "The social web browser: friends, photos and your blog in the window.",
+        "s": [
+          "Flock was dreamed up by a Palo Alto team led by Bart Decrem, who had helped the Mozilla Foundation build Firefox's business model. On 20 October 2005 an open developer build came out, made from Firefox code. The idea: the web had become a place to meet, so the browser itself should blog, show photos and share bookmarks.",
+          "Flock 2.0 in October 2008 showed in its People sidebar what friends were doing on Facebook, Twitter and MySpace, while a media bar above the page scrolled through photos and videos. In 2010 the browser moved to Chromium. In January 2011 the team joined Zynga, maker of FarmVille, and support for Flock ended on 26 April 2011."
+        ],
+        "f": [
+          "The first build sat behind a login everybody knew: username caveat, password emptor. Together, Latin for 'let the buyer beware'.",
+          "MySpace became the 24th service built into Flock 2.0: it was the one users had asked for most.",
+          "Zynga hired the team but bought neither the browser nor flock.com. The site's last page told users to switch to Chrome or Firefox."
+        ]
+      },
+      "ui": {
+        "platform": "windows",
+        "layout": "Firefox 3 window in Flock's own light theme on Windows XP. Menu bar (File, Edit, View, History, Favorites, Tools, Help) with the throbber at its right end; navigation toolbar with the joined round Back and Forward button, Reload, Home, a large orange star for Favorites, small feed and media icons, the address bar and a search box; a second row of small blue buttons for My World, People, Media, Feeds, Webmail, Accounts, Web Clipboard, Blog and Uploader, followed by bookmarks; tabs under the toolbars with a green + at the right; sidebars on the left; the media bar slides in between the toolbars and the page; status bar at the bottom.",
+        "palette": {
+          "bg": "#ffffff",
+          "tool": "#e9ebef",
+          "accent": "#2f6fd0",
+          "ink": "#1a1a1a"
+        },
+        "newTab": "My World: a personal start page with favourite sites, feeds, media streams and friends' activity.",
+        "features": [
+          {
+            "name": "People sidebar",
+            "what": "Friends from the connected services with their latest status, photos and messages; drop a link on a friend to share it."
+          },
+          {
+            "name": "Media bar",
+            "what": "A strip of photos and videos from the services and from Media RSS feeds above the page."
+          },
+          {
+            "name": "Blog editor",
+            "what": "A WYSIWYG editor that posts to Blogger, WordPress, TypePad and others; a right click on a page starts a post with a quote and a link."
+          },
+          {
+            "name": "Web Clipboard",
+            "what": "A sidebar shelf for links, pictures and text dragged from pages, ready to drop into a post or a message."
+          },
+          {
+            "name": "My World",
+            "what": "The start page with favourites, feeds, media and friends."
+          }
+        ],
+        "refs": [
+          "https://web.archive.org/web/20081018110317/http:/flock.com/node/64027",
+          "https://arstechnica.com/information-technology/2008/10/flock-2-browser-takes-flight-with-a-few-surprises/",
+          "https://commons.wikimedia.org/wiki/File:Flock20.png",
+          "https://commons.wikimedia.org/wiki/File:Flock_2_on_Windows_Vista.jpg",
+          "https://commons.wikimedia.org/wiki/File:Flock2.jpg"
+        ]
+      },
+      "doubts": [
+        "The order of the small buttons in the second toolbar row comes from three Commons screenshots of 2.0 betas and releases and may differ between builds.",
+        "The bracket uses the company's own count of monthly active users in November 2010, after the move to Chromium; Zynga's figure of about 10 million users was not counted as monthly.",
+        "The public developer build of 20 October 2005 needed a shared login; an earlier version 0.2 from August 2005 was not public."
+      ],
+      "sources": [
+        "https://venturebeat.com/business/flock-browser-finally-out-for-public-use",
+        "https://techcrunch.com/2005/10/20/flock-is-launching-publicly-today/",
+        "https://www.infoworld.com/article/2226848/flock-founder-hopes-new-browser-will-fly-with-users.html",
+        "https://web.archive.org/web/20110421044053/http://www.flock.com/",
+        "https://techcrunch.com/2011/04/12/social-browser-flock-shuts-down/",
+        "https://www.theregister.com/software/2010/06/16/firefoxs-oldest-friend-dumps-it-for-google-chromium/1512548",
+        "https://en.wikipedia.org/wiki/Flock_(web_browser)"
+      ]
+    },
+    {
+      "id": "icab",
+      "name": "iCab",
+      "born": "1999-02",
+      "died": null,
+      "status": "alive",
+      "engine": "icab",
+      "engineName": "Own engine, WebKit since iCab 4 (2008)",
+      "parents": [],
+      "maker": "Alexander Clauss",
+      "makerRu": "Александр Клаус",
+      "os": "macOS; Mac OS 7.5 to 9 until iCab 3",
+      "osRu": "macOS; Mac OS с 7.5 по 9 до iCab 3",
+      "url": "https://icab.de/",
+      "bracket": 1,
+      "evidence": "Unmeasured: in 2011 the author said he never kept statistics for the Mac version. Version 6.3.7 came out on 10 April 2026.",
+      "evidenceSource": "https://lowendmac.com/2011/interview-with-alexander-clauss-icabs-creator/",
+      "simVer": "iCab 3.0",
+      "simYear": 2006,
+      "ru": {
+        "h": "Такси для интернета, которое улыбается правильным страницам.",
+        "s": [
+          "Около 1995 года студент Александр Клаус написал CAB, браузер для Atari ST. Когда Atari сошла со сцены, он пересел на Mac и написал всё заново: первая предварительная версия iCab на немецком вышла в феврале 1999 года, занимала меньше 2 МБ и работала даже на System 7.5. Имя значит «такси (cab) для интернета (i)».",
+          "Его фирменный знак смайлик: зелёный и довольный, если в HTML страницы нет ошибок, красный и грустный, если есть, а щелчок по нему показывает все ошибки. До 2008 года iCab рисовал страницы своим движком, с четвёртой версии перешёл на WebKit и жив до сих пор: версия 6.3.7 вышла 10 апреля 2026 года."
+        ],
+        "f": [
+          "Пока страница грузилась, iCab 1999 года показывал жёлтое такси, которое пускало облачка выхлопа.",
+          "Одна настройка заставляла iCab нарочно повторять ошибки отрисовки Netscape и Internet Explorer, чтобы плохо свёрстанные страницы выглядели «как надо».",
+          "В режиме киоска iCab закрывает весь экран и не пускает к другим программам. Выйти можно по Command-K, и окно при входе предупреждает об этом жирными красными буквами."
+        ]
+      },
+      "en": {
+        "h": "The taxi for the internet, which smiles at valid pages.",
+        "s": [
+          "Around 1995 Alexander Clauss, then a computer science student, wrote CAB, a browser for the Atari ST. When Atari faded he moved to the Mac and started over: the first German preview of iCab came out in February 1999, took less than 2 MB and ran even on System 7.5. The name means a cab, a taxi, for the internet.",
+          "Its trademark is a smiley: green and happy when the page's HTML has no errors, red and sad when it does, and a click lists every error. Until 2008 iCab drew pages with its own engine; from version 4 it moved to WebKit, and it is still alive: version 6.3.7 came out on 10 April 2026."
+        ],
+        "f": [
+          "While a page loaded, the 1999 iCab showed a yellow taxi puffing little clouds of exhaust.",
+          "One preference made iCab copy the rendering bugs of Netscape and Internet Explorer on purpose, so that badly made pages looked 'right'.",
+          "In kiosk mode iCab covers the whole screen and locks out every other program. Command-K gets you out, and the dialog says so in bold red letters."
+        ]
+      },
+      "ui": {
+        "platform": "mac",
+        "layout": "Mac OS X window with pinstriped title bar and toolbar (iCab 3, Carbon). Toolbar: Back, Forward, Reload and Stop as round grey buttons with labels, then Source, Hotlist and Print, then the Location field with a globe and a Go arrow, and the smiley at the right end. Bookmarks bar with blue dots; tabs as a row of buttons with a close box under it; the page; a status bar with the connection icon on the left and the feed icon on the right. The Error Report is a separate window with a tree of HTML errors (red) and warnings (orange) with line and column.",
+        "palette": {
+          "bg": "#ffffff",
+          "tool": "#e6e6e6",
+          "accent": "#3a75d6",
+          "ink": "#000000"
+        },
+        "newTab": "The home page (iCab 3 had no separate new tab page).",
+        "features": [
+          {
+            "name": "Smiley and Error Report",
+            "what": "Green smiling when the HTML is valid, red and sad when not; a click opens the Error Report. The HTML version to check against can be chosen."
+          },
+          {
+            "name": "Filters",
+            "what": "Control-click an image to filter it; the Filter Manager keeps URL-specific settings for images, scripts, cookies and pop-ups (since 2.8)."
+          },
+          {
+            "name": "Kiosk mode",
+            "what": "Full screen, other programs blocked, access can be limited to some pages; Command-K leaves it."
+          },
+          {
+            "name": "Link Manager",
+            "what": "A split window: all links of the page on the left, the chosen page on the right."
+          }
+        ],
+        "refs": [
+          "https://web.archive.org/web/20060926000417/http://www.icab.de:80/info.html",
+          "https://web.archive.org/web/20061005234543/http://www.icab.de:80/smile.html",
+          "https://web.archive.org/web/20060926000400/http://www.icab.de:80/screenshots.html",
+          "https://web.archive.org/web/20060113031331/http://www.icab.de:80/filtermanager.html",
+          "https://web.archive.org/web/20060102074200/http://www.icab.de:80/faq.html"
+        ]
+      },
+      "doubts": [
+        "The exact day of the first German preview in February 1999 is not verified from a primary source (Wikipedia gives 17 February; Wired reported the German preview already out on 23 February 1999).",
+        "The simulated era is iCab 3.0 (2006), the last with its own engine; the toolbar follows the 2005 screenshots on icab.de.",
+        "No usage number exists; the bracket is 1, unmeasured."
+      ],
+      "sources": [
+        "https://icab.de/news.html",
+        "https://www.wired.com/1999/02/germans-make-mac-micro-browser/",
+        "https://tidbits.com/1999/03/01/hail-an-icab/",
+        "https://www.atpm.com/5.04/paradigm.shtml",
+        "https://lowendmac.com/2011/interview-with-alexander-clauss-icabs-creator/",
+        "https://web.archive.org/web/20080109151335/http://www.icab.de:80/index.html",
+        "https://en.wikipedia.org/wiki/ICab"
+      ]
     }
   ]
 }

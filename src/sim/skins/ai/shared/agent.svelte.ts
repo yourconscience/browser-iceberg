@@ -36,8 +36,8 @@ export class Run {
   constructor(goal: string) { this.goal = goal; }
 }
 
-class Stopped extends Error {}
-class Fail extends Error {}
+export class Stopped extends Error {}
+export class Fail extends Error {}
 
 export class Agent {
   current = $state<Run | null>(null);
@@ -49,10 +49,10 @@ export class Agent {
   own = $state(0);
   get away() { return this.busy && !!this.sim.tab && this.sim.tab.id !== this.own; }
   comeBack() { const i = this.sim.tabs.findIndex((x) => x.id === this.own); if (i >= 0) this.sim.switchTab(i); }
-  constructor(private sim: Sim, private hooks: AgentHooks) {}
+  constructor(protected sim: Sim, protected hooks: AgentHooks) {}
 
   get busy() { return this.current?.state === "run"; }
-  private t(ru: string, en: string) { return this.sim.t(ru, en); }
+  protected t(ru: string, en: string) { return this.sim.t(ru, en); }
 
   /** Example goals this agent can carry out, for suggestion chips. */
   examples(): string[] {
@@ -96,13 +96,13 @@ export class Agent {
   }
 
   // ---------- primitives ----------
-  private sleep(ms: number) {
+  protected sleep(ms: number) {
     return new Promise<void>((ok, no) => {
       const done = () => { if (this.stopped || (this.away && !this.sim.tabs.some((x) => x.id === this.own))) no(new Stopped()); else if (this.paused || this.away) setTimeout(done, 120); else ok(); };
       setTimeout(done, prefs.reducedMotion ? Math.min(ms, 40) : ms);
     });
   }
-  private async step<T>(r: Run, t: string, fn: () => Promise<T>): Promise<T> {
+  protected async step<T>(r: Run, t: string, fn: () => Promise<T>): Promise<T> {
     if (this.stopped) throw new Stopped();
     r.steps.push({ t, s: "run" });
     const st = r.steps[r.steps.length - 1];
@@ -111,7 +111,7 @@ export class Agent {
     st.s = "ok";
     return out;
   }
-  private async point(el: Element) {
+  protected async point(el: Element) {
     const sc = el.closest(".vp, .aipv") as HTMLElement | null;
     if (sc) {
       const a = el.getBoundingClientRect(), s = sc.getBoundingClientRect();
@@ -127,12 +127,12 @@ export class Agent {
     this.cur.y = a.top - o.top + a.height / 2;
     await this.sleep(640);
   }
-  private async press(el: Element) {
+  protected async press(el: Element) {
     await this.point(el);
     this.cur.press++;
     await this.sleep(200);
   }
-  private async typeIn(el: HTMLInputElement, text: string) {
+  protected async typeIn(el: HTMLInputElement, text: string) {
     await this.press(el);
     el.focus({ preventScroll: true });
     el.value = "";
@@ -144,7 +144,7 @@ export class Agent {
     }
     await this.sleep(160);
   }
-  private async waitLoad() {
+  protected async waitLoad() {
     const t0 = performance.now();
     await this.sleep(60);
     while (this.sim.tab?.busy) {
@@ -154,18 +154,18 @@ export class Agent {
     await tick();
     await this.sleep(220);
   }
-  private page(): HTMLElement {
+  protected page(): HTMLElement {
     const p = this.hooks.page();
     if (!p) throw new Fail(this.t("Не вижу страницу: откройте обычную вкладку.", "I can't see a page: switch to a regular tab."));
     return p;
   }
-  private link(href: string): HTMLAnchorElement | null {
+  protected link(href: string): HTMLAnchorElement | null {
     return [...this.page().querySelectorAll<HTMLAnchorElement>("a[href]")].find((a) => a.getAttribute("href") === href) ?? null;
   }
-  private guard(url: string) {
+  protected guard(url: string) {
     if (this.hooks.allow && !this.hooks.allow(url)) throw new Fail(this.t(`Сайт ${url.split("/")[0]} закрыт для ассистента в настройках.`, `${url.split("/")[0]} is off limits for the assistant in settings.`));
   }
-  private async open(r: Run, url: string) {
+  protected async open(r: Run, url: string) {
     this.guard(url);
     await this.step(r, this.t(`Открываю ${display(url, true)}`, `Opening ${display(url, true)}`), async () => {
       const o = this.hooks.omni?.();
@@ -178,10 +178,10 @@ export class Agent {
       await this.waitLoad();
     });
   }
-  private async home(r: Run) {
+  protected async home(r: Run) {
     if (this.sim.url !== "home.ice/") await this.open(r, "home.ice/");
   }
-  private async click(r: Run, href: string, label: string) {
+  protected async click(r: Run, href: string, label: string) {
     this.guard(href);
     await this.step(r, this.t(`Нажимаю «${label}»`, `Clicking “${label}”`), async () => {
       const a = this.link(href);
@@ -191,14 +191,14 @@ export class Agent {
       await this.waitLoad();
     });
   }
-  private async submit(form: HTMLFormElement) {
+  protected async submit(form: HTMLFormElement) {
     const btn = form.querySelector<HTMLElement>("[type=submit]");
     if (btn) await this.press(btn);
     form.requestSubmit();
     await this.waitLoad();
   }
   /** Search the Floe and return the result links. */
-  private async search(r: Run, q: string): Promise<HTMLAnchorElement[]> {
+  protected async search(r: Run, q: string): Promise<HTMLAnchorElement[]> {
     await this.home(r);
     await this.step(r, this.t(`Ввожу «${q}» в поиск Льдины`, `Typing “${q}” into the Floe's search`), async () => {
       const i = this.page().querySelector<HTMLInputElement>("form input[name=q]");
@@ -216,20 +216,20 @@ export class Agent {
       return hits;
     });
   }
-  private async openFirst(r: Run, q: string, prefer?: Browser): Promise<string> {
+  protected async openFirst(r: Run, q: string, prefer?: Browser): Promise<string> {
     const hits = await this.search(r, q);
     if (!hits.length) throw new Fail(this.t(`Ледоруб ничего не нашёл по запросу «${q}».`, `Icepick found nothing for “${q}”.`));
     const a = (prefer && hits.find((h) => h.getAttribute("href") === "wiki.ice/" + prefer.id)) || hits[0];
     await this.click(r, a.getAttribute("href")!, a.textContent || "");
     return this.sim.tab?.title || a.textContent || "";
   }
-  private newTab(url: string) {
+  protected newTab(url: string) {
     if (this.hooks.newTab) this.hooks.newTab(url); else this.sim.newTab(url);
     this.own = this.sim.tab.id;
   }
 
   // ---------- plans ----------
-  private async dispatch(goal: string, r: Run): Promise<string> {
+  protected async dispatch(goal: string, r: Run): Promise<string> {
     goal = goal.replace(/^\s*(please|пожалуйста)?,?\s*(take control( of (my|the) browser)?|возьми управление( браузером)?)\s*(,|and|и)?\s*/i, "");
     const g = goal.toLowerCase();
     const names = namesIn(goal);
@@ -286,7 +286,7 @@ export class Agent {
     return goal.replace(/[?!.,:;«»"“”]/g, " ").split(/\s+/).filter((w) => w && !drop.test(w)).join(" ").trim();
   }
 
-  private async guestbook(r: Run, goal: string): Promise<string> {
+  protected async guestbook(r: Run, goal: string): Promise<string> {
     const t = this.t.bind(this);
     const who = goal.match(/(?:\bas|\bкак|от имени)\s+([\p{L}\d_-]{2,24})/iu)?.[1] ?? t("Агент", "Agent");
     const msg = goal.match(/[«"“]([^»"”]{1,200})[»"”]/)?.[1] ?? goal.split(/:\s*/).slice(1).join(": ").trim() ?? "";

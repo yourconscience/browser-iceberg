@@ -10,12 +10,12 @@ export type Lang = "ru" | "en";
 export type Kind = "engine" | "code" | "fork" | "successor" | "people" | "idea";
 export type EngineId =
   | "text" | "mosaic" | "netscape" | "trident" | "edgehtml" | "presto" | "proxy" | "gecko" | "goanna"
-  | "khtml" | "webkit" | "blink" | "netsurf" | "libweb" | "servo" | "flow"
+  | "khtml" | "webkit" | "blink" | "netsurf" | "libweb" | "servo" | "flow" | "icab"
   | "wap" | "netfront" | "own-mobile";
 export type Desk =
   | "nextstep" | "x11" | "win95" | "winxp" | "win7" | "win11" | "kde3" | "riscos" | "terminal"
-  | "macos" | "linux" | "android" | "j2me"
-  | "ios" | "iphone1" | "androidg1" | "symbian" | "blackberry" | "pocketpc" | "wapphone" | "featurephone" | "winphone" | "kaios";
+  | "macos" | "linux" | "android" | "j2me" | "aqua"
+  | "ios" | "ios7" | "iphone1" | "androidg1" | "symbian" | "blackberry" | "pocketpc" | "wapphone" | "featurephone" | "winphone" | "kaios";
 /** The two versions of the site: each has its own iceberg. */
 export type Form = "desktop" | "mobile";
 
@@ -108,6 +108,7 @@ export const ENGINES: Engine[] = [
   { id: "libweb", name: "LibWeb (Ladybird)", nameRu: "LibWeb (Ladybird)", from: 2018, to: null, color: "#ff4d8d" },
   { id: "servo", name: "Servo", nameRu: "Servo", from: 2012, to: null, color: "#8338ec" },
   { id: "flow", name: "Flow", nameRu: "Flow", from: 2018, to: null, color: "#06d6a0" },
+  { id: "icab", name: "iCab", nameRu: "iCab", from: 1999, to: 2008, color: "#e9b80c" },
   // Only on the mobile iceberg. Years and names are corrected by research (mobile.json "engines") below.
   { id: "wap", name: "WAP (WML)", nameRu: "WAP (WML)", from: 1997, to: null, color: "#a3b18a" },
   { id: "netfront", name: "NetFront", nameRu: "NetFront", from: 1995, to: null, color: "#3d8bfd" },

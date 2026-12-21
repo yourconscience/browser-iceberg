@@ -66,6 +66,13 @@ No parents: I found no source for a descent from another engine.
 - The desktop text about Kiwi says Yandex Browser got Chrome extensions on Android in 2018. Yandex's own post shows them in the alpha in [September 2016](https://habr.com/ru/companies/yandex/articles/309014/).
 - Edge on Android and extensions: sources disagree on what stable builds allow, so no claim is made.
 
+## Added on 2026-12-21 (2)
+
+| id | Name | Line | Born | Status | Bracket | Evidence |
+|---|---|---|---|---|---|---|
+| skyfire | Skyfire | cloud (server renders) | 2008-09-24 | dead 2014 | 2 | Peak users unmeasured. Skyfire said the 1.x beta had more than a million users (May 2009) and the Android browser more than a million downloads in its first months (November 2010); the iPhone app sold well over 300,000 copies in its first weekend (November 2010). Opera said Skyfire's consumer apps had more than 20 million downloads in total (February 2013). Downloads are not users, so the bracket sits one step below them. ([source](https://techcrunch.com/2008/09/24/skyfire-mobile-browser-now-open-to-everybody/)) |
+| coast | Opera Coast | WebKit | 2013-09-09 | dead 2017-07 | 1 | Users unmeasured: Opera named Coast's top ten countries (Russia and the US first) in its Q1 2014 report but gave no counts. ([source](https://press.opera.com/2013/09/09/coast-by-opera-ipad-gets-the-browser-it-deserves/)) |
+
 ## More candidates
 
 | Candidate | Measured popularity | Doubt |

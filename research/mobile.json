@@ -2442,6 +2442,246 @@
     "https://play.google.com/store/apps/details?id=company.thebrowser.arc",
     "https://itunes.apple.com/lookup?id=6472513080&country=us"
    ]
+  },
+  {
+   "id": "skyfire",
+   "name": "Skyfire",
+   "nameRu": "Skyfire",
+   "born": "2008-09-24",
+   "died": "2014",
+   "status": "dead",
+   "engine": "proxy",
+   "engineName": "1.x: a customised Firefox (Gecko) on Skyfire's servers; 2.x: the phone's own WebKit, with Flash video converted in the cloud",
+   "engines": [
+    [
+     "proxy",
+     2008
+    ],
+    [
+     "webkit",
+     2010
+    ]
+   ],
+   "parents": [
+    {
+     "id": "firefox",
+     "kind": "engine"
+    },
+    {
+     "id": "android-browser",
+     "kind": "engine"
+    }
+   ],
+   "maker": "Skyfire Labs (part of Opera from 2013)",
+   "makerRu": "Skyfire Labs (с 2013 года часть Opera)",
+   "os": "Windows Mobile, Symbian S60, Android, iOS",
+   "osRu": "Windows Mobile, Symbian S60, Android, iOS",
+   "url": "https://web.archive.org/web/20101129135754/http://skyfire.com/",
+   "bracket": 2,
+   "evidence": "Peak users unmeasured. Skyfire said the 1.x beta had more than a million users (May 2009) and the Android browser more than a million downloads in its first months (November 2010); the iPhone app sold well over 300,000 copies in its first weekend (November 2010). Opera said Skyfire's consumer apps had more than 20 million downloads in total (February 2013). Downloads are not users, so the bracket sits one step below them.",
+   "evidenceSource": "https://press.opera.com/2013/02/15/opera-acquires-skyfire-broadens-its-mobile-operator-solutions-beyond-the-browser/",
+   "simVer": "Skyfire 2.0 for Android",
+   "simYear": 2010,
+   "screen": [
+    320,
+    480
+   ],
+   "ru": {
+    "h": "Браузер для телефона, который показывал Flash-видео, перегоняя его в облаке.",
+    "s": [
+     "Skyfire вышел из тени в январе 2008 года с браузером для Windows Mobile, который открывал каждую страницу на своих серверах в доработанном Firefox и присылал телефону сжатую картинку вместе с Flash. 24 сентября 2008 года бета открылась для всех, следом вышла версия для Symbian, а у версии 1.0 в мае 2009 года было больше миллиона пользователей.",
+     "В апреле 2010 года Skyfire 2.0 для Android поменял схему: страницы открывал WebKit самого телефона, а в облако уходило только Flash-видео, там его перекодировали в H.264 и отдавали обратно. Версия для iPhone в ноябре 2010 года разошлась за пять часов. В 2013 году компанию купила Opera ради сжатия видео для операторов связи, а в 2014 году браузер исчез из магазинов приложений."
+    ],
+    "f": [
+     "3 ноября 2010 года приложение для iPhone «распродали» за пять часов: серверы не успевали перекодировать видео, и Skyfire сам перестал его продавать, хотя оно уже было самым кассовым в App Store.",
+     "Видео с Hulu в Skyfire не играло никогда: Hulu сам закрыл ему доступ.",
+     "Opera заплатила 50 миллионов долларов сразу и до 155 миллионов всего, но покупала не браузер, а Rocket Optimizer, сжатие видео для операторов."
+    ]
+   },
+   "en": {
+    "h": "The phone browser that played Flash video by converting it in the cloud.",
+    "s": [
+     "Skyfire came out of stealth in January 2008 with a browser for Windows Mobile that opened every page on its own servers in a customised Firefox and sent the phone a compressed picture, Flash and all. The beta opened to everyone on 24 September 2008, a Symbian version followed, and version 1.0 in May 2009 had more than a million users.",
+     "In April 2010 Skyfire 2.0 for Android changed the plan: the phone's own WebKit opened the pages, and only Flash video went to the cloud, where it was converted to H.264 and streamed back. The iPhone version of November 2010 sold out in five hours. Opera bought the company in 2013 for its video squeezing for carriers, and in 2014 the browser left the app stores."
+    ],
+    "f": [
+     "On 3 November 2010 the iPhone app sold out in five hours: the servers could not convert video fast enough, so Skyfire stopped selling it while it was already the top grossing app in the App Store.",
+     "Hulu videos never played in Skyfire: Hulu itself blocked it.",
+     "Opera paid 50 million dollars up front and up to 155 million in all, but it was buying Rocket Optimizer, video squeezing for carriers, not the browser."
+    ]
+   },
+   "ui": {
+    "platform": "android",
+    "layout": "Skyfire 2.0 for Android (2010) on a 320x480 phone with a Menu key. Top: a light grey bar with a white rounded field showing the site icon and the page title, and a square reload button. The Menu key brings up a second grey row under it (Back, Bookmarks, the window switcher, the user agent switch, a drop-down with more) and the SkyBar at the bottom: Video, Explore, Share, the chosen one orange with a speech bubble above it. When a page has Flash video the SkyBar comes up by itself. Windows are a dark carousel of page pictures with Done and New Tab. Editing the address shows a search bar with suggestions. Layout from PCMag's screenshots of the 2.0 beta; colours not pixel-measured.",
+    "palette": {
+     "bg": "#ffffff",
+     "tool": "#d9d9d9",
+     "accent": "#e8731c",
+     "ink": "#1a1a1a"
+    },
+    "newTab": "Skyfire's own start page with search and popular video sites (described on skyfire.com in 2014 as Google search, trending videos and Flash sites).",
+    "features": [
+     {
+      "name": "Cloud video",
+      "what": "The Video button finds Flash videos on the page, the cloud converts them to H.264 and they play full screen. Simulate with a conversion queue (fetch, convert, stream) and a canvas player; no seeking, as in the 2.0 beta."
+     },
+     {
+      "name": "SkyBar",
+      "what": "Bottom bar raised by the Menu key or by a page with Flash video: Video, Explore, Share."
+     },
+     {
+      "name": "Explore",
+      "what": "Related videos, buzz and news about the open page. Simulate with .ice pages that share words with it."
+     },
+     {
+      "name": "User agent switch",
+      "what": "Load a page as Android, iPhone or desktop. Simulate with the page width; converted video plays only in the mobile modes, as reviews of the beta said."
+     },
+     {
+      "name": "Up to eight windows",
+      "what": "A carousel of page pictures with Done and New Tab."
+     }
+    ],
+    "refs": [
+     "https://au.pcmag.com/android-apps/20947/skyfire-20-beta-for-android",
+     "https://www.wapreview.com/6924/",
+     "https://techcrunch.com/2010/04/29/skyfire-2-0-for-android-launching-today/",
+     "https://www.engadget.com/2010-04-29-skyfire-2-0-beta-for-android-video-preview.html"
+    ]
+   },
+   "sources": [
+    "https://techcrunch.com/2008/09/24/skyfire-mobile-browser-now-open-to-everybody/",
+    "https://betanews.com/article/new-mobile-browser-enables-flash-video-through-server-side-rendering/",
+    "https://www.infoworld.com/article/2333734/startup-sets-full-mobile-browser-free.html",
+    "https://arstechnica.com/information-technology/2008/09/hands-on-skyfire-browser-brings-gecko-on-windows-mobile/",
+    "https://venturebeat.com/business/rich-mobile-browser-skyfire-launches-version-10",
+    "https://techcrunch.com/2010/04/29/skyfire-2-0-for-android-launching-today/",
+    "https://technologizer.com/2010/04/29/skyfire-review/index.html",
+    "https://www.androidpolice.com/2010/04/29/skyfire-2-0-launches-for-android-today/",
+    "https://web.archive.org/web/20100504140127/http://get.skyfire.com/",
+    "https://www.engadget.com/2010-11-03-skyfire-disappears-from-itunes-app-store-due-to-technical-diffic.html",
+    "https://techcrunch.com/2010/11/10/skyfire-pulls-in-nearly-1-million-in-its-first-weekend-on-the-app-store/",
+    "https://www.macrumors.com/2010/11/03/skyfire-web-browser-now-available-in-app-store/",
+    "https://web.archive.org/web/20110716082414/http://www.skyfire.com/press/blog/72-retirement",
+    "https://press.opera.com/2013/02/15/opera-acquires-skyfire-broadens-its-mobile-operator-solutions-beyond-the-browser/",
+    "https://web.archive.org/web/20140209114331/http://www.skyfire.com/consumer-apps",
+    "https://web.archive.org/web/20140720162602/http://www.skyfire.com/consumer-apps",
+    "https://forums.hardwarezone.com.sg/threads/what-happen-to-skyfire.4717463/",
+    "https://en.wikipedia.org/wiki/Skyfire_(company)"
+   ]
+  },
+  {
+   "id": "coast",
+   "name": "Opera Coast",
+   "nameRu": "Opera Coast",
+   "born": "2013-09-09",
+   "died": "2017-07",
+   "status": "dead",
+   "engine": "webkit",
+   "engineName": "WebKit (iOS)",
+   "parents": [
+    {
+     "id": "safari-ios",
+     "kind": "engine"
+    },
+    {
+     "id": "operamini",
+     "kind": "people"
+    }
+   ],
+   "maker": "Opera Software",
+   "makerRu": "Opera Software",
+   "os": "iOS: iPad from 2013, iPhone from 2014",
+   "osRu": "iOS: iPad с 2013 года, iPhone с 2014 года",
+   "url": "https://press.opera.com/2013/09/09/coast-by-opera-ipad-gets-the-browser-it-deserves/",
+   "bracket": 1,
+   "evidence": "Users unmeasured: Opera named Coast's top ten countries (Russia and the US first) in its Q1 2014 report but gave no counts.",
+   "evidenceSource": "https://6ix.com/deck/0vrli3l8/opera-software-q1-2014-earnings-presentation",
+   "simVer": "Opera Coast 3.0",
+   "simYear": 2014,
+   "screen": [
+    320,
+    568
+   ],
+   "ru": {
+    "h": "Браузер без кнопки «Назад», без адресной строки и без вкладок: одни жесты.",
+    "s": [
+     "Coast начинался как побочный проект Хёйба Клейнхаута из Opera, а 9 сентября 2013 года вышел для iPad: ни адресной строки, ни кнопок «Назад» и «Вперёд», ни вкладок. Назад листали жестом, страницу обновляли, потянув её вниз, а сайты лежали плитками на домашнем экране, как приложения.",
+     "В апреле 2014 года Coast 3.0 добрался до iPhone, всего с двумя кнопками и подборкой сайтов «Нам нравится». В феврале 2016 года Opera показала версию для Android, но так её и не выпустила, а летом 2017 года Coast без всяких объявлений исчез из App Store."
+    ],
+    "f": [
+     "По словам самой Opera, идея Coast родилась в норвежском домике в голове одного голландца.",
+     "Плиткой сайта служил его собственный значок для домашнего экрана iPhone, а при открытии плитка переворачивалась, как карточка.",
+     "Версия для iPhone сразу вышла под номером 3.0: две версии до неё были только для iPad."
+    ]
+   },
+   "en": {
+    "h": "A browser with no Back button, no address bar and no tabs: only gestures.",
+    "s": [
+     "Coast started as a side project of Huib Kleinhout at Opera and came out for the iPad on 9 September 2013: no address bar, no Back or Forward buttons, no tabs. You swiped to go back, pulled a page down to reload it, and kept sites as tiles on a home screen, like apps.",
+     "In April 2014 Coast 3.0 reached the iPhone with two buttons in all and a set of sites called Stuff we like. Opera showed an Android version in February 2016 but never released it, and in the summer of 2017 Coast left the App Store without any announcement."
+    ],
+    "f": [
+     "In Opera's own words, the idea for Coast was born in a Norwegian cabin in the mind of a Dutch guy.",
+     "A site's tile was its own icon for the iPhone home screen, and opening a tile flipped it over like a card.",
+     "The iPhone version started at 3.0: the two versions before it were iPad only."
+    ]
+   },
+   "ui": {
+    "platform": "ios",
+    "layout": "Opera Coast 3.0 on an iPhone with iOS 7 (2014). Home screen over a black and white city photo: \"Search the web\" at the top (pull it down to search), a 3x3 grid of square site tiles, page dots, the recently visited sites in a strip at the bottom, the tabs button (three bars) bottom right. A site fills the whole screen; a thin bar at the bottom has only two buttons, Home (a 3x3 grid) in the middle and the tabs button on the right. Swipe from the edges for Back and Forward, pull down to reload. The tabs view shows one page card at a time with an info button (safety) and a share arrow; push a card up to close it. Search shows Stuff we like before typing, then word suggestions and site icons. Layout from Opera's press picture and reviews; not pixel-measured.",
+    "palette": {
+     "bg": "#000000",
+     "tool": "#121417",
+     "accent": "#ffffff",
+     "ink": "#ffffff"
+    },
+    "newTab": "The home screen: search field, 3x3 tiles, recent sites.",
+    "features": [
+     {
+      "name": "Gestures instead of buttons",
+      "what": "Edge swipes for Back and Forward, pull down to reload. Simulate with pointer drags and visible fallbacks."
+     },
+     {
+      "name": "Tiles home screen",
+      "what": "Sites as app tiles on pages of nine; long press to move, drag up to delete, drag a recent site up to keep it."
+     },
+     {
+      "name": "Visual search",
+      "what": "Word suggestions above the field and site icons as you type; Stuff we like before typing."
+     },
+     {
+      "name": "Tabs as cards",
+      "what": "One card at a time, swipe sideways, push up to close; info (safety) and share."
+     },
+     {
+      "name": "Wallpapers",
+      "what": "Long press the home screen to pick a wallpaper, or set an image from a page."
+     }
+    ],
+    "refs": [
+     "https://press.opera.com/2014/04/24/opera-coast-for-iphone-now-out-in-the-app-store/",
+     "https://www.macworld.com/article/223265/hands-on-opera-coast-iphone-browser-offers-a-different-way-to-view-the-web.html",
+     "https://www.idownloadblog.com/2014/04/24/opera-launches-coast-browser-on-iphone/",
+     "https://techcrunch.com/2014/04/24/opera-brings-its-touch-centric-coast-browser-to-the-iphone/",
+     "https://arstechnica.com/gadgets/2013/12/a-quick-hands-on-tour-of-coast-2-0-operas-fancy-ipad-browser/"
+    ]
+   },
+   "sources": [
+    "https://press.opera.com/2013/09/09/coast-by-opera-ipad-gets-the-browser-it-deserves/",
+    "https://techcrunch.com/2013/09/09/opera-launches-coast-its-new-webkit-based-ipad-browser/",
+    "https://www.technologyreview.com/2013/09/19/176395/an-app-for-coasting-rather-than-surfing-the-web/",
+    "https://www.macstories.net/news/opera-launches-new-coast-browser-for-ipad/",
+    "https://adrianroselli.com/2013/09/new-ipad-browser-coast-by-opera.html",
+    "https://blogs.opera.com/news/2014/01/year-review-2013/",
+    "https://press.opera.com/2014/04/24/opera-coast-for-iphone-now-out-in-the-app-store/",
+    "https://www.macworld.com/article/223265/hands-on-opera-coast-iphone-browser-offers-a-different-way-to-view-the-web.html",
+    "https://blogs.opera.com/news/2016/02/preview-opera-coast-for-android-mobile-world-congress-2016/",
+    "https://betanews.com/article/opera-abandons-ios/",
+    "https://forums.opera.com/topic/22039/opera-coast-no-longer-in-app-store",
+    "https://kyu3.blog.jp/2017-08-29_8936361.html",
+    "https://en.wikipedia.org/wiki/Opera_Coast"
+   ]
   }
  ]
 }

@@ -11,10 +11,10 @@
   let { depth, tier, onsearch, onrandom, onhome, onmode, oncurse }: Props = $props();
 
   const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
-  const themes = ["auto", "light", "dark", "cursed"] as const;
-  const themeIcon = $derived(prefs.theme === "auto" ? "circle-half" : prefs.theme === "light" ? "sun" : prefs.cursed ? "skull" : "moon");
+  const themes = ["auto", "light", "dark"] as const;
+  const themeIcon = $derived(prefs.theme === "auto" ? "circle-half" : prefs.theme === "light" ? "sun" : "moon");
   const themeLabel = $derived(
-    prefs.theme === "auto" ? tr("Тема: как в системе", "Theme: system") : prefs.theme === "light" ? tr("Тема: светлая", "Theme: light") : prefs.cursed ? tr("Тема: проклятая", "Theme: cursed") : tr("Тема: тёмная", "Theme: dark"),
+    prefs.theme === "auto" ? tr("Тема: как в системе", "Theme: system") : prefs.theme === "light" ? tr("Тема: светлая", "Theme: light") : tr("Тема: тёмная", "Theme: dark"),
   );
   function cycleTheme() { prefs.setTheme(themes[(themes.indexOf(prefs.theme) + 1) % themes.length]); play("click"); }
   function toggleSound() { prefs.setSound(!prefs.sound); play("chime"); }
@@ -37,7 +37,8 @@
     <button class="ib wide" onclick={onrandom} title={tr("Случайный браузер", "Random browser")} aria-label={tr("Случайный браузер", "Random browser")}><Icon name="shuffle" size="20px" /></button>
     <button class="ib" class:playing={prefs.sound} onclick={toggleSound} aria-pressed={prefs.sound} title={prefs.sound ? tr("Звук и музыка: включены", "Sound and music: on") : tr("Звук и музыка: выключены", "Sound and music: off")} aria-label={tr("Звук и музыка", "Sound and music")}><Icon name={prefs.sound ? "speaker-high" : "speaker-slash"} size="20px" /></button>
     <button class="ib lang" onclick={toggleLang} title={prefs.lang === "ru" ? "English" : "Русский"} aria-label={prefs.lang === "ru" ? "Switch to English" : "Переключить на русский"}>{prefs.lang === "ru" ? "EN" : "RU"}</button>
-    <button class="ib" onclick={cycleTheme} title={themeLabel} aria-label={themeLabel}><Icon name={themeIcon} size="20px" /></button>
+    <!-- The meme look has its own colours, so the theme only matters outside it. -->
+    {#if !prefs.cursed}<button class="ib" onclick={cycleTheme} title={themeLabel} aria-label={themeLabel}><Icon name={themeIcon} size="20px" /></button>{/if}
     <button class="ib curse" onclick={oncurse} aria-pressed={prefs.cursed} title={curseLabel} aria-label={curseLabel}><Icon name={prefs.cursed ? "sun" : "skull"} size="20px" /></button>
     <a class="ib" href={REPO} target="_blank" rel="noopener" title={source} aria-label={source}><Icon name="github-logo" size="20px" /></a>
   </div>

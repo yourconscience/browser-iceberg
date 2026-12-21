@@ -8,6 +8,7 @@
     [/^test\.ice/, "#c2410c", "check-square"],
     [/^penguin\.ice/, "#1e1ea8", "smiley"],
     [/^w3\.ice/, "#6b7280", "globe-simple"],
+    [/^market\.ice/, "#b45309", "storefront"],
     [/^search\.ice/, "#0e7490", "magnifying-glass"],
     [/^about:/, "#8a8a8a", "info"],
     [/^view-source:/, "#374151", "code"],

@@ -192,7 +192,7 @@
   }
   function top() { void glide(0); }
   function home() { play("click"); if (selected) onselect(null); top(); }
-  function curse() { play("chime"); if (selected) onselect(null); prefs.setTheme(prefs.cursed ? "auto" : "cursed"); void tick().then(() => scrollTo({ top: 0, behavior: "instant" })); }
+  function curse() { play("chime"); if (selected) onselect(null); prefs.setCursed(!prefs.cursed); void tick().then(() => scrollTo({ top: 0, behavior: "instant" })); }
 
 
   // ---------- relatives ----------

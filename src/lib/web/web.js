@@ -1,6 +1,7 @@
 // The tiny fictional web every simulated browser can visit. Pages are plain HTML; what a
 // browser can show is decided by its capabilities (caps) when the page is rendered.
 import { BROWSERS, ENGINES, LINEAGE, byId, nameOf, field, years, EVENTS, KINDS, EXTERNAL, descendants, engineOf } from "../catalog";
+import { market } from "./market.js";
 
 // v1 shapes: [[id, kind]]
 const parentsOf = (id) => LINEAGE[id] || [];
@@ -34,7 +35,10 @@ export function capsOf(b) {
 }
 
 // ---------- URLs ----------
-export const HOSTS = ["home.ice", "w3.ice", "penguin.ice", "search.ice", "news.ice", "wiki.ice", "test.ice"];
+export const HOSTS = ["home.ice", "w3.ice", "penguin.ice", "search.ice", "news.ice", "wiki.ice", "test.ice", "market.ice"];
+/** Sites a running skin serves by itself while it is open (Beaker's hyperdrives, Mighty's meeting room).
+ * @type {Record<string, (ctx: any, path: string, q: Record<string, string>) => ({ title: string, html: string, kind: string } | null)>} */
+export const LOCAL = {};
 
 export function normalize(input) {
   let s = String(input || "").trim();
@@ -92,6 +96,9 @@ function mojibake(s) {
 }
 
 // ---------- pages ----------
+/** Sites a skin serves itself while it runs (Flock's social web): host -> (ctx, path, q, url) => page or null. */
+export const skinHosts = {};
+
 export function load(url, ctx) {
   const { lang } = ctx;
   const L = (ru, en) => (lang === "ru" ? ru : en);
@@ -100,7 +107,10 @@ export function load(url, ctx) {
   if (url === "about:blank") return { title: "about:blank", html: "", kind: "page" };
   if (url.startsWith("about:")) return { title: "about:", html: about(ctx), kind: "page" };
   const { host, path, q } = parse(url);
-  const P = { "home.ice": home, "w3.ice": w3, "penguin.ice": penguin, "search.ice": search, "news.ice": news, "wiki.ice": wiki, "test.ice": test }[host];
+  if (host === "tv.ice") return tv(ctx, path, q) || error(ctx, host + path, "404");
+  if (host === "market.ice") return market(ctx, path, q, { esc, store }) || error(ctx, host + path, "404");
+  const P = { "home.ice": home, "w3.ice": w3, "penguin.ice": penguin, "search.ice": search, "news.ice": news, "wiki.ice": wiki, "test.ice": test }[host] ?? LOCAL[host];
+  if (!P && skinHosts[host]) return skinHosts[host](ctx, path, q, url) || error(ctx, host + path, "404");
   if (!P) return error(ctx, host, "dns");
   const r = P(ctx, path, q);
   return r || error(ctx, host + path, "404");
@@ -205,6 +215,7 @@ function search(c, path, q) {
     { url: "news.ice/", title: L("Ледовые ведомости", "The Ice Gazette"), text: "новости news история history годы years", snip: L("История браузеров по годам.", "Browser history by year.") },
     { url: "test.ice/", title: L("Тест рендеринга", "Rendering test"), text: "тест test css png blink marquee javascript emoji", snip: L("Что умеет ваш браузер.", "What your browser can do.") },
     { url: "penguin.ice/", title: L("Страничка Пингвина", "Penguin's Home Page"), text: "пингвин penguin гостевая guestbook geocities 1997", snip: L("Личная страница 1997 года.", "A 1997 personal page.") },
+    { url: "market.ice/", title: L("Ледяной рынок", "Floe Market"), text: "магазин shop market рынок корзина cart buy купить netscape", snip: L("Магазин с корзиной и оплатой.", "A shop with a cart and checkout.") },
     { url: "w3.ice/", title: "World Wide Web", text: "w3 www cern церн первый сайт first site hypertext гипертекст", snip: L("Памятная копия первого сайта.", "A memorial copy of the first website.") },
     ...searchIndex(lang),
   ];
@@ -394,3 +405,43 @@ function newtab(c) {
 }
 
 export function bumpBrave() { store.set("ice.brave", store.get("ice.brave", 0) + 3 + Math.floor(Math.random() * 9)); }
+
+// ---------- tv.ice: a video site of 2010 whose player needs the Flash plugin ----------
+// Browsers that cannot run Flash show the plugin box; Skyfire finds [data-swf] and converts the video.
+export const TV = [
+  { id: "calving", ru: "Айсберг откалывается от ледника", en: "An iceberg calves off a glacier", len: 42, by: ["Нерпа", "Ringed Seal"], views: 48210 },
+  { id: "penguin", ru: "Пингвин танцует под модем", en: "Penguin dances to a dial-up modem", len: 65, by: ["Пингвин", "Penguin"], views: 131877 },
+  { id: "race", ru: "Морж против улитки: гонка загрузок", en: "Walrus vs snail: a download race", len: 58, by: ["Морж", "Walrus"], views: 9120 },
+  { id: "aurora", ru: "Северное сияние над льдиной", en: "Northern lights over the floe", len: 90, by: ["Нарвал", "Narwhal"], views: 27654 },
+  { id: "w3", ru: "Как выглядела первая веб-страница", en: "What the first web page looked like", len: 75, by: ["Тюлень", "Seal"], views: 15302 },
+];
+export const tvLen = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+export function tvThumb(id) {
+  const w = 160, h = 120;
+  const S = {
+    calving: `<rect width="160" height="70" fill="#a9d6ee"/><rect y="70" width="160" height="50" fill="#1f6d9a"/><path d="M0 70V28l26-6 18 10 20-14 22 8v44z" fill="#f4fbff" stroke="#9cc8de"/><path d="M92 70l10-26 14 6-4 20z" fill="#dff2fb"/><path d="M96 82h20M88 92h34" stroke="#cfeaf8" stroke-width="2"/>`,
+    penguin: `<rect width="160" height="120" fill="#ffd34d"/><circle cx="80" cy="62" r="44" fill="#ff8a3d"/><ellipse cx="80" cy="74" rx="20" ry="26" fill="#151a24"/><ellipse cx="80" cy="79" rx="12" ry="18" fill="#fff"/><circle cx="80" cy="46" r="13" fill="#151a24"/><circle cx="75" cy="44" r="3" fill="#fff"/><circle cx="85" cy="44" r="3" fill="#fff"/><path d="M76 51h8l-4 5z" fill="#ff9f1a"/><path d="M58 70l-12-14M102 70l12-14" stroke="#151a24" stroke-width="6" stroke-linecap="round"/>`,
+    race: `<rect width="160" height="120" fill="#e9f1e3"/><rect x="14" y="88" width="132" height="10" rx="5" fill="#c9d6c0"/><rect x="14" y="88" width="94" height="10" rx="5" fill="#4fa34a"/><ellipse cx="54" cy="58" rx="30" ry="20" fill="#8a5a3c"/><path d="M40 70v10M50 72v10" stroke="#f2ead8" stroke-width="4"/><circle cx="118" cy="66" r="12" fill="#c58f3d"/><path d="M106 76h26" stroke="#7d6b4e" stroke-width="5" stroke-linecap="round"/>`,
+    aurora: `<rect width="160" height="120" fill="#06122a"/><path d="M0 60C30 20 60 70 90 30s50 10 70-10v40C130 70 100 40 70 70S20 50 0 90z" fill="#3ff2a0" opacity=".55"/><path d="M0 40C40 10 70 50 110 20s40 0 50-10v20C130 40 100 30 70 50S20 40 0 60z" fill="#8a7dff" opacity=".45"/><rect y="96" width="160" height="24" fill="#dfe9f5"/>`,
+    w3: `<rect width="160" height="120" fill="#fff"/><text x="12" y="28" font-family="Times New Roman, serif" font-size="16" font-weight="bold">World Wide Web</text><path d="M12 44h120M12 56h96M12 68h128M12 80h80M12 92h110" stroke="#0000ee" stroke-width="3"/>`,
+  };
+  return svg(w, h, S[id] || S.calving);
+}
+const PLUG = svg(40, 40, `<path d="M8 12h8a4 4 0 1 1 8 0h8v8a4 4 0 1 0 0 8v8H8v-8a4 4 0 1 1 0-8z" fill="#9aa3ad"/>`);
+function tv(c, path, q) {
+  const { L } = c;
+  const name = L("Льдина ТВ", "Floe TV");
+  const head = `<p class="tv-top"><a href="tv.ice/"><b>${name}</b></a> <span class="small">${L("видео со всех льдин", "videos from every floe")}</span></p>`;
+  const card = (v) => `<li class="tv-card"><a href="tv.ice/watch?v=${v.id}"><img src="${tvThumb(v.id)}" width="120" height="90" alt="[${esc(L(v.ru, v.en))}]"></a><div><a href="tv.ice/watch?v=${v.id}"><b>${esc(L(v.ru, v.en))}</b></a><br><span class="small">${tvLen(v.len)} &middot; ${esc(L(...v.by))} &middot; ${v.views.toLocaleString(L("ru-RU", "en-US"))} ${L("просмотров", "views")}</span></div></li>`;
+  if (path === "/" || path === "") {
+    return { title: name, html: `<div class="site tv">${head}<h1>${L("Популярное", "Most popular")}</h1><ul class="tv-list">${[...TV].sort((a, b) => b.views - a.views).map(card).join("")}</ul><p class="small">${L("Плеер сайта сделан на Flash.", "The site's player is built with Flash.")}</p></div>` };
+  }
+  if (path !== "/watch") return null;
+  const v = TV.find((x) => x.id === q.v);
+  if (!v) return null;
+  const more = TV.filter((x) => x !== v);
+  return { title: `${L(v.ru, v.en)}: ${name}`, html: `<div class="site tv">${head}<h1>${esc(L(v.ru, v.en))}</h1>
+<div class="tv-swf" data-swf="${v.id}" data-len="${v.len}"><img src="${tvThumb(v.id)}" width="320" height="240" alt=""><span class="tv-plug"><img src="${PLUG}" width="40" height="40" alt="[${L("плагин", "plug-in")}]"><span>${L("Для этого видео нужен Flash Player.", "You need Flash Player to watch this video.")}</span></span></div>
+<p class="small">${tvLen(v.len)} &middot; ${L("загрузил", "uploaded by")} ${esc(L(...v.by))} &middot; ${v.views.toLocaleString(L("ru-RU", "en-US"))} ${L("просмотров", "views")}</p>
+<h2>${L("Ещё видео", "More videos")}</h2><ul class="tv-list">${more.map(card).join("")}</ul></div>` };
+}

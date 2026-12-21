@@ -37,7 +37,8 @@
   let busy = false;
   let pushedRun = false;
 
-  $effect(() => { document.documentElement.dataset.theme = prefs.dark ? "dark" : "light"; });
+  // The meme look of the iceberg is drawn on the dark theme; browsers inside keep the visitor's theme.
+  $effect(() => { document.documentElement.dataset.theme = prefs.dark || (prefs.cursed && route.view === "berg") ? "dark" : "light"; });
   // The cursed look is for the iceberg and its card only: a running browser keeps its own fonts.
   $effect(() => { if (prefs.cursed && route.view === "berg") document.documentElement.dataset.look = "cursed"; else delete document.documentElement.dataset.look; });
   $effect(() => { document.documentElement.lang = prefs.lang; });
