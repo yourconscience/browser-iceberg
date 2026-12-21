@@ -6,7 +6,7 @@
   import type { Component } from "svelte";
   import type { Browser } from "$lib/catalog";
   import { Sim } from "$lib/sim.svelte";
-  import { prefs } from "$lib/prefs.svelte";
+  import { prefs, tr } from "$lib/prefs.svelte";
   import { play, stopAll, type SoundName } from "$lib/audio";
   import { loadSkin, loadDesk } from "./registry";
   import Screen from "./Screen.svelte";
@@ -25,6 +25,7 @@
   let Skin = $state<Component<any> | null>(null);
   let Desk = $state<Component<any> | null>(null);
   let fallback = $state(false);
+  let failed = $state(false);
 
   const BOOT: Partial<Record<string, SoundName>> = { nextstep: "boot-next", win95: "boot-win", winxp: "boot-win", win7: "boot-win", x11: "boot-linux", kde3: "boot-linux", terminal: "beep" };
 
@@ -35,6 +36,14 @@
       Skin = s.c; fallback = s.fallback; Desk = d;
       const snd = BOOT[b.sim.desk];
       if (snd) play(snd);
+    }, () => {
+      // A page opened before a deploy asks for file names that may be gone, and a phone can
+      // drop a request. One reload fetches the current files; after that, say so and offer it.
+      const key = "reloaded:" + b.id;
+      let again = false;
+      try { again = !sessionStorage.getItem(key); sessionStorage.setItem(key, "1"); } catch { /* private mode */ }
+      if (again) location.reload();
+      else if (alive) failed = true;
     });
     return () => { alive = false; };
   });
@@ -70,7 +79,7 @@
           <Skin {sim} {b} {compact} />
         </Desk>
       {:else}
-        <div class="boot" aria-live="polite"><span></span></div>
+        <div class="boot" aria-live="polite">{#if failed}<button onclick={() => location.reload()}>{tr("Не загрузилось. Обновить", "It did not load. Reload")}</button>{:else}<span></span>{/if}</div>
       {/if}
     {/snippet}
   </Screen>
@@ -85,4 +94,5 @@
   .boot { position: absolute; inset: 0; display: grid; place-items: center; }
   .boot span { width: 28px; height: 28px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .15); border-top-color: #ff7a45; animation: spin .8s linear infinite; }
   @keyframes spin { to { transform: rotate(1turn); } }
+  .boot button { min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: #ff7a45; color: #1a0d05; font: 600 15px/1 var(--font-b); cursor: pointer; }
 </style>
