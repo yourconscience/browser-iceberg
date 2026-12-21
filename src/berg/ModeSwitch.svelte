@@ -32,7 +32,7 @@
       backdrop-filter: blur(14px) saturate(1.3); }
     button { padding: 0 14px; gap: 7px; }
   }
-  /* Deeper and the source link stand on both sides: the words stay, the pictures go. */
+  /* The meme look and the source link stand on both sides: the words stay, the pictures go. */
   @media (max-width: 520px) { button { padding: 0 9px; } button :global(.mi) { display: none; } }
   @media (max-width: 400px) { button { padding: 0 8px; font-size: 12.5px; } }
   @media (max-width: 340px) { button { padding: 0 6px; font-size: 11.5px; } }

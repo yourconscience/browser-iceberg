@@ -131,10 +131,8 @@
   // ---------- depth ----------
   let tierNow = $state(0);
   let depthNow = $state(0);
-  let atEnd = $state(false);
   function gauge() {
     if (marks.length < 2) return;
-    atEnd = scrollY >= maxY() - 8;
     const y = scrollY + innerHeight * 0.5;
     let i = 0;
     while (i < tiers.length - 1 && marks[i + 1].top <= y) i++;
@@ -195,13 +193,7 @@
   function top() { void glide(0); }
   function home() { play("click"); if (selected) onselect(null); top(); }
   function curse() { play("chime"); if (selected) onselect(null); prefs.setTheme(prefs.cursed ? "auto" : "cursed"); void tick().then(() => scrollTo({ top: 0, behavior: "instant" })); }
-  /** One tier deeper from where the screen stands; from the seabed, back up to the surface. */
-  function deeper() {
-    play("click");
-    if (atEnd) { top(); return; }
-    const y = scrollY + HDR() + 2, next = marks.find((m, i) => i > 0 && m.top > y);
-    void glide((next ? next.top : maxY()) - HDR() + 1, 900);
-  }
+
 
   // ---------- relatives ----------
   let hoverId = $state<string | null>(null);
@@ -295,7 +287,7 @@
 <svelte:window onscroll={gauge} onwheel={stop} ontouchstart={stop} onpointermove={watch} {onkeydown} />
 
 <div class="page" class:paused inert={paused}>
-  <Header depth={metres(depthNow)} tier={tiers[tierNow][L].n} onsearch={() => (searchOpen = true)} onrandom={random} onhome={home} {onmode} ondeeper={deeper} deepest={atEnd} />
+  <Header depth={metres(depthNow)} tier={tiers[tierNow][L].n} onsearch={() => (searchOpen = true)} onrandom={random} onhome={home} {onmode} oncurse={curse} />
 
   <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
   <main class="ocean" bind:this={root} class:hl={!!hoverId && rel.size > 0 && !swim} class:open={!!selected} class:cursed={!!look} onclick={onbg}>
