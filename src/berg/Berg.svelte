@@ -37,6 +37,12 @@
   const lead = $derived(prefs.mode === "mobile"
     ? tr(`${browsersCount(total)} для телефонов от 1996 года до наших дней. Ныряйте глубже, читайте истории и запускайте любой прямо здесь.`, `${total} phone browsers from 1996 to today. Dive deeper, read their stories and launch any of them right here.`)
     : tr(`${browsersCount(total)} от 1990 года до наших дней. Ныряйте глубже, читайте истории и запускайте любой прямо здесь.`, `${total} browsers from 1990 to today. Dive deeper, read their stories and launch any of them right here.`));
+  // The other iceberg, named on the first screen: on phones its switch sits at the bottom and
+  // looks like an app's tab bar, so people who came for Netscape did not find it.
+  const FAMOUS: Record<Mode, string[]> = { desktop: ["netscape", "ie", "arc"], mobile: ["safari-ios", "blackberry", "operamini"] };
+  const other = $derived<Mode>(prefs.mode === "mobile" ? "desktop" : "mobile");
+  const otherCount = $derived(browsersOf(other).length);
+  const famous = $derived(FAMOUS[other].filter((id) => byId[id]?.form === other).map((id) => nameOf(byId[id], L)).join(", "));
   // ---------- the cursed look: the same tiers as a meme chart ----------
   const look = $derived(prefs.cursed ? CURSED[prefs.mode] : null);
   const rnd = (n: number) => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
@@ -305,6 +311,11 @@
                 {#if look}<a class="cta two" href="/cursed/{prefs.mode}-{L}.jpg" download="browser-iceberg.jpg"><Icon name="arrow-down" size="20px" /><span>{tr("Картинка", "Image")}</span></a>{/if}
                 <a class="cta two gh" href={REPO} target="_blank" rel="noopener" title={tr("Исходный код на GitHub", "Source code on GitHub")} aria-label={tr("Исходный код на GitHub", "Source code on GitHub")}><Icon name="github-logo" size="22px" /></a>
               </div>
+              <button class="other" onclick={() => onmode(other)}>
+                <Icon name={other === "desktop" ? "desktop" : "device-mobile"} size="26px" />
+                <span><b>{other === "desktop" ? tr(`Ещё ${browsersCount(otherCount)} для компьютеров`, `${otherCount} more for computers`) : tr(`Ещё ${browsersCount(otherCount)} для телефонов`, `${otherCount} more for phones`)}</b><small>{famous} {tr("и другие", "and more")}</small></span>
+                <Icon name="arrow-right" size="20px" />
+              </button>
               <p class="hint">{tr("Наведите на браузер, чтобы увидеть родню", "Hover a browser to see its relatives")}</p>
             </div>
           {:else}
@@ -454,6 +465,15 @@
   .gh { display: none; width: 50px; padding: 0; text-decoration: none; }
   @media (max-width: 820px) { .gh { display: inline-flex; } }
   .hint { margin: 18px 0 0; font-size: 13px; color: var(--muted); }
+  /* Where the iceberg switch is small or far away: under 1041px, and on touch screens. */
+  .other { display: none; align-items: center; gap: 14px; width: 100%; max-width: 440px; min-height: 64px; margin-top: 16px; padding: 10px 16px; border: 1px solid var(--line-soft); border-radius: 18px;
+    background: color-mix(in srgb, var(--panel) 72%, transparent); color: var(--ink); text-align: left; font: inherit; cursor: pointer; backdrop-filter: blur(8px); }
+  .other span { flex: 1; display: grid; gap: 3px; min-width: 0; }
+  .other b { font: 650 15px/1.25 var(--font-b); }
+  .other small { font-size: 13px; line-height: 1.3; color: var(--muted); }
+  .other:active { transform: scale(.98); }
+  .other:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  @media (max-width: 1040px), (hover: none) { .other { display: flex; } }
   @media (hover: none) { .hint { display: none; } }
   .tag { display: flex; gap: 10px; align-items: baseline; width: fit-content; margin: 0 auto 8px; padding: 6px 14px; border-radius: 999px; font-size: 14px; background: var(--chip-bg); color: var(--chip-sub); box-shadow: inset 0 0 0 1px var(--chip-line); }
   .tag b { font: 600 14px/1.4 var(--font-m); color: var(--ink); }
