@@ -19,8 +19,10 @@
     class?: string;
     /** WorldWideWeb and Amaya: the page is editable and links open on double click. */
     editable?: boolean;
+    /** Erwise: the skin itself decides what a click and a double click on a link do. */
+    onlink?: (a: HTMLAnchorElement, double: boolean) => void;
   }
-  let { sim, ua = "modern", class: cls = "", editable = false }: Props = $props();
+  let { sim, ua = "modern", class: cls = "", editable = false, onlink }: Props = $props();
 
   let scroller: HTMLDivElement;
   let root: HTMLDivElement;
@@ -117,6 +119,7 @@
   function onclick(e: MouseEvent) {
     const a = (e.target as Element).closest("a[href]") as HTMLAnchorElement | null;
     if (!a || !root.contains(a)) return;
+    if (onlink) { e.preventDefault(); return onlink(a, false); }
     const href = a.getAttribute("href")!;
     if (/^https?:/.test(href) && !LIVE) { a.target = "_blank"; a.rel = "noopener"; return; }
     e.preventDefault();
@@ -125,7 +128,8 @@
     follow(href);
   }
   function ondblclick(e: MouseEvent) {
-    const a = (e.target as Element).closest("a[href]");
+    const a = (e.target as Element).closest("a[href]") as HTMLAnchorElement | null;
+    if (a && onlink && root.contains(a)) { e.preventDefault(); return onlink(a, true); }
     if (a && editable && root.contains(a)) { e.preventDefault(); follow(a.getAttribute("href")!); }
   }
   function onsubmit(e: SubmitEvent) {

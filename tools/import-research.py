@@ -23,7 +23,7 @@ SKIN = {
     "flow": ("Flow", "linux", "Fw", "s"), "seamonkey": ("SeaMonkey", "win11", "Sm", "c"),
     # Arc's heirs share its skin (src/sim/skins/ai/arc/kin.ts says how each one differs).
     "ardia": ("Arc", "macos", "Ar", "s"), "cra": ("Arc", "macos", "C", "s"), "crest": ("Arc", "macos", "Cr", "s"),
-    "nook": ("Arc", "macos", "N", "s"), "ora": ("Arc", "macos", "O", "c"), "zephium": ("Arc", "macos", "Z", "s"),
+    "nook": ("Arc", "macos", "N", "s"), "ora": ("Arc", "macos", "O", "c"),
     # Browsers for agents: each agent task runs in its own set of tabs (src/sim/skins/ai/crew/).
     "aside": ("Aside", "macos", "As", "c"), "egolite": ("EgoLite", "macos", "eg", "s"), "browseros": ("BrowserOS", "macos", "OS", "s"),
     # Chromium relatives with their own skins in chromium/ (parts in chromium/thorium, mighty, beaker).
@@ -32,11 +32,13 @@ SKIN = {
     # Added on 2026-12-22: three more of Arc's heirs on the shared skin (Bark replaced Radian), Strawberry with its companions.
     "dew": ("Arc", "macos", "De", "s"), "yab": ("Arc", "macos", "Ya", "c"), "bark": ("Arc", "macos", "Ba", "s"),
     "strawberry": ("Strawberry", "macos", "St", "s"),
+    # The first graphical browser for X, on a workstation of 1992 under mwm. It took Zephium's place on 2026-12-22.
+    "erwise": ("Erwise", "mwm", "Er", "s"),
     # Classics of the 2000s, each on the desktop of its year.
     "camino": ("Camino", "aqua", "Ca", "c"), "icab": ("ICab", "aqua", "iC", "s"), "flock": ("Flock", "winxp", "Fk", "c"),
 }
 # Monogram colours where the palette's accent is not the icon's colour: background, letters.
-MARK = {"ora": ("linear-gradient(160deg, #3a3a3c, #0c0c0d)", "#fff"), "zephium": ("linear-gradient(160deg, #4a4b4f, #1b1c1f)", "#fff"),
+MARK = {"ora": ("linear-gradient(160deg, #3a3a3c, #0c0c0d)", "#fff"),
         "nook": ("#f2f1ea", "#17442f"), "cra": ("linear-gradient(135deg, #f2e3c4, #e8d3aa)", "#3b5bea"),
         "ardia": ("linear-gradient(170deg, #a9c6e2, #24566f)", "#fff"), "crest": ("linear-gradient(160deg, #2b4a6b, #101b2e)", "#fff"),
         "seamonkey": ("linear-gradient(160deg, #5f9bff, #15239c)", "#fff"), "egolite": ("#24479b", "#fff"),
@@ -47,12 +49,12 @@ MARK = {"ora": ("linear-gradient(160deg, #3a3a3c, #0c0c0d)", "#fff"), "zephium":
         "flock": ("linear-gradient(160deg, #7db8ff, #2f6fd0 70%)", "#fff"),
         "dew": ("linear-gradient(170deg, #f6c06a, #e98a6b 55%, #8fb3d9)", "#fff"), "yab": ("linear-gradient(160deg, #8fd3ff, #2a7ae2)", "#fff"),
         "bark": ("linear-gradient(160deg, #4a3428, #231a15)", "#f3ece6"), "strawberry": ("#fff4ef", "#e8513a")}
-SCREEN = {"supermium": [1366, 768], "camino": [1280, 800], "icab": [1280, 800], "flock": [1280, 800]}
+SCREEN = {"erwise": [1152, 900], "supermium": [1366, 768], "camino": [1280, 800], "icab": [1280, 800], "flock": [1280, 800]}
 ENGINE = {"own": "flow"}
 # Engine history beyond the first engine, where it matters for the map.
 ENGINES = {"epiphany": [["gecko", 2002], ["webkit", 2009]], "flock": [["gecko", 2005], ["blink", 2010]], "icab": [["icab", 1999], ["webkit", 2008]]}
 # Browsers set in their own past (research simYear, simVer): capability preset and page latency of that year.
-ERA = {"camino": ("y2006", 320), "icab": ("y2006", 360), "flock": ("y2008", 280)}
+ERA = {"erwise": ("y1992", 700), "camino": ("y2006", 320), "icab": ("y2006", 360), "flock": ("y2008", 280)}
 
 def fg(hexcol):
     h = hexcol.lstrip("#")

@@ -1,5 +1,5 @@
 <!--
-  The chat about the page in Nook and Zephium. No model behind it: answers are put together from the
+  The chat about the page in Nook, Dew and Yab. No model behind it: answers are put together from the
   open page and the .ice index, and every sentence leads to its source.
 -->
 <script lang="ts">

@@ -70,11 +70,16 @@ Browsers from two browser tier lists posted on X that day that the iceberg did n
 
 ## Swapped on 2026-12-22
 
-Bark took Radian's place, so the count stays at 100. Both wrap Chromium in an interface written for the Mac, but Radian is a closed beta with no measured users, while Bark has open code (MIT), switches a tab between Chromium and WebKit, and lets agents work in tabs of their own.
+Two swaps, so the count stays at 100.
+
+Bark took Radian's place. Both wrap Chromium in an interface written for the Mac, but Radian is a closed beta with no measured users, while Bark has open code (MIT), switches a tab between Chromium and WebKit, and lets agents work in tabs of their own.
 
 | id | Name | Line | Born | Status | Bracket | Evidence |
 |---|---|---|---|---|---|---|
 | bark | Bark | Blink, WebKit per tab | 2026-12-07 | alive | 1 | Users unmeasured. GitHub: 186 stars on 2026-12-22; the code opened on 9 December 2026. ([source](https://github.com/Makisuo/bark)) |
+| erwise | Erwise | libwww | 1992-04-15 | dead | 1 | Users unmeasured; an alpha with no support. ([source](https://www.w3.org/History/19921103-hypertext/hypertext/WWW/Erwise/Status.html)) |
+
+Erwise took Zephium's place: a visitor asked for it on Reddit, it is the first graphical browser for X, and Zephium was one of nine heirs of Arc on the same skin. Its labels and dialogs come from the source code at [FUNET](http://ftp.funet.fi/pub/networking/services/www/erwisE/), its behaviour from [Berners-Lee's review](https://www.w3.org/History/19921103-hypertext/hypertext/Erwise/Review.html). Wikipedia gives April 1994 for the last version 0.1; the source was announced on www-talk in July 1992, so the card names no last year.
 
 ## Rejected or deferred
 
@@ -84,6 +89,7 @@ Bark took Radian's place, so the count stays at 100. Both wrap Chromium in an in
 | Huawei Browser | Not on Google Play, no public user numbers found. |
 | Opera Air | Opera does not report its users separately ([20-F](https://www.sec.gov/Archives/edgar/data/1737450/000173745026000005/opra-20251231.htm)); less distinct than GX and Neon. |
 | Thorium (added 2026-12-21) | 7.7k stars ([GitHub](https://github.com/Alex313031/thorium)); performance-tuned Chromium, close to Supermium and ungoogled-chromium, which are more distinct. |
+| Zephium (swapped out 2026-12-22) | 1,411 stars on 2026-12-19 ([GitHub](https://github.com/zephium-browser/Zephium)); a WebKit and WebView2 shell with a canvas for agents, the ninth heir of Arc on the shared skin. |
 | Radian (swapped out 2026-12-22) | Closed public beta for 1,000 people from 4 December 2026, users unmeasured ([radian.to](https://radian.to/)); Bark tells the same story of a Mac interface around Chromium with open code and agents. |
 | Min | 9.3k stars ([GitHub](https://github.com/minbrowser/min)); Electron shell, low measured use. Next in line if a 26th slot opens. |
 | Mercury | 1.5k stars ([GitHub](https://github.com/Alex313031/Mercury)); low measured use, overlaps LibreWolf and Waterfox. |

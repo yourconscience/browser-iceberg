@@ -14,8 +14,6 @@ export interface Kin {
   /** Address in the middle of the bar. */
   mid?: boolean;
   favCols: number;
-  /** Favorites as a row of small icons at the bottom instead of tiles. */
-  favDock?: boolean;
   /** The order of buttons in the sidebar's head. */
   head: "arc" | "left" | "bare";
   /** The sidebar's foot: Arc's, or Crest's with the sidebar button on the left and the archive on the right. */
@@ -35,7 +33,6 @@ export interface Kin {
   engines?: boolean;
   /** A chat about the page: its name. */
   ask?: string;
-  work?: boolean;
   /** Agents connected from outside work in tabs of their own (Bark). */
   agents?: boolean;
   /** What a space is called: "пространство" or "профиль". */
@@ -156,14 +153,6 @@ const KIN: Record<string, Kin> = {
     spaces: [
       { id: "s1", name: ["Работа", "Work"], icon: "briefcase", h1: 232, h2: 218, s: .55, bg: ["linear-gradient(180deg, #d9ddfb, #e4e6fb 60%, #eceefb)", "linear-gradient(180deg, #1f2233, #1b1d2a 60%, #181a24)"] },
       { id: "s2", name: ["Личное", "Personal"], icon: "house-simple", h1: 18, h2: 344, s: .7 },
-    ],
-  },
-  zephium: {
-    ...ARC, name: "Zephium", head: "left", favDock: true, newTabLast: true, little: null, boosts: false, folders: false, timer: false, blocker: true, ask: "Zephium", work: true, pins: pins("zephium", "Zephium", false),
-    field: ["Введите адрес", "Enter an address"], empty: { p: ["", ""] },
-    spaces: [
-      { id: "s1", name: ["Дом", "Home"], icon: "cloud", h1: 208, h2: 206, s: 1, bg: ["linear-gradient(180deg, #8ec3f3, #b9d9f5 32%, #e3eefa 62%, #f6f8fb)", "linear-gradient(180deg, #16294a, #1b2f4c 40%, #232e40 70%, #1c2230)"] },
-      { id: "s2", name: ["Учёба", "Study"], icon: "graduation-cap", h1: 262, h2: 312, s: .7 },
     ],
   },
 };

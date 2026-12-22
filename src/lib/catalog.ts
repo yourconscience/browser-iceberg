@@ -13,7 +13,7 @@ export type EngineId =
   | "khtml" | "webkit" | "blink" | "netsurf" | "libweb" | "servo" | "flow" | "icab"
   | "wap" | "netfront" | "own-mobile";
 export type Desk =
-  | "nextstep" | "x11" | "win95" | "winxp" | "win7" | "win11" | "kde3" | "riscos" | "terminal"
+  | "nextstep" | "x11" | "mwm" | "win95" | "winxp" | "win7" | "win11" | "kde3" | "riscos" | "terminal"
   | "macos" | "linux" | "android" | "j2me" | "aqua"
   | "ios" | "ios7" | "iphone1" | "androidg1" | "symbian" | "blackberry" | "pocketpc" | "wapphone" | "featurephone" | "winphone" | "kaios";
 /** The two versions of the site: each has its own iceberg. */

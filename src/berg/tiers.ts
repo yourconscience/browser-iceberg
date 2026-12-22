@@ -13,7 +13,7 @@ const DESKTOP: Tier[] = [
   { depth: -60, ids: ["comet", "atlas", "ladybird", "operaneon", "aside", "orion", "strawberry", "amigo", "atom", "qqbrowser", "se360", "coccoc", "whale"],
     ru: { n: "Под водой", d: "Для тех, кто выбирает браузер сам, и для тех, кому его подсунули. Здесь же ИИ-браузеры и местные гиганты." },
     en: { n: "Below the waterline", d: "For people who pick their own browser, and for people who got one by accident. AI browsers and local giants live here too." } },
-  { depth: -100, ids: ["zen", "dia", "ardia", "yab", "dew", "bark", "ora", "nook", "crest", "zephium", "cra"],
+  { depth: -100, ids: ["zen", "dia", "ardia", "yab", "dew", "bark", "ora", "nook", "crest", "cra"],
     ru: { n: "Наследники Arc", d: "Последний день Arc: 22 декабря 2026 года. Код закрыт, форкнуть нечего, поэтому его собирают заново." },
     en: { n: "Arc's heirs", d: "Arc's last day is 22 December 2026. Its code is closed and cannot be forked, so people are building it again." } },
   { depth: -200, ids: ["presto", "palemoon", "seamonkey", "flock", "camino", "librewolf", "waterfox", "helium", "egolite", "browseros", "ungoogled", "thorium", "floorp", "sigmaos", "mullvad", "konqueror", "qutebrowser", "epiphany", "supermium", "basilisk", "beaker", "mighty", "servo", "netsurf", "icab", "flow"],
@@ -22,9 +22,9 @@ const DESKTOP: Tier[] = [
   { depth: -1000, ids: ["mosaic", "lynx", "links"],
     ru: { n: "Бездна", d: "Девяностые: первый веб с картинками и браузеры, которым хватает терминала." },
     en: { n: "The abyss", d: "The nineties: the first web with pictures, and browsers that are happy in a terminal." } },
-  { depth: -3800, ids: ["www", "linemode"],
-    ru: { n: "Дно", d: "С этого всё началось: 1990 и 1991 годы. Глубина как у «Титаника»." },
-    en: { n: "The seabed", d: "Where it all began: 1990 and 1991. As deep as the Titanic lies." } },
+  { depth: -3800, ids: ["www", "linemode", "erwise"],
+    ru: { n: "Дно", d: "С этого всё началось: с 1990 по 1992 год. Глубина как у «Титаника»." },
+    en: { n: "The seabed", d: "Where it all began: 1990 to 1992. As deep as the Titanic lies." } },
 ];
 
 const MOBILE: Tier[] = [

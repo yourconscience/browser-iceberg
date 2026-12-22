@@ -2088,75 +2088,75 @@
   ]
  },
  {
-  "id": "zephium",
-  "name": "Zephium",
-  "born": "2026-10-04",
+  "id": "erwise",
+  "name": "Erwise",
+  "born": "1992-04-15",
   "died": null,
-  "status": "alive",
-  "engine": "webkit",
-  "engineName": "WebKit (Mac), WebView2 (Windows)",
+  "status": "dead",
+  "engine": "text",
+  "engineName": "libwww",
   "parents": [
    {
-    "id": "arc",
-    "kind": "idea"
-   },
-   {
-    "id": "safari",
-    "kind": "engine"
-   },
-   {
-    "id": "brave",
+    "id": "www",
     "kind": "code"
    }
   ],
-  "maker": "Crynta and contributors",
-  "makerRu": "Crynta и участники проекта",
-  "os": "macOS, Windows",
-  "osRu": "macOS, Windows",
-  "url": "https://zephium.app/",
+  "maker": "Kim Nyberg, Teemu Rantanen, Kati Suominen, Kari Sydänmaanlakka (Helsinki University of Technology)",
+  "makerRu": "Ким Нюберг, Теему Рантанен, Кати Суоминен, Кари Сюдянмаанлакка (Хельсинкский технологический университет)",
+  "os": "Unix (X Window System, Motif)",
+  "osRu": "Unix (X Window System, Motif)",
+  "url": "https://www.w3.org/History/19921103-hypertext/hypertext/WWW/Erwise/Status.html",
+  "simYear": 1992,
+  "simVer": "Erwise 0.1 Alpha",
   "bracket": 1,
-  "evidence": "Users unmeasured. GitHub: 1,411 stars and about 132,000 release downloads on 2026-12-19 (includes updates).",
-  "evidenceSource": "https://github.com/zephium-browser/Zephium",
+  "evidence": "Users unmeasured. An alpha from April 1992 with no support after the source code was released.",
+  "evidenceSource": "https://www.w3.org/History/19921103-hypertext/hypertext/WWW/Erwise/Status.html",
   "ru": {
-   "h": "Небо вместо новой вкладки и холст, где работают агенты.",
+   "h": "Первый графический браузер для X Window. Дипломная работа четырёх финнов.",
    "s": [
-    "Формула от авторов: экономность Safari, защита Brave, дизайн Arc. Zephium написан на Rust и берёт движок у самой системы: WebKit на Mac и WebView2 на Windows. Поэтому он весит около 30 МБ. Первая бета вышла 4 октября 2026 года.",
-    "Переключатель наверху ведёт из обычного браузера в Work, бесконечный холст. Там описываешь задачу словами, а помощники читают сайты у тебя на глазах и выкладывают ответ, таблицы и планы."
+    "Весной 1992 года четверо студентов из Хельсинки сделали браузер дипломной работой: тему подсказал Роберт Кайо из ЦЕРНа, когда был у них в гостях. Код начали писать около 1 марта, а 15 апреля альфа-версия уже лежала на сервере ЦЕРНа. До Mosaic оставалось больше полугода.",
+    "Тим Бернерс-Ли написал в обзоре, что Erwise «выглядит очень элегантно». Он приезжал в Финляндию уговаривать авторов продолжать, но денег на это не было. Студенты закончили учёбу, и проект остановился."
    ],
    "f": [
-    "Рекламу блокирует тот же открытый модуль, что и в Brave: adblock-rust.",
-    "Новая вкладка показывает небо, время и сколько трекеров не пустили.",
-    "Ключи от моделей можно принести свои или запустить модель прямо на компьютере."
+    "Каждая ссылка открывалась в новом окне, причём двойным щелчком.",
+    "Когда кончалась память, программа советовала: No swap, buy a computer.",
+    "В ЦЕРНе о проекте записали: «чрезвычайно задокументирован заранее (на финском)»."
    ]
   },
   "en": {
-   "h": "A sky for a new tab, and a canvas where agents work.",
+   "h": "The first graphical browser for the X Window System. A master's project by four Finns.",
    "s": [
-    "The authors' formula is “Safari's efficiency. Brave's protection. Arc's design.” Zephium is written in Rust and borrows its engine from the system: WebKit on the Mac and WebView2 on Windows, so it weighs about 30 MB. The first beta came out on 4 October 2026.",
-    "A switch at the top leads from the ordinary browser to Work, an endless canvas. You describe a task in words, and helpers read sites in plain sight and lay out the answer, tables and plans."
+    "In the spring of 1992 four students in Helsinki made a browser their master's project. Robert Cailliau of CERN had suggested it on a visit. They started coding around 1 March, and on 15 April the alpha was on CERN's server, more than half a year before Mosaic.",
+    "In his review Tim Berners-Lee wrote that Erwise “looks very smart”. He travelled to Finland to talk the authors into carrying on, but there was no money for it. The students graduated, and the project stopped."
    ],
    "f": [
-    "Ads are blocked by the same open module as in Brave: adblock-rust.",
-    "A new tab shows the sky, the time and how many trackers were kept out.",
-    "You can bring your own model keys or run a model on your computer."
+    "Every link opened in a window of its own, and it took a double click.",
+    "When memory ran out, the program advised: “No swap, buy a computer”.",
+    "CERN's status page called the project “extremely pre-documented (in Finnish)”."
    ]
   },
   "sources": [
-   "https://zephium.app/",
-   "https://github.com/zephium-browser/Zephium",
-   "https://github.com/zephium-browser/Zephium/releases"
+   "https://www.w3.org/History/19921103-hypertext/hypertext/WWW/Erwise/Status.html",
+   "https://www.w3.org/History/19921103-hypertext/hypertext/Erwise/Review.html",
+   "http://ftp.funet.fi/pub/networking/services/www/erwisE/",
+   "https://en.wikipedia.org/wiki/Erwise"
   ],
   "sim": {
-   "skin": "Arc",
-   "desk": "macos",
-   "ver": "Zephium",
-   "year": 2026,
-   "caps": "modern"
+   "skin": "Erwise",
+   "desk": "mwm",
+   "ver": "Erwise 0.1 Alpha",
+   "year": 1992,
+   "caps": "y1992",
+   "lat": 700,
+   "screen": [
+    1152,
+    900
+   ]
   },
   "mk": [
-   "linear-gradient(160deg, #4a4b4f, #1b1c1f)",
-   "#fff",
-   "Z",
+   "#769cff",
+   "#101114",
+   "Er",
    "s"
   ]
  },

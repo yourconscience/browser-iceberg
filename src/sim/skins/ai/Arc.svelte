@@ -1,6 +1,6 @@
 <!--
   Arc (The Browser Company), macOS, 2026, and the browsers that carry it on: Ardia, Bark, Cra, Crest,
-  Dew, Nook, Ora, Yab, Zephium. What each of them does differently is in arc/kin.ts. The sidebar is the browser: Favorites shared by every
+  Dew, Nook, Ora, Yab. What each of them does differently is in arc/kin.ts. The sidebar is the browser: Favorites shared by every
   space, then the space's Pinned tabs, then Today tabs that archive themselves after a set time.
   Spaces have their own colours and are switched by swiping. Cmd+T opens the command bar; Split
   View, Peek, Little Arc, Boosts and the Library all work on the simulated web.
@@ -27,8 +27,6 @@
   import { trackersFor } from "$sim/skins/webkit/wk.svelte";
   import { kinOf, type Pair } from "./arc/kin";
   import KinAsk from "./arc/KinAsk.svelte";
-  import ZephHome from "./arc/ZephHome.svelte";
-  import ZephWork from "./arc/ZephWork.svelte";
   import BarkAgents from "./arc/BarkAgents.svelte";
   import { seedTab } from "$sim/skins/ios/parts/phone.svelte";
 
@@ -47,7 +45,7 @@
   const sv = k.splitName ?? "Split View";
   const tt = (p: Pair) => t(p[0], p[1]);
   // svelte-ignore state_referenced_locally
-  sim.start = k.work ? "newtab" : "home.ice/";
+  sim.start = "home.ice/";
   // svelte-ignore state_referenced_locally
   sim.homeUrl = "home.ice/";
 
@@ -140,7 +138,7 @@
   const pathLabel = $derived(display(sim.url, true).replace(/^[^/?]+/, "").replace(/^\/$/, ""));
   const isSite = $derived(!!sim.url && sim.url !== "newtab" && !sim.url.startsWith("about:"));
 
-  // ---------- the blocker (Ardia, Zephium) and the engine of a site (Crest) ----------
+  // ---------- the blocker (Ardia, Bark, Dew, Yab) and the engine of a site (Crest) ----------
   const blocking = $derived(!unblocked.includes(host));
   const hits = $derived(k.blocker && isSite && blocking ? trackersFor(sim.url) : []);
   let counted = "";
@@ -301,7 +299,6 @@
   let reveal = $state(false);
   let dir = $state(1);
   let asking = $state(false);
-  let working = $state(false);
   // Bark: agents work in tabs of their own, opened in the background; the sidebar shows them apart.
   let agentsOpen = $state(false);
   const agentsWere = () => sim.getState("agents.on", false);
@@ -386,7 +383,6 @@
     ...(k.split ? [{ id: "split", label: t(`Новый ${sv}`, `New ${sv}`), icon: "columns", keys: "⌃⇧=", run: newSplit }] : []),
     ...(k.little ? [{ id: "little", label: t(`Новое окно ${k.little}`, `New ${k.little}`), icon: "app-window", keys: "⌥⌘N", run: () => (little = "") }] : []),
     ...(k.ask ? [{ id: "ask", label: t(`Спросить ${k.ask} о странице`, `Ask ${k.ask} about this page`), icon: "sparkle", keys: "⌘E", run: () => (asking = true) }] : []),
-    ...(k.work ? [{ id: "work", label: t("Открыть Work", "Open Work"), icon: "briefcase", run: () => (working = true) }] : []),
     ...(k.agents ? [{ id: "agents", label: agentsOn ? t("Агенты", "Agents") : t("Включить управление агентами", "Turn On Agent Control"), icon: "robot", run: () => (agentsOpen = true) }] : []),
     ...(k.barMoves ? [{ id: "bar", label: bar === "top" ? t("Адрес в боковую панель", "Move Address Bar to Sidebar") : t("Адрес над страницей", "Move Address Bar over the Page"), icon: "layout", run: () => (bar = bar === "top" ? "side" : "top") }] : []),
     ...(isSite ? [
@@ -585,7 +581,6 @@
       if (lib) { lib = false; return true; }
       if (guard) { guard = false; return true; }
       if (asking) { asking = false; return true; }
-      if (working) { working = false; return true; }
       if (finding) { finding = false; sim.find = null; return true; }
       if (drawer) { drawer = false; return true; }
       return false;
@@ -678,12 +673,6 @@
         {@render navBtns()}
       {:else if compact}{@render sideBtn()}{/if}
     </div>
-    {#if k.work}
-      <div class="modes" role="radiogroup" aria-label={t("Режим", "Mode")}>
-        <button role="radio" aria-checked={!working} class:on={!working} onclick={() => (working = false)}><Icon name="globe-simple" />Browse</button>
-        <button role="radio" aria-checked={working} class:on={working} onclick={() => { working = true; drawer = false; }}><Icon name="briefcase" />Work</button>
-      </div>
-    {/if}
     {#if bar === "side"}
       <div class="url" class:busy={sim.tab?.busy}>
         {#if k.engines && isSite}<span class="url-l" title={t("Соединение защищено", "Connection is secure")}><Icon name="lock-simple" /></span>{/if}
@@ -694,7 +683,6 @@
         {#if sim.tab?.busy}<i class="url-p" style:width="{Math.round((sim.tab.progress || .05) * 100)}%"></i>{/if}
       </div>
     {/if}
-    {#if !k.favDock}
     <div class="favs" class:drop={over === "fav"} {...dz("fav")} style:--fc={k.favCols}>
       {#each favs as f (f.id)}
         {@const x = bound(f.id)}
@@ -704,12 +692,11 @@
       {/each}
       {#if !favs.length}<span class="fav-hint">{t("Перетащите сюда вкладку", "Drag a tab here")}</span>{/if}
     </div>
-    {/if}
     <div class="spv-wrap" onpointerdown={swDown} onpointermove={swMove} onpointerup={() => (sw = null)} onwheel={swWheel} onclickcapture={(e) => { if (swiped) { e.stopPropagation(); swiped = false; } }} role="presentation">
       {#key space}
         <div class="spv" in:fly={{ x: dir * 90, duration: 220, opacity: 0 }}>
           <div class="sp-w"><button class="sp-h" onclick={spaceMenu} oncontextmenu={spaceMenu}><Icon name={cur.icon} /><b>{cur.name}</b><Icon name="dots-three" /></button>
-            {#if k.work}<button class="ib" onclick={() => (cmd = "new")} title={t("Новая вкладка", "New Tab")} aria-label={t("Новая вкладка", "New Tab")}><Icon name="plus" /></button>{/if}</div>
+            </div>
           <div class="pins" class:drop={over === "pin"} {...dz("pin")}>
             {#each spacePins as p (p.id)}{@render pinRow(p)}{/each}
             {#each spaceFolders as f (f.id)}
@@ -756,15 +743,11 @@
     {/if}
     <div class="s-bot">
       {#if k.foot === "crest"}{@render sideBtn()}
-      {:else if k.favDock}<button class="ib" onclick={spaceMenu} title={cur.name} aria-label={tt(k.w.one)}><Icon name="user" /></button>
       {:else}{@render libBtn()}{/if}
       {#if k.agents}<button class="ib" class:lit={agentsOpen} onclick={() => { agentsOpen = !agentsOpen; drawer = false; }} title={t("Агенты", "Agents")} aria-label={t("Агенты", "Agents")}><Icon name="robot" /></button>{/if}
-      {#if k.ask && !k.favDock}<button class="ib" class:lit={asking} onclick={() => { asking = !asking; drawer = false; }} title={t("Чат о странице", "Chat about the page")} aria-label={t("Чат о странице", "Chat about the page")}><Icon name="star-four" /></button>{/if}
+      {#if k.ask}<button class="ib" class:lit={asking} onclick={() => { asking = !asking; drawer = false; }} title={t("Чат о странице", "Chat about the page")} aria-label={t("Чат о странице", "Chat about the page")}><Icon name="star-four" /></button>{/if}
       <div class="dots">
-        {#if k.favDock}
-          {#each favs as f (f.id)}<button class="dot" class:on={bound(f.id) === sim.tab} onclick={() => { working = false; openPin(f); }} oncontextmenu={(e) => pinMenu(e, f, true)} title={f.title} aria-label={f.title}><AiFavicon url={f.url} size={16} /></button>{/each}
-        {/if}
-        {#each k.favDock ? spaces.filter((x) => x.id !== space) : spaces as s (s.id)}
+        {#each spaces as s (s.id)}
           <button class="dot" class:on={s.id === space} onclick={() => goSpace(s.id)} title={`${s.name} (⌃${spaces.indexOf(s) + 1})`} aria-label={s.name}><Icon name={s.icon} /></button>
         {/each}
       </div>
@@ -774,9 +757,6 @@
 {/snippet}
 
 {#snippet empty()}
-  {#if k.work}
-    <ZephHome {sim} {blockedTotal} onask={() => (cmd = sim.url === "newtab" ? "new" : "edit")} ongo={(u) => sim.go(u)} />
-  {:else}
     <div class="empty" style:background={k.name === "Ora" ? null : th.bg} class:dk={k.darkSide}>
       {#if k.name === "Ora"}
         <svg class="oralogo" viewBox="0 0 64 64" width="54" height="54" aria-hidden="true"><g transform="rotate(12 32 32)" fill="currentColor"><path d="M15 15a26 26 0 0 1 34 0z" /><rect x="6" y="20" width="52" height="24" rx="5" /><path d="M15 49a26 26 0 0 0 34 0z" /></g></svg>
@@ -787,7 +767,6 @@
       {#if tt(k.empty.p)}<p>{tt(k.empty.p)}</p>{/if}
       <button class="e-cb" onclick={() => (cmd = sim.url === "newtab" ? "new" : "edit")}><Icon name="magnifying-glass" /><span>{tt(k.field)}</span><kbd>⌘T</kbd></button>
     </div>
-  {/if}
 {/snippet}
 
 {#snippet pane(x: Tab)}
@@ -829,9 +808,7 @@
         {#if sim.tab?.busy}<i class="url-p" style:width="{Math.round((sim.tab.progress || .05) * 100)}%"></i>{/if}
       </div>
     {/if}
-    {#if working}
-      <ZephWork {sim} {compact} onopen={(u) => { working = false; open(u); }} />
-    {:else if inSplit}
+    {#if inSplit}
       <div class="panes" style:--r={split!.r}>
         {@render pane(splitTabs[0])}
         <div class="handle" onpointerdown={resize} role="separator" aria-orientation={compact ? "horizontal" : "vertical"}></div>
@@ -874,7 +851,7 @@
     {#if little !== null}<ArcMini {sim} name={k.little ?? ""} host={k.name} mode="little" url={little} {compact} onopen={(u) => bindNew(u)} onclose={() => (little = null)} />{/if}
     {#if toast}<div class="toast" role="status">{toast}</div>{/if}
   </main>
-  {#if asking}<KinAsk {sim} name={k.ask!} {compact} onclose={() => (asking = false)} onopen={(u) => { working = false; open(u); }} />{/if}
+  {#if asking}<KinAsk {sim} name={k.ask!} {compact} onclose={() => (asking = false)} onopen={open} />{/if}
   {#if k.agents}<BarkAgents bind:this={agentPanel} {sim} {compact} open={agentsOpen} on={agentsOn} ontoggle={(v) => (agentsOn = v)} onspawn={spawnAgentTab}
     onlive={(v) => { agentLive = v; if (!v) say(t("Агенты отключены", "Agents disconnected")); }} onneed={() => { agentsOpen = true; drawer = false; }} onclose={() => (agentsOpen = false)} />{/if}
 
@@ -1068,18 +1045,15 @@
   .guard dl { display: grid; grid-template-columns: 1fr auto; gap: 5px 10px; margin: 0; padding: 8px 14px 12px; color: var(--ink2); } .guard dd { margin: 0; font-weight: 650; }
   .guard ul { list-style: none; margin: 0; padding: 6px 14px 12px; border-top: 1px solid var(--hov); display: grid; gap: 5px; max-height: 180px; overflow: auto; } .guard li { display: flex; justify-content: space-between; gap: 8px; } .guard small { color: var(--ink2); }
   .empty h2.quiet { font-size: 17px; font-weight: 600; opacity: .28; margin: 0 0 14px; } .oralogo { opacity: .22; margin-bottom: 4px; } .hills { margin-bottom: 4px; }
-  .modes { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin: 0 0 8px; padding: 3px; border-radius: 10px; background: var(--hov); }
-  .modes button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 28px; border: 0; border-radius: 8px; background: none; color: var(--ink2); font-weight: 600; cursor: pointer; } .modes .on { background: var(--act); color: var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, .1); }
 
   .k-cra .side-slot { width: 244px; } .k-cra .fav { height: 44px; background: rgba(255, 255, 255, .42); } .k-cra .sp-h { color: var(--ink2); } .k-cra .tbar { background: #eef0ff; } .k-cra.dark .fav { background: rgba(255, 255, 255, .08); } .k-cra.dark .tbar { background: #24242c; }
-  .k-ardia::before, .k-nook::before, .k-ora::before, .k-crest::before, .k-zephium::before { display: none; }
+  .k-ardia::before, .k-nook::before, .k-ora::before, .k-crest::before { display: none; }
   .k-ardia .side-slot { width: 224px; } .k-ardia .fav { height: 40px; background: rgba(255, 255, 255, .3); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35); } .k-ardia .row { height: 34px; border-radius: 8px; } .k-ardia.dark .fav { background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
   .k-crest .side-slot { width: 248px; } .k-crest .url { height: 42px; } .k-crest .url-t { justify-content: center; text-align: center; } .k-crest .url-t span { display: grid; line-height: 1.2; font-weight: 650; } .k-crest .url-t span > i { font-size: 11px; font-weight: 450; overflow: hidden; text-overflow: ellipsis; }
   .k-crest .sp-h > :global(svg:first-child) { color: #e8694a; } .k-crest .sp-h :global(svg:last-child) { opacity: 1; } .k-crest .row.on { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); } .k-crest .dots { flex: 0 auto; margin: 0 auto; padding: 2px; border-radius: 9px; background: rgba(0, 0, 0, .25); } .k-crest .dot { width: 34px; height: 24px; border-radius: 7px; }
   .k-crest :global(.cb) { --cb-bg: rgba(70, 69, 67, .97); --cb-ink: #fff; --cb-muted: #b5b3af; --cb-line: rgba(255, 255, 255, .1); --cb-hi: rgba(92, 118, 158, .75); --cb-hint: rgba(255, 255, 255, .12); --cb-tile: rgba(255, 255, 255, .12); } .k-crest :global(.cb-scrim) { align-items: center; padding: 0; }
   .k-nook .side-slot { width: 258px; } .k-nook .url { background: rgba(60, 70, 130, .1); border-radius: 12px; height: 38px; } .k-nook .fav { background: rgba(80, 90, 150, .08); border-radius: 13px; } .k-nook .row { border-radius: 11px; } .k-nook .row:not(.on) .rt { color: var(--ink2); } .k-nook .fold .rt { color: var(--ink) !important; } .k-nook .fold :global(svg) { color: #3b82f6; } .k-nook .stage { padding: 6px; } .k-nook .card { border-radius: 14px; } .k-nook.dark .url, .k-nook.dark .fav { background: rgba(255, 255, 255, .07); }
   .k-ora .side-slot { width: 240px; } .k-ora .fav { border-radius: 10px; background: rgba(20, 20, 20, .07); } .k-ora .row { border-radius: 10px; } .k-ora:not(.dark) .row.on, .k-ora:not(.dark) .fav.on { background: rgba(20, 20, 20, .82); color: #fff; --ink2: rgba(255, 255, 255, .7); } .k-ora .empty { background: #fff; } .k-ora.dark .empty { background: #0f0e0e; } .k-ora.dark .fav { background: rgba(255, 255, 255, .1); } .k-ora .e-cb { order: -1; margin-bottom: 70px; height: 54px; border-radius: 16px; background: rgba(255, 255, 255, .9); box-shadow: 0 0 0 1px rgba(0, 0, 0, .08), 0 16px 40px -16px rgba(0, 0, 0, .35); } .k-ora.dark .e-cb { background: #242424; }
-  .k-zephium .side-slot { width: 236px; } .k-zephium { --hov: rgba(255, 255, 255, .3); --act: rgba(255, 255, 255, .6); } .k-zephium.dark { --hov: rgba(255, 255, 255, .08); --act: rgba(255, 255, 255, .16); } .k-zephium .url { height: 34px; background: var(--hov); } .k-zephium .url-t { justify-content: center; } .k-zephium .row { height: 33px; border-radius: 8px; } .k-zephium .dots { justify-content: flex-start; }
 
   /* phone */
   .compact { flex-direction: column; border-radius: 0; }

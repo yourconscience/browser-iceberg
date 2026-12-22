@@ -36,7 +36,8 @@
       ["lynx", "старейший из живых", "the oldest one still alive"]] },
     { "ru": "НЕ ГУГЛИТЬ", "en": "DO NOT RESEARCH", "lore": [
       ["www", "«This machine is a server. DO NOT POWER IT DOWN!!»", "\"This machine is a server. DO NOT POWER IT DOWN!!\""],
-      ["linemode", "его написала практикантка", "an intern wrote this"]] }
+      ["linemode", "его написала практикантка", "an intern wrote this"],
+      ["erwise", "«No swap, buy a computer»", "\"No swap, buy a computer\""]] }
   ],
   "mobile": [
     { "ru": "обычные люди", "en": "normal people", "lore": [
