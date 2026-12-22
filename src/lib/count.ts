@@ -1,6 +1,7 @@
 // Umami counts the visits. Its tracker (/floe.js, loaded in index.html) counts pages and catches
 // uncaught errors with their stack. Hash routes are reported as paths (#/run/arc as /run/arc): Umami
-// does not count a change of the hash alone. Without the tracker (a blocker, a local build) nothing is sent.
+// does not count a change of the hash alone. Without the tracker (a blocker, the desktop app, a local
+// build) nothing is sent.
 type Umami = {
   track: (p: (payload: Record<string, unknown>) => Record<string, unknown>) => Promise<void>;
   captureException?: (e: unknown, o?: { tags?: Record<string, string> }) => Promise<void>;

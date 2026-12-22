@@ -4,9 +4,12 @@
   highlights find-in-page matches, applies zoom, and reveals dial-up pages top to bottom.
 -->
 <script lang="ts">
+  import { untrack } from "svelte";
   import type { Sim } from "$lib/sim.svelte";
   import { normalize, display } from "$lib/sim.svelte";
   import { prefs } from "$lib/prefs.svelte";
+  import { isReal, LIVE } from "$lib/web/real";
+  import { canFull } from "$lib/live";
 
   interface Props {
     sim: Sim;
@@ -25,6 +28,19 @@
   let root: HTMLDivElement;
   let clock: ReturnType<typeof setInterval> | undefined;
   let lastPage: unknown = null;
+
+  // Desktop app: real pages are guests over the page area. A skin may mount several Viewports of one
+  // Sim (previews); the first holds the guests, the others show the copy underneath.
+  const me = {};
+  const live = $derived(LIVE && !!sim.page?.live && sim.stage === me);
+  if (LIVE) {
+    $effect(() => { if (!sim.stage) sim.stage = me; });
+    // A tab the skin filled in the background has a stand-in for a real page: load it now that it is on show.
+    $effect(() => { if (sim.stage === me && sim.page?.stub && !sim.tab.busy) untrack(() => sim.load()); });
+    $effect(() => () => { if (sim.stage === me) sim.stage = null; });
+  }
+
+  const decoded = (s: string) => { try { return decodeURIComponent(s); } catch { return s; } };
 
   const caps = $derived(sim.caps);
   const page = $derived(sim.page);
@@ -48,6 +64,8 @@
       const fresh = lastPage !== null;
       lastPage = p;
       scroller.scrollTop = 0;
+      const hash = isReal(sim.url) && sim.url.split("#")[1];
+      if (hash) root.querySelector(`[id="${CSS.escape("real-" + decoded(hash))}"]`)?.scrollIntoView();
       if (fresh && sim.year < 2000 && sim.b.sim.lat > 200 && !prefs.reducedMotion) {
         root.animate([{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)" }], { duration: Math.min(900, sim.b.sim.lat), easing: "steps(6)" });
       }
@@ -61,7 +79,7 @@
     const H = (globalThis as any).Highlight;
     const reg = (CSS as any).highlights as Map<string, unknown> | undefined;
     reg?.delete("sim-find"); reg?.delete("sim-find-cur");
-    if (!f || !f.q || !root || !reg || !H) return;
+    if (live || !f || !f.q || !root || !reg || !H) return;
     page; // re-run on navigation
     const q = f.q.toLowerCase();
     const ranges: Range[] = [];
@@ -84,6 +102,7 @@
 
   // svelte-ignore state_referenced_locally
   sim.selectAll = () => {
+    if (live && sim.guest) return sim.guest.selectAll();
     const s = getSelection();
     if (!s || !root) return;
     s.removeAllRanges();
@@ -93,7 +112,7 @@
   };
 
   function follow(href: string) {
-    if (/^https?:/.test(href)) return false;
+    if (/^https?:/.test(href) && !LIVE) return false;
     sim.go(href);
     return true;
   }
@@ -102,7 +121,7 @@
     if (!a || !root.contains(a)) return;
     if (onlink) { e.preventDefault(); return onlink(a, false); }
     const href = a.getAttribute("href")!;
-    if (/^https?:/.test(href)) { a.target = "_blank"; a.rel = "noopener"; return; }
+    if (/^https?:/.test(href) && !LIVE) { a.target = "_blank"; a.rel = "noopener"; return; }
     e.preventDefault();
     if (editable) return;
     sim.sound(sim.year < 2008 ? "click-retro" : "click");
@@ -120,8 +139,16 @@
     // An empty search box: put the cursor in it instead of loading nothing.
     const box = f.querySelector<HTMLInputElement>('input[name="q"]');
     if (box && !box.value.trim()) { box.focus(); return; }
-    const q = new URLSearchParams(new FormData(f) as any).toString();
-    sim.go((f.getAttribute("action") || sim.url) + (q ? "?" + q : ""));
+    const real = isReal(sim.url);
+    // Only addresses are fetched for the old browsers, so a form that posts needs the whole engine.
+    if (real && f.getAttribute("method")?.toLowerCase() === "post") {
+      if (canFull(sim.b)) sim.confirm(sim.t("Эту форму может отправить только современный движок. Переключить?", "Only the modern engine can send this form. Switch to it?"), () => sim.setEngine("full"));
+      else sim.alert(sim.t("Этот браузер не может отправить такую форму.", "This browser cannot send this form."));
+      return;
+    }
+    const q = new URLSearchParams(new FormData(f, real ? e.submitter : null) as any).toString();
+    const to = f.getAttribute("action") || sim.url;
+    sim.go((real ? to.split(/[?#]/)[0] : to) + (q ? "?" + q : ""));
   }
   function onpointerover(e: PointerEvent) {
     const a = (e.target as Element).closest?.("a[href]");
@@ -135,14 +162,19 @@
 </script>
 
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-<div class="vp {cls}" bind:this={scroller} {onclick} {ondblclick} {onsubmit} {onpointerover} {onpointerout}>
+<div class="vp {cls}" class:live bind:this={scroller} {onclick} {ondblclick} {onsubmit} {onpointerover} {onpointerout}>
   <div class={classes} lang={sim.lang} bind:this={root} contenteditable={editable ? "true" : undefined} spellcheck="false" style:zoom={sim.zoom === 1 ? null : sim.zoom}>
     {@html page?.html ?? ""}
   </div>
+  {#if LIVE && sim.stage === me}
+    {#await import("./Guests.svelte") then { default: Guests }}<Guests {sim} />{/await}
+  {/if}
 </div>
 
 <style>
   .vp { position: relative; height: 100%; overflow: auto; overscroll-behavior: contain; background: #fff; }
+  .vp.live { overflow: hidden; }
+  .vp.live > .pr { visibility: hidden; }
   .vp :global(.pr[contenteditable="true"]) { outline: 0; }
   :global(::highlight(sim-find)) { background: #ffe94d; color: #000; }
   :global(::highlight(sim-find-cur)) { background: #ff9632; color: #000; }
