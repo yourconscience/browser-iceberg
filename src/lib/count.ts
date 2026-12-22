@@ -1,8 +1,8 @@
 /** Tells the site's own server that the page was opened ("open <source>"), a browser was started
     ("run <id>") or something broke ("err <id>"). The server keeps only sums per day. Without such a
-    server nothing happens. Not /hit: EasyPrivacy, and so Brave and uBlock, block that name. */
+    server nothing happens, and the desktop app sends nothing. Not /hit: EasyPrivacy, and so Brave and uBlock, block that name. */
 export function count(what: string) {
-  if (import.meta.env.PROD) navigator.sendBeacon?.("/seen", what);
+  if (import.meta.env.PROD && !(globalThis as any).iceberg) navigator.sendBeacon?.("/seen", what);
 }
 
 /** Where the visitor came from, as one short name: a ?ref= in the link, else the site that linked

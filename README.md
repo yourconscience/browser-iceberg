@@ -1,4 +1,4 @@
-# The Browser Iceberg / Айсберг браузеров
+# The Browser Iceberg
 
 **https://browsers.gamrevinu.com**
 
@@ -32,11 +32,22 @@ npm run build      # static site in dist/
   `desktops/<Desk>.svelte` (operating systems and phones).
 - `src/lib/sim.svelte.ts`, `src/lib/web/`: the browser engine all skins drive, and the `.ice` web.
 - `docs/SIMULATIONS.md`: the rules and the contracts for skins and devices.
+- `electron/`, `src/lib/live.ts`, `src/sim/Guests.svelte`: the desktop app.
 
 **Cursed look** ([browsers.gamrevinu.com/cursed](https://browsers.gamrevinu.com/cursed/), or the skull button next to the theme button, bottom left on a phone): the
 same iceberg as a meme chart with scattered labels, a penguin that gets worse with every depth, and lore lines that are all true
 and open the browser they are about. `src/berg/cursed.css`, `src/berg/cursed.json`; the photo and the penguin are ray marched by
 `tools/cursed/make.sh`, so there is nothing borrowed in them.
+
+**Desktop app** (experimental, Electron): the same iceberg, and every browser also opens the real web. Modern ones draw it with
+Chromium, old ones as plain markup with the abilities of their year. Not a browser for daily use, and its Tor Browser hides nobody:
+[docs/LIVE-WEB.md](docs/LIVE-WEB.md) has the design, the limits and the safety notes.
+
+```bash
+npm run app        # build and open
+npm run app:test   # after a build: drives every browser, no outside network needed
+npm run app:dist   # installer for this system, into release/
+```
 
 Two audits open every simulation in a real browser. They drive it through the Aside CLI, so they need
 [Aside](https://aside.com) and a running dev server:

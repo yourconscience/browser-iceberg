@@ -7,6 +7,7 @@
   import type { Sim } from "$lib/sim.svelte";
   import type { Browser } from "$lib/catalog";
   import { Gk, BRANDS, hostOf, isWeb, isHttp } from "./gecko.svelte";
+  import { isReal } from "$lib/web/real";
   import GkWindow from "./parts/GkWindow.svelte";
   import GkIcon from "./parts/GkIcon.svelte";
   let { sim, b, compact }: { sim: Sim; b: Browser; compact: boolean } = $props();
@@ -14,8 +15,8 @@
   const gk = new Gk(sim, b, BRANDS.tor);
   const T = (ru: string, en: string) => gk.t(ru, en);
   const host = $derived(hostOf(sim.url));
-  // Sites that advertise an onion address: everything except the 1997 home page.
-  const has = $derived(gk.connected && isWeb(sim.url) && !isHttp(sim.url) && sim.page?.kind !== "error");
+  // Sites that advertise an onion address: everything except the 1997 home page. Not real ones: nothing here goes through Tor.
+  const has = $derived(gk.connected && !isReal(sim.url) && isWeb(sim.url) && !isHttp(sim.url) && sim.page?.kind !== "error");
 </script>
 
 {#snippet onion()}

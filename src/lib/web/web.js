@@ -2,6 +2,7 @@
 // browser can show is decided by its capabilities (caps) when the page is rendered.
 import { BROWSERS, ENGINES, LINEAGE, byId, nameOf, field, years, EVENTS, KINDS, EXTERNAL, descendants, engineOf } from "../catalog";
 import { market } from "./market.js";
+import { LIVE, fromLink, isReal, recall, schemeOf } from "./real";
 
 // v1 shapes: [[id, kind]]
 const parentsOf = (id) => LINEAGE[id] || [];
@@ -44,18 +45,19 @@ export function normalize(input) {
   let s = String(input || "").trim();
   if (!s) return null;
   if (/^(about|newtab):/i.test(s) || s === "newtab") return s.toLowerCase();
-  if (/\s/.test(s) || !/[./]/.test(s)) return "search.ice/?q=" + encodeURIComponent(s);
-  s = s.replace(/^[a-z]+:\/\//i, "").replace(/^www\./i, "");
-  const i = s.indexOf("/");
+  if (/\s/.test(s) || (!/[./]/.test(s) && !isReal(s))) return "search.ice/?q=" + encodeURIComponent(s);
+  s = s.replace(/^[a-z]+:\/\//i, "");
+  if (!isReal(s)) s = s.replace(/^www\./i, "");
+  const i = s.search(/[/?#]/);
   const host = (i < 0 ? s : s.slice(0, i)).toLowerCase();
-  const path = i < 0 ? "/" : s.slice(i);
-  if (!host.includes(".")) return "search.ice/?q=" + encodeURIComponent(s);
+  const path = i < 0 ? "/" : (s[i] === "/" ? "" : "/") + s.slice(i);
+  if (!host.includes(".") && !isReal(host)) return "search.ice/?q=" + encodeURIComponent(s);
   return host + path;
 }
 
 export function display(url, modern) {
   if (!url || url.startsWith("about:") || url === "newtab") return url === "newtab" ? "" : url || "";
-  return modern ? url.replace(/\/$/, "") : "http://" + url;
+  return modern ? url.replace(/\/$/, "") : (isReal(url) ? schemeOf(url) + "//" : "http://") + url;
 }
 
 function parse(url) {
@@ -100,6 +102,18 @@ function mojibake(s) {
 export const skinHosts = {};
 
 export function load(url, ctx) {
+  if (isReal(url) && !ctx.failed) return standIn(url, ctx);
+  const page = open(url, ctx);
+  // In the desktop app the way out of the .ice web stays inside the simulated browser.
+  return LIVE ? { ...page, html: page.html.replace(/href="(https?:\/\/[^"]*)"/g, (_, u) => `href="${fromLink(u).replace(/^https?:\/\//, "")}"`) } : page;
+}
+/** A real page takes the network, and load() must answer at once: the copy this browser has, or a word about it. */
+function standIn(url, { b, lang }) {
+  const copy = recall(b, url);
+  return { kind: "page", stub: true, title: copy?.title ?? url.split(/[/?#]/)[0],
+    html: copy?.html ?? `<p>${lang === "ru" ? "Откройте эту страницу во вкладке, чтобы она появилась здесь." : "Open this page in a tab to see it here."}</p>` };
+}
+function open(url, ctx) {
   const { lang } = ctx;
   const L = (ru, en) => (lang === "ru" ? ru : en);
   ctx.L = L;
@@ -127,13 +141,20 @@ function home(c) {
     ["penguin.ice/", L("Страничка Пингвина", "Penguin's Home Page"), L("Личная страница 1997 года, с гостевой книгой.", "A 1997 personal page with a guestbook.")],
     ["w3.ice/", L("Проект W3", "The W3 project"), L("Как выглядел веб в 1991 году.", "What the web looked like in 1991.")],
   ];
+  // In the desktop app: a door to the real web. These work in the oldest browsers of the iceberg too.
+  const out = LIVE ? [
+    ["info.cern.ch/", L("Первый сайт в мире", "The first website"), "info.cern.ch"],
+    ["wiby.me/", "Wiby", L("Поиск по старому вебу.", "A search engine for the classic web.")],
+    ["lite.cnn.com/", "CNN Lite", L("Новости без картинок и скриптов.", "News without pictures and scripts.")],
+    ["en.wikipedia.org/wiki/Web_browser", "Wikipedia", L("Статья о браузерах.", "The article on web browsers.")],
+  ] : [];
   return { title: L("Льдина: стартовая страница", "The Floe: start page"), html: `
 <div class="site floe">
 <div class="floe-h"><img src="${IMG.berg}" width="48" height="48" alt="[${L("Льдина", "Floe")}]"><div><h1>${L("Льдина", "The Floe")}</h1><p class="floe-tag">${L("Маленький вымышленный интернет", "A tiny fictional internet")}</p></div></div>
 <p>${L("Вы смотрите эту страницу через", "You are viewing this page in")} <b>${esc(v.ver)}</b>, ${v.year}. ${L("Всё, что здесь есть, работает и в самых старых браузерах, просто выглядит по-разному.", "Everything here works even in the oldest browsers; it just looks different.")}</p>
 <form class="floe-search" action="search.ice/"><input name="q" size="26" aria-label="${L("Запрос", "Query")}"> <input type="submit" value="${L("Найти", "Search")}"></form>
 <table class="floe-grid" cellpadding="6">${sec.map(([u, t, d]) => `<tr><td><a href="${u}"><b>${t}</b></a></td><td>${d}</td></tr>`).join("")}</table>
-<hr><p class="small">${L("Сайты в этой сети вымышленные. Истории браузеров настоящие.", "The sites on this network are fictional. The browser stories are real.")} <a href="about:">about:</a></p>
+${out.length ? `<h2>${L("Настоящий интернет", "The real web")}</h2><ul>${out.map(([u, t, d]) => `<li><a href="${u}"><b>${t}</b></a>: ${d}</li>`).join("")}</ul>` : ""}<hr><p class="small">${L("Сайты в этой сети вымышленные. Истории браузеров настоящие.", "The sites on this network are fictional. The browser stories are real.")} <a href="about:">about:</a></p>
 </div>` };
 }
 
@@ -363,15 +384,16 @@ function about(c) {
 
 function error(c, where, kind) {
   const { L, sim, b } = c;
-  const real = kind === "dns" && !/\.ice$/.test(where.split("/")[0]);
+  const real = !LIVE && kind === "dns" && !/\.ice$/.test(where.split("/")[0]);
   const host = esc(where.split("/")[0]);
   const y = sim.year;
   let head, body;
   if (b.sim.desk === "terminal") { head = "Alert!"; body = L(`Не удаётся открыть документ: ${host}`, `Unable to access document: ${host}`); }
   else if (y < 1996) { head = kind === "dns" ? "Error" : "Error 404"; body = kind === "dns" ? L(`Не удалось найти хост ${host}.`, `Could not find host ${host}.`) : L("Не найдено: файл не существует или защищён от чтения.", "Not found: file doesn't exist or is read-protected."); }
   else if (y < 2005) { head = L("Не удаётся отобразить страницу", "The page cannot be displayed"); body = L(`Сервер ${host} не найден. Проверьте, правильно ли набран адрес.`, `The server ${host} could not be found. Check that the address is spelled correctly.`); }
+  else if (c.failed && !/NAME_NOT_RESOLVED/.test(c.failed)) { head = L("Не удаётся получить доступ к сайту", "This site can't be reached"); body = L(`Сайт ${host} не ответил.`, `${host} did not answer.`); }
   else { head = L("Не удаётся получить доступ к сайту", "This site can't be reached"); body = L(`Не удалось найти IP-адрес сервера ${host}.`, `${host}'s server IP address could not be found.`); }
-  return { title: head, kind: "error", html: `<div class="site err"><h1>${head}</h1><p>${body}</p>${real ? `<p>${L("В этой симуляции нет настоящего интернета, только сеть .ice.", "There is no real internet in this simulation, only the .ice network.")} <a href="https://${host}/" target="_blank" rel="noopener">${L(`Открыть ${host} по-настоящему`, `Open ${host} for real`)}</a></p>` : ""}<p><a href="home.ice/">${L("На стартовую", "Go to the start page")}</a> · <a href="wiki.ice/">${L("Энциклопедия", "Encyclopedia")}</a></p></div>` };
+  return { title: head, kind: "error", html: `<div class="site err"><h1>${head}</h1><p>${body}</p>${c.failed ? `<p><small>${esc(c.failed)}</small></p>` : ""}${real ? `<p>${L("В этой симуляции нет настоящего интернета, только сеть .ice.", "There is no real internet in this simulation, only the .ice network.")} <a href="https://${host}/" target="_blank" rel="noopener">${L(`Открыть ${host} по-настоящему`, `Open ${host} for real`)}</a></p>` : ""}<p><a href="home.ice/">${L("На стартовую", "Go to the start page")}</a> · <a href="wiki.ice/">${L("Энциклопедия", "Encyclopedia")}</a></p></div>` };
 }
 
 // ---------- new tab pages of modern browsers ----------
