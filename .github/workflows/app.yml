@@ -4,6 +4,7 @@ name: Desktop app
 on:
   workflow_dispatch:
   push:
+    branches: [desktop]
     tags: ["v*"]
   pull_request:
     paths: ["electron/**", "electron-builder.yml", "src/lib/live.ts", "src/lib/web/**", "src/sim/Guests.svelte", "tools/live-check.mjs", "tools/packaged-check.mjs", "package*.json", ".github/workflows/app.yml"]
