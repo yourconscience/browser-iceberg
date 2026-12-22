@@ -187,7 +187,7 @@
     const w = ws(id);
     if (!w || id === cur || isNew(t)) return;
     const k = makeTab(urlOf(t), t.title);
-    k.h = [...t.h]; k.i = t.i; k.page = t.page; k.sc = t.sc;
+    k.h = [...t.h]; k.i = t.i; k.page = t.page;
     if (locked[t.id]) locked[k.id] = true;
     w.tabs = [...w.tabs, k];
     drop(t);

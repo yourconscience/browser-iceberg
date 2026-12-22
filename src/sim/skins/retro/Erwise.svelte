@@ -12,7 +12,6 @@
   import { normalize } from "$lib/sim.svelte";
   import type { Browser } from "$lib/catalog";
   import { load, HOSTS } from "$lib/web/web.js";
-  import { isReal } from "$lib/web/real";
   import Viewport from "$sim/Viewport.svelte";
   import MenuBar from "$sim/parts/MenuBar.svelte";
   import { SEP, copySelection, printPage, type Menu } from "$sim/parts/menus";
@@ -153,7 +152,7 @@
   });
   function openTag(a: HTMLAnchorElement) {
     const href = a.getAttribute("href")!;
-    if (/^https?:/.test(href) && !isReal(sim.url)) { window.open(href, "_blank", "noopener"); return; }
+    if (/^https?:/.test(href)) { window.open(href, "_blank", "noopener"); return; }
     click();
     visit(href, sim.url);
   }
@@ -167,7 +166,7 @@
   const active = () => tags()[tag[sim.tab.id] ?? -1] as HTMLAnchorElement | undefined;
 
   /** The .ice page behind an address, without opening it: the parent's links, a search in depth. */
-  const peek = (u: string) => (isReal(u) ? null : (load(u, { b, lang: sim.lang, caps: sim.caps, sim: b.sim } as never) as Page));
+  const peek = (u: string) => load(u, { b, lang: sim.lang, caps: sim.caps, sim: b.sim } as never) as Page;
   function linksIn(html: string) {
     const t = document.createElement("template");
     t.innerHTML = html;

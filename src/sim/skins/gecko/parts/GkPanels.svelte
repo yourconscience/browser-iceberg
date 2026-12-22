@@ -9,7 +9,6 @@
   import type { Gk } from "../gecko.svelte";
   import { hostOf, isWeb, isHttp, EXT_INFO, GROUP_COLORS, groupColor } from "../gecko.svelte";
   import { field } from "$lib/catalog";
-  import { isReal } from "$lib/web/real";
   import { mark } from "$lib/icons.js";
   import { printPage } from "$sim/parts/menus";
   import GkAppMenu from "./GkAppMenu.svelte";
@@ -224,13 +223,13 @@
           <div class="gk-pn-h plain"><span class="ttl">{T(`Сведения о сайте ${host}`, `Site information for ${host}`)}</span></div>
           <div class="gk-pi" style="cursor:default">
             <GkIcon n={isHttp(sim.url) ? "lock-simple-open" : "lock-simple"} />
-            <span class="lbl">{isHttp(sim.url) ? T("Соединение не защищено", "Connection not secure") : T("Защищённое соединение", "Connection secure")}<small>{isHttp(sim.url) ? T("Вводимые на сайте данные могут перехватить.", "Information you send to this site could be seen by others.") : isReal(sim.url) ? "" : T("Сертификат выдан: Льдина, удостоверяющий центр", "Verified by: The Floe certificate authority")}</small></span>
+            <span class="lbl">{isHttp(sim.url) ? T("Соединение не защищено", "Connection not secure") : T("Защищённое соединение", "Connection secure")}<small>{isHttp(sim.url) ? T("Вводимые на сайте данные могут перехватить.", "Information you send to this site could be seen by others.") : T("Сертификат выдан: Льдина, удостоверяющий центр", "Verified by: The Floe certificate authority")}</small></span>
           </div>
           {#if gk.brand.kind === "tor"}
             <button class="gk-pi" onclick={() => gk.openPanel("circuit", "url-circuit")}><GkIcon n="graph" /><span class="lbl">{T("Цепочка Tor", "Tor circuit")}</span><GkIcon n="caret-right" class="arr" /></button>
           {/if}
           <div class="gk-psep"></div>
-          {#if !isReal(sim.url)}<button class="gk-pi" onclick={clearSite}><GkIcon n="trash" /><span class="lbl">{T("Удалить куки и данные сайта...", "Clear cookies and site data...")}</span></button>{/if}
+          <button class="gk-pi" onclick={clearSite}><GkIcon n="trash" /><span class="lbl">{T("Удалить куки и данные сайта...", "Clear cookies and site data...")}</span></button>
         {:else}
           <div class="gk-pn-h plain"><span class="ttl">{gk.brand.name}</span></div>
           <p class="gk-ptext">{T(`Это защищённая страница ${gk.brand.name}.`, `This is a secure ${gk.brand.name} page.`)}</p>
@@ -328,7 +327,7 @@
         <div class="gk-pbtns"><button class="gk-btn" onclick={() => gk.openAbout("about:preferences#privacy")}>{T("Изменить...", "Change...")}</button></div>
 
       {:else if p.id === "circuit"}
-        {@const hops = isWeb(sim.url) && !isReal(sim.url) ? gk.circuit(host) : []}
+        {@const hops = isWeb(sim.url) ? gk.circuit(host) : []}
         <div class="gk-pn-h plain"><span class="ttl">{T("Цепочка Tor", "Tor circuit")}</span></div>
         {#if hops.length}
           <ol class="gk-circ">
@@ -342,7 +341,7 @@
           <p class="gk-ptext">{T("Сторожевой узел меняется редко: так безопаснее.", "Your guard node may not change: this is expected and keeps you safer.")}</p>
           <div class="gk-pbtns"><button class="gk-btn primary" onclick={() => gk.newCircuit(host)}>{T("Новая цепочка Tor для этого сайта", "New Tor circuit for this site")}</button></div>
         {:else}
-          <p class="gk-ptext">{isReal(sim.url) ? T("Это макет: настоящие страницы идут не через сеть Tor, а с вашего обычного адреса.", "This is a mock-up: real pages do not go through the Tor network but come to your own address.") : T("У этой страницы нет цепочки: это страница самого браузера.", "This page has no circuit: it is one of the browser's own pages.")}</p>
+          <p class="gk-ptext">{T("У этой страницы нет цепочки: это страница самого браузера.", "This page has no circuit: it is one of the browser's own pages.")}</p>
         {/if}
 
       {:else if p.id === "account"}

@@ -6,8 +6,6 @@ import type { Sim, Tab } from "$lib/sim.svelte";
 import { display } from "$lib/sim.svelte";
 import type { Page } from "$lib/sim.svelte";
 import { load } from "$lib/web/web.js";
-import { isReal, schemeOf } from "$lib/web/real";
-import { loadsItself } from "$lib/live";
 import type { Browser } from "$lib/catalog";
 import { BROWSERS, nameOf } from "$lib/catalog";
 import { prefs as sitePrefs } from "$lib/prefs.svelte";
@@ -133,8 +131,8 @@ export const TRACKERS: Record<string, [string, TrackerKind][]> = {
   "test.ice": [["pixel.ice", "analytics"], ["fp.ice", "fingerprint"]],
 };
 export const hostOf = (url: string) => url.replace(/^view-source:/, "").split(/[/?#]/)[0];
-/** The 1997 home page has no HTTPS; everything else on the .ice web does. Real sites as they are. */
-export const isHttp = (url: string) => hostOf(url) === "penguin.ice" || (isReal(url) && schemeOf(url) === "http:");
+/** The 1997 home page has no HTTPS; everything else on the .ice web does. */
+export const isHttp = (url: string) => hostOf(url) === "penguin.ice";
 export const isWeb = (url: string) => !!url && url !== "newtab" && !url.startsWith("about:") && !url.startsWith("view-source:");
 
 /** An ad the page shows when nothing blocks it. Fictional, like the rest of the .ice web. */
@@ -379,7 +377,7 @@ export class Gk {
     // The engine loads one tab at a time: a background tab whose load was cut short finishes here.
     $effect(() => {
       const cur = this.sim.tab;
-      const stuck = this.sim.tabs.filter((t) => t !== cur && t.busy && !loadsItself(t));
+      const stuck = this.sim.tabs.filter((t) => t !== cur && t.busy);
       if (!stuck.length) return;
       const id = setTimeout(() => { for (const t of stuck) if (t.busy && t !== this.sim.tab) this.finish(t); }, 500);
       return () => clearTimeout(id);

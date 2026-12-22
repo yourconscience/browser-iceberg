@@ -10,7 +10,6 @@
   import { play, stopAll, type SoundName } from "$lib/audio";
   import { loadSkin, loadDesk } from "./registry";
   import { report } from "$lib/count";
-  import { bridge } from "$lib/web/real";
   import Screen from "./Screen.svelte";
   import Hud from "./Hud.svelte";
   import "./pages.css";
@@ -23,7 +22,6 @@
   const sim = new Sim(b);
   sim.exit = () => onexit();
   sim.info = () => oninfo();
-  if (bridge?.test) (window as any).sim = sim;
 
   let Skin = $state<Component<any> | null>(null);
   let Desk = $state<Component<any> | null>(null);
@@ -87,7 +85,7 @@
     {/snippet}
   </Screen>
   {#if !hidden}
-    <Hud {b} {sim} {onexit} {oninfo} {onfamily} />
+    <Hud {b} {onexit} {oninfo} {onfamily} />
   {/if}
 </div>
 

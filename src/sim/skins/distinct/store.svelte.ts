@@ -2,7 +2,6 @@
 import { untrack } from "svelte";
 import type { Sim } from "$lib/sim.svelte";
 import { finishLoad } from "./kit";
-import { loadsItself } from "$lib/live";
 
 /** A value kept per browser with sim.setState; assign .v to change and save it. */
 export class Persist<T> {
@@ -72,6 +71,6 @@ export class Incognito {
 
 /** Call once in a skin: finishes loads that lost the engine's only timer, and forgets a hovered link on navigation. */
 export function tidyTabs(sim: Sim) {
-  $effect(() => { const stuck = sim.tabs.filter((t, i) => t.busy && i !== sim.ti && !loadsItself(t)).map((t) => t.id); untrack(() => stuck.forEach((id) => finishLoad(sim, id))); });
+  $effect(() => { const stuck = sim.tabs.filter((t, i) => t.busy && i !== sim.ti).map((t) => t.id); untrack(() => stuck.forEach((id) => finishLoad(sim, id))); });
   $effect(() => { sim.page; untrack(() => (sim.status = "")); });
 }

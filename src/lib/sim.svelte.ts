@@ -1,17 +1,11 @@
 // The engine every simulated browser runs on: tabs, history, loading with period latency,
 // bookmarks, find, zoom, dialogs. Skins only draw it and call its methods.
 import { load, normalize, display, capsOf } from "./web/web.js";
-import { aim, bridge, isReal, LIVE, realSearch, typedScheme } from "./web/real";
-import { canFull, defaultEngine, openReal, type Engine } from "./live";
 import type { Browser } from "./catalog";
 import { prefs } from "./prefs.svelte";
 import { play, type SoundName } from "./audio";
 
-export interface Page { title: string; html: string; kind?: "page" | "newtab" | "error"; js?: string;
-  /** Desktop app only: a real page, drawn by a guest over the Viewport; html is a cleaned copy of it. */
-  live?: boolean;
-  /** Desktop app only: a stand-in for a real page that load() of web.js was asked for; shown in a tab, the page is loaded. */
-  stub?: boolean }
+export interface Page { title: string; html: string; kind?: "page" | "newtab" | "error"; js?: string }
 export interface Tab {
   id: number;
   h: string[];
@@ -23,15 +17,6 @@ export interface Tab {
   page: Page | null;
   pinned: boolean;
   muted: boolean;
-  /** Desktop app only: number of the last load or stop, number of the last load a guest has to make (null:
-      it has none to make any more), whether that guest has yet to arrive, and the guest's own history
-      index for each entry of h; the full address of each entry; number of the last copy taken. */
-  req?: number;
-  ask?: number | null;
-  sc?: string[];
-  copy?: number;
-  wait?: boolean;
-  hi?: (number | null)[];
 }
 export interface Visit { url: string; title: string; at: number }
 export interface Bookmark { url: string; title: string }
@@ -68,16 +53,10 @@ export class Sim {
   capsOverride = $state<Record<string, number>>({});
   /** "Translate page": load pages in this language instead of the site's. null = no translation. */
   pageLang = $state<"ru" | "en" | null>(null);
-  /** Desktop app only: what draws real pages. */
-  engine = $state<Engine>("full");
-  /** Desktop app only: the one Viewport that holds the guests; a skin may mount several. */
-  stage = $state.raw<object | null>(null);
-  /** Desktop app only: the guest of the current tab, for the calls that must reach it. */
-  guest: { stop(): void; selectAll(): void } | null = null;
   /** Status bar text, e.g. the address of the hovered link. Empty = the skin's default. */
   status = $state("");
   /** Recently closed tabs, newest last. */
-  closed = $state<{ h: string[]; i: number; sc?: string[] }[]>([]);
+  closed = $state<{ h: string[]; i: number }[]>([]);
   /** Start page and home page; a skin may set them before the first navigation. */
   start = "home.ice/";
   homeUrl = "home.ice/";
@@ -96,13 +75,6 @@ export class Sim {
   constructor(b: Browser) {
     this.b = b;
     this.bookmarks = this.readBookmarks();
-    if (LIVE) this.engine = canFull(b) ? this.getState<Engine>("engine", defaultEngine(b)) : "period";
-  }
-  /** Draw real pages with Chromium or with the abilities of the browser's year. */
-  setEngine(e: Engine) {
-    this.engine = e;
-    this.setState("engine", e);
-    if (isReal(this.url)) this.reload();
   }
 
   get lang() { return prefs.lang; }
@@ -140,14 +112,12 @@ export class Sim {
 
   go(input: string) {
     const src = /^view-source:/i.test(input.trim());
-    const typed = LIVE ? typedScheme(src ? input.trim().slice(12) : input) : undefined;
-    const n = realSearch(normalize(src ? input.trim().slice(12) : input) ?? "", this.engine === "period");
+    const n = normalize(src ? input.trim().slice(12) : input);
     const u = n && src ? "view-source:" + n : n;
     if (!u || !this.tab) return;
     const t = this.tab;
     t.h = [...t.h.slice(0, t.i + 1), u];
     t.i = t.h.length - 1;
-    if (isReal(n!)) aim(t, n!, typed);
     this.load();
   }
   back() { if (this.canBack) { this.tab.i--; this.load(); } }
@@ -158,8 +128,6 @@ export class Sim {
     if (this.pending) clearTimeout(this.pending);
     this.stopTicker();
     const t = this.tab;
-    // A guest that was not sent off yet stays where it is.
-    if (LIVE && t) { t.req = (t.req ?? 0) + 1; if (t.wait) t.ask = null; this.guest?.stop(); }
     if (t?.busy) { t.busy = false; t.progress = 0; if (!t.page) t.title = this.t("Остановлено", "Stopped"); }
   }
 
@@ -171,8 +139,7 @@ export class Sim {
   closeTab(i = this.ti) {
     const t = this.tabs[i];
     if (!t) return;
-    if (t.h.length) this.closed.push({ h: t.h, i: t.i, sc: t.sc });
-    if (LIVE) void bridge!.forget(t.id);
+    if (t.h.length) this.closed.push({ h: t.h, i: t.i });
     if (this.tabs.length === 1) { this.tabs = [this.blank()]; this.ti = 0; this.go(this.start); return; }
     this.tabs.splice(i, 1);
     if (this.ti > i || this.ti >= this.tabs.length) this.ti = Math.max(0, this.ti - 1);
@@ -181,7 +148,7 @@ export class Sim {
     const c = this.closed.pop();
     if (!c) return;
     const t = this.blank();
-    t.h = c.h; t.i = c.i; t.sc = c.sc;
+    t.h = c.h; t.i = c.i;
     this.tabs.push(t);
     this.ti = this.tabs.length - 1;
     this.load();
@@ -198,7 +165,7 @@ export class Sim {
     const s = this.tabs[i];
     if (!s) return;
     const t = this.blank();
-    t.h = [...s.h]; t.i = s.i; t.page = s.page && { ...s.page }; t.title = s.title; t.sc = s.sc;
+    t.h = [...s.h]; t.i = s.i; t.page = s.page; t.title = s.title;
     this.tabs.splice(i + 1, 0, t);
     this.ti = i + 1;
   }
@@ -209,8 +176,6 @@ export class Sim {
     if (!t || !url) return;
     if (this.pending) clearTimeout(this.pending);
     this.find = null;
-    if (isReal(url.replace(/^view-source:/, ""))) { this.stopTicker(); t.busy = false; if (this.year < 2008) play("nav"); this.anonymous(() => void openReal(this, t)); return; }
-    if (LIVE) { t.req = (t.req ?? 0) + 1; t.wait = false; }
     t.busy = true;
     t.progress = 0.02;
     let ms = prefs.reducedMotion ? 0 : this.b.sim.lat * (0.7 + Math.random() * 0.6);
@@ -237,15 +202,6 @@ export class Sim {
       }
       if (page.kind === "error") play("error");
     }, ms);
-  }
-  private told = false;
-  /** Tor Browser on the iceberg is a drawing: on the real web it would hide nobody. Say so before the first page. */
-  private anonymous(open: () => void) {
-    if (this.b.id !== "tor" || this.told) return open();
-    this.confirm(this.t(
-      "Это макет Tor Browser. Настоящие страницы откроются с вашего обычного адреса, не через сеть Tor: сайты и провайдер вас увидят. Открыть?",
-      "This is a mock-up of Tor Browser. Real pages will load from your own address, not through the Tor network: sites and your provider can see you. Open anyway?",
-    ), () => { this.told = true; open(); }, { icon: "warn", title: this.t("Без анонимности", "Not anonymous") });
   }
   private startTicker(t: Tab, ms: number) {
     this.stopTicker();
@@ -315,7 +271,6 @@ export class Sim {
     this.timers.forEach(clearTimeout);
     this.timers.clear();
     this.stopTicker();
-    if (LIVE) for (const t of this.tabs) void bridge!.forget(t.id);
   }
 }
 
