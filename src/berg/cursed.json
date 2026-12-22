@@ -19,7 +19,8 @@
     { "ru": "все заново собирают Arc", "en": "everyone is rebuilding Arc", "lore": [
       ["ardia", "«Touch grass»", "\"Touch grass.\""],
       ["arc", "код Arc закрыт, форкнуть нечего", "Arc is closed source. nothing to fork"],
-      ["cra", "Little Arc теперь Little Window", "Little Arc is now Little Window"]] },
+      ["cra", "Little Arc теперь Little Window", "Little Arc is now Little Window"],
+      ["yab", "ещё один браузер", "yet another browser"]] },
     { "ru": "собирает браузер из исходников", "en": "compiles their own browser", "lore": [
       ["seamonkey", "его чуть не назвали Buttmonkey", "it was nearly named Buttmonkey"],
       ["konqueror", "дедушка Chrome был файловым менеджером", "Chrome's grandfather was a file manager"],
@@ -48,7 +49,8 @@
       ["kiwi", "миллион загрузок в месяц. слишком много", "1M downloads a month. too many"],
       ["puffin", "страница открыта на чужом сервере", "your page is open on someone else's server"],
       ["arc-search", "прочёл шесть сайтов за тебя", "it read six sites for you"],
-      ["kaios", "Firefox OS вернулась с кнопками", "Firefox OS came back with buttons"]] },
+      ["kaios", "Firefox OS вернулась с кнопками", "Firefox OS came back with buttons"],
+      ["lens", "79 МБ. Chrome весит 423", "79 MB. Chrome weighs 423"]] },
     { "ru": "помнит первый айфон", "en": "remembers the first iPhone", "lore": [
       ["android-browser", "его звали просто Браузер", "its name was just Browser"],
       ["safari-2007", "скопировать ссылку нельзя", "you cannot copy a link"],

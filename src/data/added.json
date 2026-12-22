@@ -2968,5 +2968,287 @@
    "iC",
    "s"
   ]
+ },
+ {
+  "id": "dew",
+  "name": "Dew",
+  "born": "2026-12-01",
+  "died": null,
+  "status": "alive",
+  "engine": "blink",
+  "engineName": "Blink (Chromium through CEF); protected video in WebKit",
+  "parents": [
+   {
+    "id": "sigmaos",
+    "kind": "people"
+   },
+   {
+    "id": "arc",
+    "kind": "idea"
+   },
+   {
+    "id": "chrome",
+    "kind": "engine"
+   }
+  ],
+  "maker": "Computer Agent Labs (Mahyad Ghassemi, co-founder of SigmaOS)",
+  "makerRu": "Computer Agent Labs (Махьяд Гассеми, сооснователь SigmaOS)",
+  "os": "macOS 15 and later, Apple silicon; Windows and Linux announced",
+  "osRu": "macOS 15 и новее, Apple silicon; Windows и Linux обещаны",
+  "url": "https://dewbrowser.com/",
+  "bracket": 1,
+  "evidence": "Users unmeasured. GitHub: 159 stars on 2026-12-22; the repository opened on 7 December 2026.",
+  "evidenceSource": "https://github.com/computer-agent-labs/dew",
+  "ru": {
+   "h": "Arc заново от создателя SigmaOS: спокойнее и с агентами.",
+   "s": [
+    "Dew показали 1 декабря 2026 года, за три недели до закрытия Arc. Его делает Махьяд Гассеми, один из основателей SigmaOS, который не обновлялся с февраля 2025 года.",
+    "Как в Arc, здесь боковая панель, рабочие пространства, избранное и поиск по ⌘T, который находит страницу даже по тому, что в ней было написано. Сверху ИИ: Ask Dew сам делает дело в браузере, Tidy раскладывает страницы по папкам, а Claude Code и Codex управляют Dew через команду dew. Весь ИИ можно выключить."
+   ],
+   "f": [
+    "Lazy Search и привычка отмечать страницы как сделанные, словно задачи, перешли в Dew прямо из SigmaOS.",
+    "Страницы показывает Chromium, а видео с защитой само переезжает в WebKit с Apple FairPlay.",
+    "Код открыт под MPL 2.0, кроме ИИ: он есть только в приложении с сайта. Бесплатно дают 500 ИИ-кредитов в месяц."
+   ]
+  },
+  "en": {
+   "h": "Arc again, from a SigmaOS founder: calmer, and with agents.",
+   "s": [
+    "Dew was shown on 1 December 2026, three weeks before Arc's end. It is made by Mahyad Ghassemi, one of the founders of SigmaOS, which has had no update since February 2025.",
+    "Like Arc it has a sidebar, workspaces, Favorites and a ⌘T search that finds a page even by what it said. AI sits on top: Ask Dew does a task in the browser by itself, Tidy sorts pages into folders, and Claude Code or Codex drive Dew through its dew command. All of the AI can be switched off."
+   ],
+   "f": [
+    "Lazy Search and the habit of marking pages done, like tasks, came to Dew straight from SigmaOS.",
+    "Chromium shows the pages, and protected video moves by itself to a WebKit page with Apple's FairPlay.",
+    "The code is open under MPL 2.0 except the AI, which only the app from the website has. The free plan gives 500 AI credits a month."
+   ]
+  },
+  "sources": [
+   "https://dewbrowser.com/",
+   "https://github.com/computer-agent-labs/dew",
+   "https://techcrunch.com/2026/12/03/dews-new-web-browser-is-an-arc-alternative-featuring-ai-agents/"
+  ],
+  "sim": {
+   "skin": "Arc",
+   "desk": "macos",
+   "ver": "Dew",
+   "year": 2026,
+   "caps": "modern"
+  },
+  "mk": [
+   "linear-gradient(170deg, #f6c06a, #e98a6b 55%, #8fb3d9)",
+   "#fff",
+   "De",
+   "s"
+  ]
+ },
+ {
+  "id": "yab",
+  "name": "Yab",
+  "simVer": "Yab 0.65",
+  "born": "2026-09-26",
+  "died": null,
+  "status": "alive",
+  "engine": "webkit",
+  "engineName": "WebKit, and since November 2026 Chromium per tab or site (the default on Apple silicon)",
+  "parents": [
+   {
+    "id": "arc",
+    "kind": "idea"
+   },
+   {
+    "id": "safari",
+    "kind": "engine"
+   },
+   {
+    "id": "chrome",
+    "kind": "engine"
+   }
+  ],
+  "maker": "the Yab project (open source since November 2026)",
+  "makerRu": "проект Yab (открытый код с ноября 2026 года)",
+  "os": "macOS 15.4 and later; an iPhone app in public beta",
+  "osRu": "macOS 15.4 и новее; приложение для iPhone в открытой бете",
+  "url": "https://yetanotherbrowser.com/",
+  "bracket": 1,
+  "evidence": "Users unmeasured. GitHub: 990 stars on 2026-12-22.",
+  "evidenceSource": "https://github.com/yetanotherbrowser/yab",
+  "ru": {
+   "h": "«Ещё один браузер»: весь Arc и руки для вашего ИИ.",
+   "s": [
+    "Первый выпуск под именем Yab вышел 26 сентября 2026 года, а до того браузер назывался Fast. Он забирает из Arc пространства, закреплённые вкладки, папки, Peek и Split View и обещает, что руки разницы не заметят.",
+    "Во вкладках может работать ваш собственный Claude или ChatGPT по уже оплаченной подписке, а Claude Code, Codex и Cursor управляют Yab через MCP. Страницы открывает WebKit, а с ноября 2026 года на Apple silicon ещё и Chromium, свой для каждой вкладки или сайта."
+   ],
+   "f": [
+    "17 ноября 2026 года код открыли под лицензией Apache 2.0.",
+    "Выпуски выходят почти каждый день: с 26 сентября по 21 декабря их набралось 65.",
+    "Агент спрашивает, прежде чем что-то отправить, оплатить или удалить, и никогда не видит приватные вкладки."
+   ]
+  },
+  "en": {
+   "h": "“Yet another browser”: all of Arc, plus hands for your own AI.",
+   "s": [
+    "The first release under the name Yab came out on 26 September 2026; before that the browser was called Fast. It brings over Arc's spaces, pinned tabs, folders, Peek and Split View, and promises that your hands will not notice the difference.",
+    "Your own Claude or ChatGPT can work in its tabs on the plan you already pay for, and Claude Code, Codex and Cursor drive Yab through MCP. Pages open in WebKit and, since November 2026 on Apple silicon, in Chromium too, chosen per tab or per site."
+   ],
+   "f": [
+    "On 17 November 2026 the code was opened under the Apache 2.0 licence.",
+    "Releases come almost daily: from 26 September to 21 December there were 65 of them.",
+    "The agent asks before it sends, pays or deletes anything, and never sees a private tab."
+   ]
+  },
+  "sources": [
+   "https://yetanotherbrowser.com/",
+   "https://yetanotherbrowser.com/changelog",
+   "https://github.com/yetanotherbrowser/yab",
+   "https://yetanotherbrowser.com/manual/getting-started"
+  ],
+  "sim": {
+   "skin": "Arc",
+   "desk": "macos",
+   "ver": "Yab 0.65",
+   "year": 2026,
+   "caps": "modern"
+  },
+  "mk": [
+   "linear-gradient(160deg, #8fd3ff, #2a7ae2)",
+   "#fff",
+   "Ya",
+   "c"
+  ]
+ },
+ {
+  "id": "radian",
+  "name": "Radian",
+  "simVer": "Radian (public beta)",
+  "born": "2026-12-04",
+  "died": null,
+  "status": "alive",
+  "engine": "blink",
+  "engineName": "Blink (Chromium) under a native Swift interface",
+  "parents": [
+   {
+    "id": "chrome",
+    "kind": "engine"
+   }
+  ],
+  "maker": "Lustral Studio AB (Stockholm)",
+  "makerRu": "Lustral Studio AB (Стокгольм)",
+  "os": "macOS",
+  "osRu": "macOS",
+  "url": "https://radian.to/",
+  "bracket": 1,
+  "evidence": "Users unmeasured. The public beta went to a first wave of 1,000 people on 4 December 2026; before that more than 70 testers used it as their main browser.",
+  "evidenceSource": "https://radian.to/",
+  "ru": {
+   "h": "Chromium в интерфейсе, написанном для Mac на Swift.",
+   "s": [
+    "Radian делает Lustral Studio из Стокгольма. Пару месяцев на нём как на основном браузере сидели больше 70 тестеров, а 4 декабря 2026 года открылась публичная бета: первая волна приглашений ушла тысяче человек, и половина мест была открыта всем.",
+    "Внутри Chromium, поэтому работают расширения из Chrome, а всё вокруг страницы написано на Swift: боковая панель с избранным, папками и пространствами. Аналитики и телеметрии нет, история и настройки остаются на Mac."
+   ],
+   "f": [
+    "Связку с Apple Passwords и ключи доступа на время беты выключили: Radian ждёт проверки Apple.",
+    "Есть и другой Radian: открытый клон Arc на GitHub, с этим он не связан.",
+    "Бесплатные коды на бету кончились, о чём сайт так и пишет: «We ran out of free codes»."
+   ]
+  },
+  "en": {
+   "h": "Chromium inside an interface written for the Mac in Swift.",
+   "s": [
+    "Radian is made by Lustral Studio in Stockholm. More than 70 testers used it as their main browser for a couple of months, and on 4 December 2026 the public beta opened: the first wave of invites went to 1,000 people, and half of the places were open to anyone.",
+    "Inside is Chromium, so Chrome extensions work, while everything around the page is written in Swift: a sidebar with Favorites, folders and spaces. There is no analytics or telemetry, and history and settings stay on the Mac."
+   ],
+   "f": [
+    "Apple Passwords and passkeys are switched off during the beta while Radian waits for Apple's review.",
+    "There is another Radian, an open-source Arc clone on GitHub; it has nothing to do with this one.",
+    "The free beta codes ran out, and the site says so: “We ran out of free codes.”"
+   ]
+  },
+  "sources": [
+   "https://radian.to/",
+   "https://github.com/amsultan2010/radian-browser"
+  ],
+  "sim": {
+   "skin": "Arc",
+   "desk": "macos",
+   "ver": "Radian (public beta)",
+   "year": 2026,
+   "caps": "modern"
+  },
+  "mk": [
+   "linear-gradient(160deg, #3b7de0, #0b2c6e)",
+   "#fff",
+   "Ra",
+   "s"
+  ]
+ },
+ {
+  "id": "strawberry",
+  "name": "Strawberry",
+  "simVer": "Strawberry 1.0",
+  "born": "2025-10",
+  "died": null,
+  "status": "alive",
+  "engine": "blink",
+  "engineName": "Blink (Chromium)",
+  "parents": [
+   {
+    "id": "chrome",
+    "kind": "fork"
+   }
+  ],
+  "maker": "Strawberry Browser Inc. (Stockholm)",
+  "makerRu": "Strawberry Browser Inc. (Стокгольм)",
+  "os": "macOS, Windows",
+  "osRu": "macOS, Windows",
+  "url": "https://strawberrybrowser.com/",
+  "bracket": 1,
+  "evidence": "Unmeasured: the company declined to give user counts in November 2026. The closed beta opened in October 2025 to 10,000 people from the waiting list.",
+  "evidenceSource": "https://thenextweb.com/news/strawberry-ai-browser-1-0-launch",
+  "ru": {
+   "h": "Браузер, где работают ИИ-коллеги с именами и лицами.",
+   "s": [
+    "Strawberry основали в Стокгольме в 2023 году Чарльз Мэддок, Ариан Ханифи и Себастьян Тунман. Закрытая бета открылась в октябре 2025 года для 10 000 человек из листа ожидания, в феврале 2026 года скачать его смог любой, а 26 октября 2026 года вышла версия 1.0.",
+    "Вместо одного ассистента здесь компаньоны: Sales Sally, Talent Theo и другие, у каждого своя работа, память и внешность. Они работают во вкладках, где вы уже вошли, по расписанию или по событию, и спрашивают разрешения, прежде чем что-то отправить или опубликовать."
+   ],
+   "f": [
+    "В версии 1.0 компаньоны получили лица, которые вы рисуете сами, и площадь, где они отдыхают между задачами.",
+    "Работа стоит кредитов: бесплатно 500 в месяц, а тариф Full-time на 75 000 кредитов стоит 250 долларов.",
+    "Созвоны в Zoom, Teams и Meet он записывает прямо на компьютере, без бота в звонке."
+   ]
+  },
+  "en": {
+   "h": "A browser staffed by AI teammates with names and faces.",
+   "s": [
+    "Strawberry was founded in Stockholm in 2023 by Charles Maddock, Arian Hanifi and Sebastian Thunman. The closed beta opened in October 2025 to 10,000 people from the waiting list, anyone could download it from February 2026, and version 1.0 came out on 26 October 2026.",
+    "Instead of one assistant there are companions: Sales Sally, Talent Theo and others, each with a job, a memory and a look of its own. They work in the tabs you are already signed in to, on a schedule or when something happens, and ask before they send or post anything."
+   ],
+   "f": [
+    "Version 1.0 gave the companions faces you design yourself and a plaza to hang out in between jobs.",
+    "Work costs credits: 500 a month for free, while the Full-time plan with 75,000 credits costs $250.",
+    "It records Zoom, Teams and Meet calls right on your computer, with no bot joining the call."
+   ]
+  },
+  "sources": [
+   "https://strawberrybrowser.com/",
+   "https://strawberrybrowser.com/about-us",
+   "https://strawberrybrowser.com/press",
+   "https://thenextweb.com/news/strawberry-ai-browser-1-0-launch",
+   "https://tech.eu/2026/10/26/swedish-ai-browser-strawberry-takes-on-us-ai-heavy-hitters-as-comes-out-of-beta/",
+   "https://madrobot.blog/2026/11/01/strawberry-ai-browser-100-leads-5-minutes/"
+  ],
+  "sim": {
+   "skin": "Strawberry",
+   "desk": "macos",
+   "ver": "Strawberry 1.0",
+   "year": 2026,
+   "caps": "modern"
+  },
+  "mk": [
+   "#fff4ef",
+   "#e8513a",
+   "St",
+   "s"
+  ]
  }
 ]

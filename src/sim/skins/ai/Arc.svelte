@@ -1,6 +1,6 @@
 <!--
-  Arc (The Browser Company), macOS, 2026, and the browsers that carry it on: Cra, Ardia, Crest, Nook,
-  Ora, Zephium. What each of them does differently is in arc/kin.ts. The sidebar is the browser: Favorites shared by every
+  Arc (The Browser Company), macOS, 2026, and the browsers that carry it on: Cra, Ardia, Crest, Dew,
+  Nook, Ora, Radian, Yab, Zephium. What each of them does differently is in arc/kin.ts. The sidebar is the browser: Favorites shared by every
   space, then the space's Pinned tabs, then Today tabs that archive themselves after a set time.
   Spaces have their own colours and are switched by swiping. Cmd+T opens the command bar; Split
   View, Peek, Little Arc, Boosts and the Library all work on the simulated web.
@@ -41,6 +41,8 @@
   const t = (ru: string, en: string) => sim.t(ru, en);
   // svelte-ignore state_referenced_locally
   const k = kinOf(b.id);
+  /** What the browser calls two pages side by side. */
+  const sv = k.splitName ?? "Split View";
   const tt = (p: Pair) => t(p[0], p[1]);
   // svelte-ignore state_referenced_locally
   sim.start = k.work ? "newtab" : "home.ice/";
@@ -363,7 +365,7 @@
   }
 
   const actions = $derived<CmdAction[]>([
-    ...(k.split ? [{ id: "split", label: t("Новый Split View", "New Split View"), icon: "columns", keys: "⌃⇧=", run: newSplit }] : []),
+    ...(k.split ? [{ id: "split", label: t(`Новый ${sv}`, `New ${sv}`), icon: "columns", keys: "⌃⇧=", run: newSplit }] : []),
     ...(k.little ? [{ id: "little", label: t(`Новое окно ${k.little}`, `New ${k.little}`), icon: "app-window", keys: "⌥⌘N", run: () => (little = "") }] : []),
     ...(k.ask ? [{ id: "ask", label: t(`Спросить ${k.ask} о странице`, `Ask ${k.ask} about this page`), icon: "sparkle", keys: "⌘E", run: () => (asking = true) }] : []),
     ...(k.work ? [{ id: "work", label: t("Открыть Work", "Open Work"), icon: "briefcase", run: () => (working = true) }] : []),
@@ -394,7 +396,7 @@
   function tabMenu(e: MouseEvent, x: Tab) {
     const active = sim.tab === x;
     ctx(e, [
-      ...(k.split ? [{ label: t("Открыть в Split View", "Open in Split View"), icon: "columns", disabled: active || !!split, act: () => splitWith(x) }] : []),
+      ...(k.split ? [{ label: t(`Открыть в ${sv}`, `Open in ${sv}`), icon: "columns", disabled: active || !!split, act: () => splitWith(x) }] : []),
       { label: t("Закрепить", "Pin Tab"), icon: "push-pin", act: () => pinTab(x) },
       { label: t("В избранное", "Add to Favorites"), icon: "star", act: () => favTab(x) },
       { label: tt(k.w.into), icon: "squares-four", disabled: spaces.length < 2, sub: moveTo(x) },
@@ -408,7 +410,7 @@
   function pinMenu(e: MouseEvent, p: Pin, fav: boolean) {
     const x = bound(p.id);
     ctx(e, [
-      ...(k.split ? [{ label: t("Открыть в Split View", "Open in Split View"), icon: "columns", disabled: !x || sim.tab === x || !!split, act: () => x && splitWith(x) }] : []),
+      ...(k.split ? [{ label: t(`Открыть в ${sv}`, `Open in ${sv}`), icon: "columns", disabled: !x || sim.tab === x || !!split, act: () => x && splitWith(x) }] : []),
       ...(x && urlOf(x) !== p.url ? [{ label: t("Вернуть закреплённый адрес", "Back to Pinned URL"), icon: "arrow-u-up-left", act: () => { select(x); sim.go(p.url); } }] : []),
       { label: t("Переименовать...", "Rename..."), icon: "pencil-simple", act: () => sim.prompt(t("Название", "Title"), p.title, (v) => { if (v.trim()) p.title = v.trim(); }, { title: k.name }) },
       fav ? { label: t("Убрать из избранного", "Remove from Favorites"), icon: "star", act: () => unpin(p) } : { label: t("В избранное", "Add to Favorites"), icon: "star", act: () => pinToFav(p) },
@@ -424,7 +426,7 @@
     ctx(e, [
       { label: t("Переименовать...", "Rename..."), icon: "pencil-simple", act: () => sim.prompt(t("Название", "Name"), s.name, (v) => { if (v.trim()) s.name = v.trim(); }, { title: k.name }) },
       { label: t("Значок", "Icon"), icon: s.icon, sub: ICONS.map((ic) => ({ label: ic.replace(/-/g, " "), icon: ic, checked: s.icon === ic, act: () => (s.icon = ic) })) },
-      { label: k.engines ? "Crest Studio" : t("Тема", "Theme"), icon: "palette", sub: THEMES.map((th) => ({ label: t(th.ru, th.en), icon: "circle", checked: !s.bg && s.h1 === th.h1 && s.h2 === th.h2, act: () => { s.h1 = th.h1; s.h2 = th.h2; s.s = th.s; s.bg = undefined; } })) },
+      { label: k.name === "Crest" ? "Crest Studio" : t("Тема", "Theme"), icon: "palette", sub: THEMES.map((th) => ({ label: t(th.ru, th.en), icon: "circle", checked: !s.bg && s.h1 === th.h1 && s.h2 === th.h2, act: () => { s.h1 = th.h1; s.h2 = th.h2; s.s = th.s; s.bg = undefined; } })) },
       { sep: true },
       { label: tt(k.w.newOne), icon: "plus-circle", act: newSpace },
       ...(k.folders ? [{ label: t("Новая папка...", "New Folder..."), icon: "folder-open", act: () => newFolder() }] : []),
@@ -438,7 +440,7 @@
     const items: AItem[] = [
       { label: tt(k.w.newOne), icon: "squares-four", act: newSpace },
       ...(k.folders ? [{ label: t("Новая папка...", "New Folder..."), icon: "folder-open", act: () => newFolder() }] : []),
-      ...(k.split ? [{ label: t("Новый Split View", "New Split View"), icon: "columns", act: newSplit }] : []),
+      ...(k.split ? [{ label: t(`Новый ${sv}`, `New ${sv}`), icon: "columns", act: newSplit }] : []),
       ...(k.little ? [{ label: t(`Новое окно ${k.little}`, `New ${k.little}`), icon: "app-window", act: () => (little = "") }] : []),
       { label: t("Новая вкладка", "New Tab"), icon: "plus", act: () => (cmd = "new") },
     ];
@@ -796,7 +798,7 @@
           {#if !k.mid}{@render siteBtns()}{/if}
         </div>
         {#if k.mid}<span class="tb-r">{@render siteBtns()}</span>{/if}
-        {#if k.split}<button class="ib" class:lit={inSplit} onclick={() => (split ? (split = null) : newSplit())} title="Split View" aria-label="Split View"><Icon name="square-half" /></button>{/if}
+        {#if k.split}<button class="ib" class:lit={inSplit} onclick={() => (split ? (split = null) : newSplit())} title={sv} aria-label={sv}><Icon name="square-half" /></button>{/if}
         {#if sim.tab?.busy}<i class="url-p" style:width="{Math.round((sim.tab.progress || .05) * 100)}%"></i>{/if}
       </div>
     {/if}
@@ -864,7 +866,7 @@
         { label: t("Найти на странице", "Find on Page"), icon: "magnifying-glass", disabled: !isSite, act: () => (finding = true) },
         { label: t("Скопировать ссылку", "Copy URL"), icon: "link", disabled: !isSite, act: copyUrl },
         { label: t("Закрепить или открепить", "Pin or Unpin Tab"), icon: "push-pin", disabled: !isSite, act: togglePin },
-        ...(k.split ? [{ label: t("Новый Split View", "New Split View"), icon: "columns", act: newSplit }] : []),
+        ...(k.split ? [{ label: t(`Новый ${sv}`, `New ${sv}`), icon: "columns", act: newSplit }] : []),
         ...(k.little ? [{ label: k.little, icon: "app-window", act: () => (little = "") }] : []),
         { sep: true },
         { label: tt(k.w.library), icon: "archive", act: () => (lib = true) },

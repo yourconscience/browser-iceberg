@@ -25,6 +25,8 @@ export interface Kin {
   newTabLast?: boolean;
   little: string | null;
   split: boolean;
+  /** What two pages side by side are called, if not Split View. */
+  splitName?: string;
   boosts: boolean;
   folders: boolean;
   /** Old tabs go away by themselves. */
@@ -126,6 +128,32 @@ const KIN: Record<string, Kin> = {
     spaces: [
       { id: "s1", name: ["Главное", "Main"], icon: "planet", h1: 30, h2: 28, s: .6, bg: ["linear-gradient(180deg, #fbf5ee, #f7ece0)", "linear-gradient(180deg, #1c1a19, #141414)"] },
       { id: "s2", name: ["Чтение", "Reading"], icon: "book-open-text", h1: 205, h2: 186, s: .5 },
+    ],
+  },
+  dew: {
+    ...ARC, name: "Dew", bar: "top", mid: true, favCols: 3, head: "bare", darkSide: true, little: "Mini-window", splitName: "Side Page", boosts: false, timer: false, blocker: true, ask: "Dew", folder: ROOTS, pins: pins("dew", "Dew"),
+    favs: [...FAVS, { id: "f5", url: "penguin.ice/", title: PENGUIN }, { id: "f6", url: "wiki.ice/tree", title: TREE }],
+    w: { one: ["Рабочее пространство", "Workspace"], gen: ["рабочего пространства", "workspace"], many: ["Рабочие пространства", "Workspaces"], newOne: ["Новое рабочее пространство", "New Workspace"], into: ["Перенести в рабочее пространство", "Move to Workspace"], library: ["Библиотека", "Library"], archive: ["Готово", "Done"], archived: ["Страницы отмечены как готовые", "Pages marked done"], clear: ["Очистить", "Clear"] },
+    field: ["Найти страницу, команду или сайт", "Find a page, command or site"], empty: { h: ["Добро пожаловать в Dew", "Welcome to Dew"], p: ["Спокойный дом для интернета.", "A calm home for the internet."] },
+    spaces: [
+      { id: "s1", name: ["Дом", "Home"], icon: "house-simple", h1: 38, h2: 210, s: .45, bg: ["linear-gradient(180deg, #4d525a, #5d5a52 55%, #6c6250)", "linear-gradient(180deg, #24262b, #2d2b27 55%, #352f27)"] },
+      { id: "s2", name: ["Студия", "Studio"], icon: "palette", h1: 28, h2: 350, s: .6 },
+    ],
+  },
+  radian: {
+    ...ARC, name: "Radian", little: null, split: false, boosts: false, timer: false, folder: ROOTS, pins: pins("radian", "Radian"),
+    field: ["Поиск или адрес", "Search or type a URL"], empty: { p: NOTHING },
+    spaces: [
+      { id: "s1", name: ["Личное", "Personal"], icon: "user", h1: 24, h2: 260, s: .35, bg: ["linear-gradient(180deg, #f3ebe4, #eee8ef 60%, #e9e9f2)", "linear-gradient(180deg, #2b2a2e, #242427 60%, #1e1e21)"] },
+      { id: "s2", name: ["Работа", "Work"], icon: "briefcase", h1: 214, h2: 228, s: .55 },
+    ],
+  },
+  yab: {
+    ...ARC, name: "Yab", little: null, blocker: true, engines: true, ask: "Yab", timer: false, folder: ROOTS, pins: pins("yab", "Yab"),
+    field: ["Адрес или поиск", "Search or enter address"], empty: { p: NOTHING },
+    spaces: [
+      { id: "s1", name: ["Работа", "Work"], icon: "briefcase", h1: 232, h2: 218, s: .55, bg: ["linear-gradient(180deg, #d9ddfb, #e4e6fb 60%, #eceefb)", "linear-gradient(180deg, #1f2233, #1b1d2a 60%, #181a24)"] },
+      { id: "s2", name: ["Личное", "Personal"], icon: "house-simple", h1: 18, h2: 344, s: .7 },
     ],
   },
   zephium: {

@@ -58,6 +58,17 @@ Agentic browsers, current alternatives and legends of the 2000s, picked by the s
 | camino | Camino | Gecko | 2002-02-13 | dead 2013-05-30 | 1 | Users were never counted. In a talk at Google in 2007 project lead Mike Pinkerton gave a very rough guess of 200,000 to 250,000 users over all versions, from 100,000 to 200,000 downloads per release. ([source](https://caminobrowser.org/releases/0.1/)) |
 | icab | iCab | own (iCab) | 1999-02 | alive | 1 | Unmeasured: in 2011 the author said he never kept statistics for the Mac version. Version 6.3.7 came out on 10 April 2026. ([source](https://icab.de/news.html)) |
 
+## Added on 2026-12-22 (4)
+
+Browsers from two browser tier lists posted on X that day that the iceberg did not have yet. The tier lists named Radian without a link; the one meant is radian.to (Lustral Studio), the one people on X tag with its maker, not the unrelated open-source Arc clone of the same name on GitHub.
+
+| id | Name | Line | Born | Status | Bracket | Evidence |
+|---|---|---|---|---|---|---|
+| dew | Dew | Blink | 2026-12-01 | alive | 1 | Users unmeasured. GitHub: 159 stars on 2026-12-22; the repository opened on 7 December 2026. ([source](https://github.com/computer-agent-labs/dew)) |
+| yab | Yab | WebKit, Blink since 2026-11 | 2026-09-26 | alive | 1 | Users unmeasured. GitHub: 990 stars on 2026-12-22. ([source](https://github.com/yetanotherbrowser/yab)) |
+| radian | Radian | Blink | 2026-12-04 | alive | 1 | Users unmeasured. The public beta went to a first wave of 1,000 people on 4 December 2026; before that more than 70 testers used it as their main browser. ([source](https://radian.to/)) |
+| strawberry | Strawberry | Blink | 2025-10 | alive | 1 | Unmeasured: the company declined to give user counts in November 2026. The closed beta opened in October 2025 to 10,000 people from the waiting list. ([source](https://thenextweb.com/news/strawberry-ai-browser-1-0-launch)) |
+
 ## Rejected or deferred
 
 | Candidate | Why |

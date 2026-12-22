@@ -2682,6 +2682,97 @@
     "https://kyu3.blog.jp/2017-08-29_8936361.html",
     "https://en.wikipedia.org/wiki/Opera_Coast"
    ]
+  },
+  {
+   "id": "lens",
+   "name": "Lens",
+   "nameRu": "Lens",
+   "born": "2026-10-26",
+   "died": null,
+   "status": "alive",
+   "engine": "webkit",
+   "engineName": "WebKit (iOS)",
+   "parents": [
+    {
+     "id": "safari-ios",
+     "kind": "engine"
+    }
+   ],
+   "maker": "Maximos Angelakis, a designer in Athens",
+   "makerRu": "Максимос Ангелакис, дизайнер из Афин",
+   "os": "iOS and iPadOS 26 and later; Lens for Mac in the menu bar",
+   "osRu": "iOS и iPadOS 26 и новее; Lens for Mac в строке меню",
+   "url": "https://lens.maximos.work/",
+   "bracket": 1,
+   "evidence": "Users unmeasured. US App Store: 4.9 stars from 265 ratings (December 2026).",
+   "evidenceSource": "https://apps.apple.com/us/app/lens-simple-private-browser/id6817076945",
+   "simVer": "Lens 1.3 (iPhone, December 2026)",
+   "simYear": 2026,
+   "screen": null,
+   "ru": {
+    "h": "Браузер для iPhone, который дизайнер сделал таким, каким хотел сам.",
+    "s": [
+     "Lens в одиночку сделал Максимос Ангелакис, дизайнер из Афин, без инвесторов и рекламы. Версия 1.0 появилась в App Store 26 октября 2026 года, а 1.3 вышла 18 декабря.",
+     "Lens открывается сразу на поиске, реклама, трекеры и окна про cookie в нём не загружаются, а любой мешающий кусок страницы можно убрать касанием навсегда. Вкладки, которые не открывали сутки, сами уходят в архив. Данных о вас он не собирает совсем: ни аккаунта, ни аналитики."
+    ],
+    "f": [
+     "В App Store он весит 79 МБ, а Chrome 423 МБ, по подсчёту самого Lens.",
+     "Напишите имя сайта и дважды нажмите пробел, и поиск пойдёт внутри этого сайта.",
+     "Кнопки «Спросить ИИ» нет, пока вы сами не выберете Perplexity, ChatGPT, Claude или Google."
+    ]
+   },
+   "en": {
+    "h": "An iPhone browser a designer made the way he always wanted.",
+    "s": [
+     "Lens was made single-handed by Maximos Angelakis, a designer in Athens, with no investors and no ads. Version 1.0 reached the App Store on 26 October 2026, and 1.3 came out on 18 December.",
+     "Lens opens straight to search, ads, trackers and cookie pop-ups never load, and anything on a page that bothers you can be tapped away for good. Tabs left alone for a day slip into the Archive by themselves. It collects no data about you at all: no account, no analytics."
+    ],
+    "f": [
+     "It weighs 79 MB on the App Store against Chrome's 423 MB, by Lens's own count.",
+     "Type a site's name and press space twice, and the search goes inside that site.",
+     "There is no Ask AI button until you pick Perplexity, ChatGPT, Claude or Google yourself."
+    ]
+   },
+   "sources": [
+    "https://lens.maximos.work/",
+    "https://lens.maximos.work/press/",
+    "https://lens.maximos.work/changes/",
+    "https://apps.apple.com/us/app/lens-simple-private-browser/id6817076945"
+   ],
+   "ui": {
+    "platform": "ios",
+    "layout": "The page runs edge to edge; at the bottom three glass buttons: tabs, a wide search pill and a page menu. Search opens over a soft gradient with pins and the field at the bottom.",
+    "palette": {
+     "bg": "#ffffff",
+     "tool": "#f2f2f5",
+     "accent": "#7d8cf5",
+     "ink": "#111111"
+    },
+    "newTab": "Search with the pins.",
+    "features": [
+     {
+      "name": "Site Search",
+      "what": "A site's name and two spaces search inside it."
+     },
+     {
+      "name": "Hide Elements",
+      "what": "Tap anything on a page to hide it for good."
+     },
+     {
+      "name": "Archive",
+      "what": "Tabs left for a day move there."
+     },
+     {
+      "name": "Summaries",
+      "what": "A pinch asks Apple Intelligence for a few lines."
+     }
+    ],
+    "refs": [
+     "https://lens.maximos.work/",
+     "https://lens.maximos.work/press/"
+    ]
+   },
+   "mobileOf": null
   }
  ]
 }
