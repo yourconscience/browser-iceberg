@@ -13,8 +13,10 @@
   $effect(() => {
     const r = el?.getBoundingClientRect(), p = el?.offsetParent?.getBoundingClientRect();
     if (!r || !p) { pos = { x, y }; return; }
-    pos = { x: Math.max(6, Math.min(x, p.width - r.width - 6)), y: Math.max(6, Math.min(y, p.height - r.height - 6)) };
-    side = p.width < 520 ? "below" : pos.x + r.width * 2 > p.width ? "flip" : "";
+    // Reading pos here would make the effect depend on what it writes, and it would never stop.
+    const left = Math.max(6, Math.min(x, p.width - r.width - 6));
+    pos = { x: left, y: Math.max(6, Math.min(y, p.height - r.height - 6)) };
+    side = p.width < 520 ? "below" : left + r.width * 2 > p.width ? "flip" : "";
   });
   $effect(() => {
     const away = (e: PointerEvent) => { if (el && !el.contains(e.target as Node)) onclose(); };

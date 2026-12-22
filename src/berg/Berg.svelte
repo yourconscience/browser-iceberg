@@ -125,7 +125,9 @@
     const moved = shown !== "" && scrollY > 80;
     shown = key;
     draw();
-    if (moved && marks[at]) scrollTo({ top: marks[at].top + Math.min(within, marks[at + 1].top - marks[at].top - 200), behavior: "instant" });
+    // The phones' iceberg has fewer tiers: from the seabed of the other one, land on its own.
+    const to = Math.min(at, tiers.length - 1);
+    if (moved && marks[to]) scrollTo({ top: marks[to].top + Math.min(within, marks[to + 1].top - marks[to].top - 200), behavior: "instant" });
   });
 
   // ---------- depth ----------
@@ -287,7 +289,7 @@
 <svelte:window onscroll={gauge} onwheel={stop} ontouchstart={stop} onpointermove={watch} {onkeydown} />
 
 <div class="page" class:paused inert={paused}>
-  <Header depth={metres(depthNow)} tier={tiers[tierNow][L].n} onsearch={() => (searchOpen = true)} onrandom={random} onhome={home} {onmode} oncurse={curse} />
+  <Header depth={metres(depthNow)} tier={tiers[Math.min(tierNow, tiers.length - 1)][L].n} onsearch={() => (searchOpen = true)} onrandom={random} onhome={home} {onmode} oncurse={curse} />
 
   <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
   <main class="ocean" bind:this={root} class:hl={!!hoverId && rel.size > 0 && !swim} class:open={!!selected} class:cursed={!!look} onclick={onbg}>
