@@ -3080,7 +3080,7 @@
     "Во вкладках может работать ваш собственный Claude или ChatGPT по уже оплаченной подписке, а Claude Code, Codex и Cursor управляют Yab через MCP. Страницы открывает WebKit, а с ноября 2026 года на Apple silicon ещё и Chromium, свой для каждой вкладки или сайта."
    ],
    "f": [
-    "17 ноября 2026 года код открыли под лицензией Apache 2.0.",
+    "В ноябре 2026 года код открыли под лицензией Apache 2.0: Mac, iPhone и Android.",
     "Выпуски выходят почти каждый день: с 26 сентября по 21 декабря их набралось 65.",
     "Агент спрашивает, прежде чем что-то отправить, оплатить или удалить, и никогда не видит приватные вкладки."
    ]
@@ -3092,7 +3092,7 @@
     "Your own Claude or ChatGPT can work in its tabs on the plan you already pay for, and Claude Code, Codex and Cursor drive Yab through MCP. Pages open in WebKit and, since November 2026 on Apple silicon, in Chromium too, chosen per tab or per site."
    ],
    "f": [
-    "On 17 November 2026 the code was opened under the Apache 2.0 licence.",
+    "In November 2026 the code was opened under the Apache 2.0 licence: Mac, iPhone and Android.",
     "Releases come almost daily: from 26 September to 21 December there were 65 of them.",
     "The agent asks before it sends, pays or deletes anything, and never sees a private tab."
    ]
@@ -3101,7 +3101,8 @@
    "https://yetanotherbrowser.com/",
    "https://yetanotherbrowser.com/changelog",
    "https://github.com/yetanotherbrowser/yab",
-   "https://yetanotherbrowser.com/manual/getting-started"
+   "https://yetanotherbrowser.com/manual/getting-started",
+   "https://x.com/yab_browser/status/2122021205116936508"
   ],
   "sim": {
    "skin": "Arc",
