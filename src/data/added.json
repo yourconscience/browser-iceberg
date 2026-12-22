@@ -3119,67 +3119,79 @@
   ]
  },
  {
-  "id": "radian",
-  "name": "Radian",
-  "simVer": "Radian (public beta)",
-  "born": "2026-12-04",
+  "id": "bark",
+  "name": "Bark",
+  "simVer": "Bark 0.2.0",
+  "born": "2026-12-07",
   "died": null,
   "status": "alive",
   "engine": "blink",
-  "engineName": "Blink (Chromium) under a native Swift interface",
+  "engineName": "Blink (Chromium through CEF); WebKit for protected video and for sites set to it",
   "parents": [
+   {
+    "id": "arc",
+    "kind": "idea"
+   },
    {
     "id": "chrome",
     "kind": "engine"
+   },
+   {
+    "id": "safari",
+    "kind": "engine"
    }
   ],
-  "maker": "Lustral Studio AB (Stockholm)",
-  "makerRu": "Lustral Studio AB (Стокгольм)",
-  "os": "macOS",
-  "osRu": "macOS",
-  "url": "https://radian.to/",
+  "maker": "Makisuo (Berlin), open source",
+  "makerRu": "Makisuo (Берлин), открытый код",
+  "os": "macOS 13 and later, Apple silicon; Windows and Linux stay on the Electron version 0.1.32",
+  "osRu": "macOS 13 и новее, Apple silicon; Windows и Linux остались на версии 0.1.32 на Electron",
+  "url": "https://barkbrowser.com/",
   "bracket": 1,
-  "evidence": "Users unmeasured. The public beta went to a first wave of 1,000 people on 4 December 2026; before that more than 70 testers used it as their main browser.",
-  "evidenceSource": "https://radian.to/",
+  "evidence": "Users unmeasured. GitHub: 186 stars on 2026-12-22; the code opened on 9 December 2026.",
+  "evidenceSource": "https://github.com/Makisuo/bark",
   "ru": {
-   "h": "Chromium в интерфейсе, написанном для Mac на Swift.",
+   "h": "Снова Arc, только вкладки с вами делят агенты.",
    "s": [
-    "Radian делает Lustral Studio из Стокгольма. Пару месяцев на нём как на основном браузере сидели больше 70 тестеров, а 4 декабря 2026 года открылась публичная бета: первая волна приглашений ушла тысяче человек, и половина мест была открыта всем.",
-    "Внутри Chromium, поэтому работают расширения из Chrome, а всё вокруг страницы написано на Swift: боковая панель с избранным, папками и пространствами. Аналитики и телеметрии нет, история и настройки остаются на Mac."
+    "Bark показал 7 декабря 2026 года берлинский разработчик Makisuo: Arc закрывался, а ни одна из замен автору не подошла. Через два дня код открыли под лицензией MIT, а 20 декабря вышла версия 0.2.0, уже родная для Mac: интерфейс рисуется через Metal, страницы показывает Chromium, а видео с защитой и выбранные сайты WebKit, с общими куками.",
+    "От Arc здесь боковая панель с избранным, закреплёнными и сегодняшними вкладками, Split View, Peek, бусты и палитра команд. Своё в том, что к браузеру подключают Claude или другого агента через командную строку и MCP. Агент работает в своих вкладках, в фоне и под вашим входом, а перед JavaScript, загрузками, паролями, картами и банками спрашивает. Одна кнопка Stop отключает всех агентов сразу."
    ],
    "f": [
-    "Связку с Apple Passwords и ключи доступа на время беты выключили: Radian ждёт проверки Apple.",
-    "Есть и другой Radian: открытый клон Arc на GitHub, с этим он не связан.",
-    "Бесплатные коды на бету кончились, о чём сайт так и пишет: «We ran out of free codes»."
+    "Движок меняется прямо во вкладке: одна страница в Chromium, соседняя в WebKit. Ролик об этом собрал на X 1733 лайка, в десять раз больше, чем анонс самого браузера.",
+    "На сайте Bark работает сам Bark: тот же код интерфейса, только с ненастоящим движком страниц. Примерно так устроен и этот айсберг.",
+    "Safe Browsing пока нет, так что о вредоносных сайтах и фишинге Bark не предупреждает. Своего менеджера паролей тоже нет: сайт советует поставить расширение своего."
    ]
   },
   "en": {
-   "h": "Chromium inside an interface written for the Mac in Swift.",
+   "h": "Arc again, except agents share the tabs with you.",
    "s": [
-    "Radian is made by Lustral Studio in Stockholm. More than 70 testers used it as their main browser for a couple of months, and on 4 December 2026 the public beta opened: the first wave of invites went to 1,000 people, and half of the places were open to anyone.",
-    "Inside is Chromium, so Chrome extensions work, while everything around the page is written in Swift: a sidebar with Favorites, folders and spaces. There is no analytics or telemetry, and history and settings stay on the Mac."
+    "Bark was shown on 7 December 2026 by Makisuo, a developer in Berlin: Arc was closing and none of the replacements suited its author. Two days later the code opened under the MIT licence, and on 20 December version 0.2.0 came out native to the Mac: the interface is drawn with Metal, pages are Chromium's, and protected video and chosen sites are WebKit's, with one shared set of cookies.",
+    "From Arc it keeps the sidebar of Favorites, Pinned and Today tabs, Split View, Peek, Boosts and the command palette. What is its own: Claude or another agent connects over a command line tool and MCP and works in tabs of its own, in the background and signed in as you, and asks first before JavaScript, uploads, password and card fields, downloads and banks. One Stop button disconnects every agent at once."
    ],
    "f": [
-    "Apple Passwords and passkeys are switched off during the beta while Radian waits for Apple's review.",
-    "There is another Radian, an open-source Arc clone on GitHub; it has nothing to do with this one.",
-    "The free beta codes ran out, and the site says so: “We ran out of free codes.”"
+    "The engine changes inside a tab: one page in Chromium, the next in WebKit. The clip showing it got 1,733 likes on X, ten times the browser's own announcement.",
+    "Bark's website runs Bark itself: the same interface code over a pretend page engine. This iceberg works much the same way.",
+    "There is no Safe Browsing yet, so Bark does not warn about malware or phishing, and no password manager of its own: the site says to bring your password manager's extension."
    ]
   },
   "sources": [
-   "https://radian.to/",
-   "https://github.com/amsultan2010/radian-browser"
+   "https://barkbrowser.com/",
+   "https://github.com/Makisuo/bark",
+   "https://github.com/Makisuo/bark-releases/releases",
+   "https://x.com/makisuo/status/2129984289991426354",
+   "https://x.com/makisuo/status/2131763000776491358",
+   "https://x.com/makisuo/status/2135149919279153638"
   ],
   "sim": {
    "skin": "Arc",
    "desk": "macos",
-   "ver": "Radian (public beta)",
+   "ver": "Bark 0.2.0",
    "year": 2026,
    "caps": "modern"
   },
   "mk": [
-   "linear-gradient(160deg, #3b7de0, #0b2c6e)",
-   "#fff",
-   "Ra",
+   "linear-gradient(160deg, #4a3428, #231a15)",
+   "#f3ece6",
+   "Ba",
    "s"
   ]
  },

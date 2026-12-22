@@ -1,6 +1,6 @@
 <!--
-  Arc (The Browser Company), macOS, 2026, and the browsers that carry it on: Cra, Ardia, Crest, Dew,
-  Nook, Ora, Radian, Yab, Zephium. What each of them does differently is in arc/kin.ts. The sidebar is the browser: Favorites shared by every
+  Arc (The Browser Company), macOS, 2026, and the browsers that carry it on: Ardia, Bark, Cra, Crest,
+  Dew, Nook, Ora, Yab, Zephium. What each of them does differently is in arc/kin.ts. The sidebar is the browser: Favorites shared by every
   space, then the space's Pinned tabs, then Today tabs that archive themselves after a set time.
   Spaces have their own colours and are switched by swiping. Cmd+T opens the command bar; Split
   View, Peek, Little Arc, Boosts and the Library all work on the simulated web.
@@ -29,13 +29,15 @@
   import KinAsk from "./arc/KinAsk.svelte";
   import ZephHome from "./arc/ZephHome.svelte";
   import ZephWork from "./arc/ZephWork.svelte";
+  import BarkAgents from "./arc/BarkAgents.svelte";
+  import { seedTab } from "$sim/skins/ios/parts/phone.svelte";
 
   let { sim, b, compact }: { sim: Sim; b: Browser; compact: boolean } = $props();
 
   interface Space { id: string; name: string; icon: string; h1: number; h2: number; s: number; bg?: Pair }
   interface Pin { id: string; url: string; title: string; space?: string; folder?: string }
   interface Folder { id: string; name: string; space: string; open: boolean }
-  interface Meta { space: string; pin?: string; seen: number; born: number }
+  interface Meta { space: string; pin?: string; seen: number; born: number; agent?: string }
 
   // svelte-ignore state_referenced_locally
   const t = (ru: string, en: string) => sim.t(ru, en);
@@ -129,7 +131,9 @@
   });
 
   const cur = $derived(spaces.find((s) => s.id === space) ?? spaces[0]);
-  const today = $derived(sim.tabs.filter((x) => { const m = meta[x.id]; return m && m.space === space && !m.pin && urlOf(x) !== "newtab"; }).sort((a, z) => meta[z.id].born - meta[a.id].born));
+  const today = $derived(sim.tabs.filter((x) => { const m = meta[x.id]; return m && m.space === space && !m.pin && !m.agent && urlOf(x) !== "newtab"; }).sort((a, z) => meta[z.id].born - meta[a.id].born));
+  const agentTabs = $derived(sim.tabs.filter((x) => meta[x.id]?.agent && meta[x.id].space === space));
+  const agentGroups = $derived([...new Set(agentTabs.map((x) => meta[x.id].agent!))].map((g) => ({ g, tabs: agentTabs.filter((x) => meta[x.id].agent === g) })));
   const spacePins = $derived(pins.filter((p) => p.space === space && !folders.some((f) => f.id === p.folder)));
   const spaceFolders = $derived(folders.filter((f) => f.space === space));
   const host = $derived(hostOf(sim.url));
@@ -298,6 +302,20 @@
   let dir = $state(1);
   let asking = $state(false);
   let working = $state(false);
+  // Bark: agents work in tabs of their own, opened in the background; the sidebar shows them apart.
+  let agentsOpen = $state(false);
+  const agentsWere = () => sim.getState("agents.on", false);
+  let agentsOn = $state(agentsWere());
+  let agentLive = $state(false);
+  let agentPanel = $state<{ stop: () => void }>();
+  $effect(() => sim.setState("agents.on", agentsOn));
+  function spawnAgentTab(url: string, group: string) {
+    if (sim.tabs.some((y) => meta[y.id]?.agent && urlOf(y) === url)) return;
+    sim.tabs.push(Object.assign(seedTab(sim, url), { busy: true, progress: .35 }));
+    const x = sim.tabs[sim.tabs.length - 1];
+    meta[x.id] = { space, seen: Date.now(), born: Date.now(), agent: group };
+    sim.later(() => { x.busy = false; x.progress = 1; }, 700);
+  }
   let guard = $state(false);
   let root = $state<HTMLDivElement>();
   let toastT: ReturnType<typeof setTimeout> | undefined;
@@ -369,6 +387,7 @@
     ...(k.little ? [{ id: "little", label: t(`Новое окно ${k.little}`, `New ${k.little}`), icon: "app-window", keys: "⌥⌘N", run: () => (little = "") }] : []),
     ...(k.ask ? [{ id: "ask", label: t(`Спросить ${k.ask} о странице`, `Ask ${k.ask} about this page`), icon: "sparkle", keys: "⌘E", run: () => (asking = true) }] : []),
     ...(k.work ? [{ id: "work", label: t("Открыть Work", "Open Work"), icon: "briefcase", run: () => (working = true) }] : []),
+    ...(k.agents ? [{ id: "agents", label: agentsOn ? t("Агенты", "Agents") : t("Включить управление агентами", "Turn On Agent Control"), icon: "robot", run: () => (agentsOpen = true) }] : []),
     ...(k.barMoves ? [{ id: "bar", label: bar === "top" ? t("Адрес в боковую панель", "Move Address Bar to Sidebar") : t("Адрес над страницей", "Move Address Bar over the Page"), icon: "layout", run: () => (bar = bar === "top" ? "side" : "top") }] : []),
     ...(isSite ? [
       ...(k.boosts ? [{ id: "boost", label: t("Буст для этого сайта", "Boost this site"), icon: "paint-brush", run: openBoost }] : []),
@@ -711,6 +730,10 @@
           </div>
           <div class="today" class:drop={over === "today"} {...dz("today")}>
             {#if !k.newTabLast}{@render newRow()}{/if}
+            {#each agentGroups as a (a.g)}
+              <div class="agent-g"><div class="agent-h"><i></i><span>{a.g}</span><small>{a.tabs.length}</small></div>
+                {#each a.tabs as x (x.id)}{@render row(x, x.title, {})}{/each}</div>
+            {/each}
             {#if inSplit || splitTabs.length === 2}
               <div class="row split" class:on={inSplit}>
                 {#each splitTabs as x, k (x.id)}
@@ -728,10 +751,14 @@
         </div>
       {/key}
     </div>
+    {#if k.agents && agentLive}
+      <div class="agent-s"><button class="agent-st" onclick={() => (agentsOpen = true)}><Icon name="robot" />{t(`Агент подключён · вкладок: ${agentTabs.length}`, `Agent connected · ${agentTabs.length} tabs`)}</button><button class="agent-stop" onclick={() => agentPanel?.stop()}>Stop</button></div>
+    {/if}
     <div class="s-bot">
       {#if k.foot === "crest"}{@render sideBtn()}
       {:else if k.favDock}<button class="ib" onclick={spaceMenu} title={cur.name} aria-label={tt(k.w.one)}><Icon name="user" /></button>
       {:else}{@render libBtn()}{/if}
+      {#if k.agents}<button class="ib" class:lit={agentsOpen} onclick={() => { agentsOpen = !agentsOpen; drawer = false; }} title={t("Агенты", "Agents")} aria-label={t("Агенты", "Agents")}><Icon name="robot" /></button>{/if}
       {#if k.ask && !k.favDock}<button class="ib" class:lit={asking} onclick={() => { asking = !asking; drawer = false; }} title={t("Чат о странице", "Chat about the page")} aria-label={t("Чат о странице", "Chat about the page")}><Icon name="star-four" /></button>{/if}
       <div class="dots">
         {#if k.favDock}
@@ -848,6 +875,8 @@
     {#if toast}<div class="toast" role="status">{toast}</div>{/if}
   </main>
   {#if asking}<KinAsk {sim} name={k.ask!} {compact} onclose={() => (asking = false)} onopen={(u) => { working = false; open(u); }} />{/if}
+  {#if k.agents}<BarkAgents bind:this={agentPanel} {sim} {compact} open={agentsOpen} on={agentsOn} ontoggle={(v) => (agentsOn = v)} onspawn={spawnAgentTab}
+    onlive={(v) => { agentLive = v; if (!v) say(t("Агенты отключены", "Agents disconnected")); }} onneed={() => { agentsOpen = true; drawer = false; }} onclose={() => (agentsOpen = false)} />{/if}
 
   {#if compact}
     <nav class="cbar">
@@ -949,6 +978,11 @@
   .newt :global(svg) { width: 16px; }
   .divider { display: flex; align-items: center; gap: 6px; height: 26px; margin: 4px 2px; }
   .divider i { flex: 1; height: 1px; background: var(--line); }
+  .agent-g { margin: 4px 0; padding-left: 4px; border-left: 2px solid #9b7bf0; }
+  .agent-h { display: flex; align-items: center; gap: 7px; height: 26px; padding: 0 8px; font-size: 12px; font-weight: 600; } .agent-h i { width: 6px; height: 6px; border-radius: 50%; background: #9b7bf0; } .agent-h span { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } .agent-h small { color: var(--ink2); font-weight: 500; }
+  .agent-s { flex: none; display: flex; align-items: center; gap: 6px; margin: 6px 0 4px; padding: 4px 4px 4px 8px; border-radius: 10px; background: var(--hov); }
+  .agent-st { flex: 1; min-width: 0; display: flex; align-items: center; gap: 7px; height: 26px; border: 0; background: none; color: var(--ink); font-size: 12px; cursor: pointer; text-align: left; white-space: nowrap; overflow: hidden; }
+  .agent-stop { height: 24px; padding: 0 9px; border: 0; border-radius: 6px; background: #e0784a; color: #fff; font-size: 12px; font-weight: 600; cursor: pointer; }
   .tmr, .clr { display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 6px; border: 0; border-radius: 6px; background: none; color: var(--ink2); font-size: 11.5px; font-weight: 550; cursor: pointer; }
   .tmr:hover, .clr:hover { background: var(--hov); color: var(--ink); }
   .split { display: flex; padding: 0 4px 0 4px; gap: 0; }

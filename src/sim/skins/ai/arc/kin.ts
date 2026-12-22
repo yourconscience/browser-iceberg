@@ -36,6 +36,8 @@ export interface Kin {
   /** A chat about the page: its name. */
   ask?: string;
   work?: boolean;
+  /** Agents connected from outside work in tabs of their own (Bark). */
+  agents?: boolean;
   /** What a space is called: "пространство" or "профиль". */
   w: { one: Pair; gen: Pair; many: Pair; newOne: Pair; into: Pair; library: Pair; archive: Pair; archived: Pair; clear: Pair };
   field: Pair;
@@ -140,12 +142,12 @@ const KIN: Record<string, Kin> = {
       { id: "s2", name: ["Студия", "Studio"], icon: "palette", h1: 28, h2: 350, s: .6 },
     ],
   },
-  radian: {
-    ...ARC, name: "Radian", little: null, split: false, boosts: false, timer: false, folder: ROOTS, pins: pins("radian", "Radian"),
-    field: ["Поиск или адрес", "Search or type a URL"], empty: { p: NOTHING },
+  bark: {
+    ...ARC, name: "Bark", little: null, darkSide: true, blocker: true, engines: true, agents: true, folder: ROOTS, pins: pins("bark", "Bark"),
+    empty: { p: NOTHING },
     spaces: [
-      { id: "s1", name: ["Личное", "Personal"], icon: "user", h1: 24, h2: 260, s: .35, bg: ["linear-gradient(180deg, #f3ebe4, #eee8ef 60%, #e9e9f2)", "linear-gradient(180deg, #2b2a2e, #242427 60%, #1e1e21)"] },
-      { id: "s2", name: ["Работа", "Work"], icon: "briefcase", h1: 214, h2: 228, s: .55 },
+      { id: "s1", name: ["Личное", "Personal"], icon: "house", h1: 22, h2: 16, s: .35, bg: ["linear-gradient(180deg, #4a3428, #3b2a21 60%, #30231c)", "linear-gradient(180deg, #33251d, #2a1f19 60%, #231a15)"] },
+      { id: "s2", name: ["Работа", "Work"], icon: "briefcase", h1: 262, h2: 230, s: .4, bg: ["linear-gradient(180deg, #2f2c46, #28253b 60%, #221f32)", "linear-gradient(180deg, #23212f, #1d1b27 60%, #181620)"] },
     ],
   },
   yab: {

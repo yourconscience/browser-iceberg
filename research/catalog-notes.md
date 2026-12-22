@@ -60,14 +60,21 @@ Agentic browsers, current alternatives and legends of the 2000s, picked by the s
 
 ## Added on 2026-12-22 (4)
 
-Browsers from two browser tier lists posted on X that day that the iceberg did not have yet. The tier lists named Radian without a link; the one meant is radian.to (Lustral Studio), the one people on X tag with its maker, not the unrelated open-source Arc clone of the same name on GitHub.
+Browsers from two browser tier lists posted on X that day that the iceberg did not have yet. The tier lists also named Radian without a link (radian.to by Lustral Studio, not the unrelated open-source Arc clone of the same name on GitHub); it was added and swapped for Bark the same day, see below.
 
 | id | Name | Line | Born | Status | Bracket | Evidence |
 |---|---|---|---|---|---|---|
 | dew | Dew | Blink | 2026-12-01 | alive | 1 | Users unmeasured. GitHub: 159 stars on 2026-12-22; the repository opened on 7 December 2026. ([source](https://github.com/computer-agent-labs/dew)) |
 | yab | Yab | WebKit, Blink since 2026-11 | 2026-09-26 | alive | 1 | Users unmeasured. GitHub: 990 stars on 2026-12-22. ([source](https://github.com/yetanotherbrowser/yab)) |
-| radian | Radian | Blink | 2026-12-04 | alive | 1 | Users unmeasured. The public beta went to a first wave of 1,000 people on 4 December 2026; before that more than 70 testers used it as their main browser. ([source](https://radian.to/)) |
 | strawberry | Strawberry | Blink | 2025-10 | alive | 1 | Unmeasured: the company declined to give user counts in November 2026. The closed beta opened in October 2025 to 10,000 people from the waiting list. ([source](https://thenextweb.com/news/strawberry-ai-browser-1-0-launch)) |
+
+## Swapped on 2026-12-22
+
+Bark took Radian's place, so the count stays at 100. Both wrap Chromium in an interface written for the Mac, but Radian is a closed beta with no measured users, while Bark has open code (MIT), switches a tab between Chromium and WebKit, and lets agents work in tabs of their own.
+
+| id | Name | Line | Born | Status | Bracket | Evidence |
+|---|---|---|---|---|---|---|
+| bark | Bark | Blink, WebKit per tab | 2026-12-07 | alive | 1 | Users unmeasured. GitHub: 186 stars on 2026-12-22; the code opened on 9 December 2026. ([source](https://github.com/Makisuo/bark)) |
 
 ## Rejected or deferred
 
@@ -77,6 +84,7 @@ Browsers from two browser tier lists posted on X that day that the iceberg did n
 | Huawei Browser | Not on Google Play, no public user numbers found. |
 | Opera Air | Opera does not report its users separately ([20-F](https://www.sec.gov/Archives/edgar/data/1737450/000173745026000005/opra-20251231.htm)); less distinct than GX and Neon. |
 | Thorium (added 2026-12-21) | 7.7k stars ([GitHub](https://github.com/Alex313031/thorium)); performance-tuned Chromium, close to Supermium and ungoogled-chromium, which are more distinct. |
+| Radian (swapped out 2026-12-22) | Closed public beta for 1,000 people from 4 December 2026, users unmeasured ([radian.to](https://radian.to/)); Bark tells the same story of a Mac interface around Chromium with open code and agents. |
 | Min | 9.3k stars ([GitHub](https://github.com/minbrowser/min)); Electron shell, low measured use. Next in line if a 26th slot opens. |
 | Mercury | 1.5k stars ([GitHub](https://github.com/Alex313031/Mercury)); low measured use, overlaps LibreWolf and Waterfox. |
 | GNU IceCat | No usage data found; overlaps LibreWolf. |

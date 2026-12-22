@@ -29,8 +29,8 @@ SKIN = {
     # Chromium relatives with their own skins in chromium/ (parts in chromium/thorium, mighty, beaker).
     "thorium": ("Thorium", "win11", "Th", "c"), "mighty": ("Mighty", "macos", "M", "s"), "beaker": ("Beaker", "macos", "Bk", "s"),
     "sigmaos": ("SigmaOS", "macos", "Σ", "s"),
-    # Added on 2026-12-22: two more of Arc's heirs and Radian on the shared skin, Strawberry with its companions.
-    "dew": ("Arc", "macos", "De", "s"), "yab": ("Arc", "macos", "Ya", "c"), "radian": ("Arc", "macos", "Ra", "s"),
+    # Added on 2026-12-22: three more of Arc's heirs on the shared skin (Bark replaced Radian), Strawberry with its companions.
+    "dew": ("Arc", "macos", "De", "s"), "yab": ("Arc", "macos", "Ya", "c"), "bark": ("Arc", "macos", "Ba", "s"),
     "strawberry": ("Strawberry", "macos", "St", "s"),
     # Classics of the 2000s, each on the desktop of its year.
     "camino": ("Camino", "aqua", "Ca", "c"), "icab": ("ICab", "aqua", "iC", "s"), "flock": ("Flock", "winxp", "Fk", "c"),
@@ -46,7 +46,7 @@ MARK = {"ora": ("linear-gradient(160deg, #3a3a3c, #0c0c0d)", "#fff"), "zephium":
         "camino": ("radial-gradient(circle at 38% 32%, #9fd0ff, #2b65c8 62%, #133a7c)", "#fff"), "icab": ("linear-gradient(160deg, #ffe066, #e2a400)", "#1b1b1b"),
         "flock": ("linear-gradient(160deg, #7db8ff, #2f6fd0 70%)", "#fff"),
         "dew": ("linear-gradient(170deg, #f6c06a, #e98a6b 55%, #8fb3d9)", "#fff"), "yab": ("linear-gradient(160deg, #8fd3ff, #2a7ae2)", "#fff"),
-        "radian": ("linear-gradient(160deg, #3b7de0, #0b2c6e)", "#fff"), "strawberry": ("#fff4ef", "#e8513a")}
+        "bark": ("linear-gradient(160deg, #4a3428, #231a15)", "#f3ece6"), "strawberry": ("#fff4ef", "#e8513a")}
 SCREEN = {"supermium": [1366, 768], "camino": [1280, 800], "icab": [1280, 800], "flock": [1280, 800]}
 ENGINE = {"own": "flow"}
 # Engine history beyond the first engine, where it matters for the map.

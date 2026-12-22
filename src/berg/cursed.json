@@ -20,7 +20,8 @@
       ["ardia", "«Touch grass»", "\"Touch grass.\""],
       ["arc", "код Arc закрыт, форкнуть нечего", "Arc is closed source. nothing to fork"],
       ["cra", "Little Arc теперь Little Window", "Little Arc is now Little Window"],
-      ["yab", "ещё один браузер", "yet another browser"]] },
+      ["yab", "ещё один браузер", "yet another browser"],
+      ["bark", "Claude сидит в соседней вкладке", "Claude browses in the next tab"]] },
     { "ru": "собирает браузер из исходников", "en": "compiles their own browser", "lore": [
       ["seamonkey", "его чуть не назвали Buttmonkey", "it was nearly named Buttmonkey"],
       ["konqueror", "дедушка Chrome был файловым менеджером", "Chrome's grandfather was a file manager"],
