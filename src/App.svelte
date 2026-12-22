@@ -11,7 +11,7 @@
   import { byId, editionsOf } from "$lib/catalog";
   import { prefs, type Mode } from "$lib/prefs.svelte";
   import { play } from "$lib/audio";
-  import { count, countErrors, source } from "$lib/count";
+  import { count, countErrors, source, view } from "$lib/count";
   import Berg from "$berg/Berg.svelte";
   import InfoSheet from "$berg/InfoSheet.svelte";
   import SimShell from "$sim/SimShell.svelte";
@@ -48,6 +48,7 @@
   const running = $derived(route.view === "run" ? route.id : null);
   $effect(() => { if (running) count(`run ${running}`); });
   countErrors(() => running ?? "berg");
+  $effect(() => view(route.view === "run" ? `/run/${route.id}` : route.id ? `/b/${route.id}` : "/"));
 
   const VT = "browser-window";
   const shellEl = () => document.querySelector<HTMLElement>(".shell");

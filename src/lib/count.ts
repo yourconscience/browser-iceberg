@@ -44,3 +44,29 @@ export function countErrors(where: () => string) {
   addEventListener("error", (e) => report(!!e.filename && !e.filename.startsWith(location.origin)));
   addEventListener("unhandledrejection", (e) => report(/-extension:\/\//.test(String(e.reason?.stack ?? ""))));
 }
+
+// ---------- Umami ----------
+// The tracker (/floe.js, loaded in index.html) counts pages and catches uncaught errors with their
+// stack. Hash routes are reported as paths (#/run/arc as /run/arc): Umami does not count a change of
+// the hash alone. Without the tracker (a blocker, the desktop app, a local build) nothing happens.
+type Umami = {
+  track: (p: (payload: Record<string, unknown>) => Record<string, unknown>) => Promise<void>;
+  captureException?: (e: unknown, o?: { tags?: Record<string, string> }) => Promise<void>;
+};
+const umami = () => (globalThis as { umami?: Umami }).umami;
+const ref = (new URLSearchParams(location.search).get("ref") ?? "").toLowerCase();
+let tagged = false;
+
+/** A page view. The first one carries the ?ref= of the link as utm_source. */
+export function view(path: string) {
+  const u = umami();
+  if (!u) return;
+  const from = !tagged && /^[a-z]{1,12}$/.test(ref) ? `?utm_source=${ref}` : "";
+  tagged = true;
+  void u.track((p) => ({ ...p, url: path + from, title: document.title }));
+}
+
+/** An error the site caught itself, with the browser it happened in. */
+export function report(e: unknown, browser: string) {
+  void umami()?.captureException?.(e, { tags: { browser } });
+}

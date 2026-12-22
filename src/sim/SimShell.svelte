@@ -9,7 +9,7 @@
   import { prefs, tr } from "$lib/prefs.svelte";
   import { play, stopAll, type SoundName } from "$lib/audio";
   import { loadSkin, loadDesk } from "./registry";
-  import { count } from "$lib/count";
+  import { count, report } from "$lib/count";
   import { bridge } from "$lib/web/real";
   import Screen from "./Screen.svelte";
   import Hud from "./Hud.svelte";
@@ -39,14 +39,14 @@
       Skin = s.c; fallback = s.fallback; Desk = d;
       const snd = BOOT[b.sim.desk];
       if (snd) play(snd);
-    }, () => {
+    }, (e) => {
       // A page opened before a deploy asks for file names that may be gone, and a phone can
       // drop a request. One reload fetches the current files; after that, say so and offer it.
       const key = "reloaded:" + b.id;
       let again = false;
       try { again = !sessionStorage.getItem(key); sessionStorage.setItem(key, "1"); } catch { /* private mode */ }
       if (again) location.reload();
-      else if (alive) { failed = true; count(`err ${b.id}`); }
+      else if (alive) { failed = true; count(`err ${b.id}`); report(e, b.id); }
     });
     return () => { alive = false; };
   });
