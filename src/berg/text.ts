@@ -11,7 +11,7 @@ export const REPO = "https://github.com/yourconscience/browser-iceberg";
 export const bracketText = (n: number) =>
   [
     "",
-    tr("меньше 0,5 млн или не измерено", "under 0.5M or unmeasured"),
+    tr("меньше 0,5 млн", "under 0.5M"),
     tr("0,5-5 млн", "0.5-5M"),
     tr("5-50 млн", "5-50M"),
     tr("50-500 млн", "50-500M"),
@@ -19,7 +19,15 @@ export const bracketText = (n: number) =>
   ][n] ?? "";
 
 /** True when the catalogue says nobody has counted the users. */
-export const unmeasured = (b: Browser) => !b.evidence || /unmeasured|users unmeasured/i.test(b.evidence);
+export const unmeasured = (b: Browser) => !b.evidence || /unmeasured|^no (current user|public release)/i.test(b.evidence);
+/** What the card says about popularity. Nothing when the note only says that nobody counted. */
+export const popularityNote = (b: Browser) => {
+  const e = b.evidence ?? "";
+  if (!unmeasured(b)) return e;
+  if (/^unmeasured/i.test(e)) return "";
+  const rest = e.replace(/^([a-z ]*unmeasured|no current user counts)[^.:;]*[.:;] */i, "");
+  return rest === e || /GitHub|Flathub|Google Play|App Store|install|download|million|used by/.test(rest) ? rest[0].toUpperCase() + rest.slice(1) : "";
+};
 
 export const plural = (n: number, one: string, few: string, many: string) => {
   const m10 = n % 10, m100 = n % 100;

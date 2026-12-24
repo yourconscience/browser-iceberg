@@ -293,13 +293,11 @@ const kind = (k, lang) => KINDS[k][lang];
 function family(c, b) {
   const { L, lang } = c;
   const ps = parentsOf(b.id), cs = childrenOf(b.id), ext = EXTERNAL[b.id] || [];
-  if (!ps.length && !cs.length && !ext.length) return `<h2>${L("Родословная", "Family")}</h2><p>${L("Ни родителей, ни потомков на айсберге: самостоятельная ветка.", "No parents or children on the iceberg: a branch of its own.")} <a href="wiki.ice/tree">${L("Всё древо", "The whole tree")}</a></p>`;
-  const all = descendants(b.id).size;
+  if (!ps.length && !cs.length && !ext.length) return "";
   return `<h2>${L("Родословная", "Family")}</h2>
 ${ps.length ? `<p><b>${L("Родители", "Parents")}:</b> ${ps.map(([p, k]) => `${link(p, lang)} (${kind(k, lang)})`).join(", ")}</p>` : ""}
 ${cs.length ? `<p><b>${L("Потомки", "Children")}:</b> ${cs.map(([ch, k]) => `${link(ch, lang)} (${kind(k, lang)})`).join(", ")}</p>` : ""}
 ${ext.length ? `<p><b>${L("Не на айсберге", "Not on the iceberg")}:</b> ${ext.map(esc).join(", ")}</p>` : ""}
-${all > cs.length ? `<p>${L("Всего потомков на айсберге", "Descendants on the iceberg")}: ${all}</p>` : ""}
 <p><a href="wiki.ice/tree">${L("Всё древо браузеров", "The whole family tree")}</a></p>`;
 }
 

@@ -35,8 +35,8 @@
   const total = $derived(browsersOf(prefs.mode).length);
   const title = $derived(prefs.mode === "mobile" ? tr("Айсберг мобильных браузеров", "The Mobile Browser Iceberg") : tr("Айсберг браузеров", "The Browser Iceberg"));
   const lead = $derived(prefs.mode === "mobile"
-    ? tr(`${browsersCount(total)} для телефонов от 1996 года до наших дней. Ныряйте глубже, читайте истории и запускайте любой прямо здесь.`, `${total} phone browsers from 1996 to today. Dive deeper, read their stories and launch any of them right here.`)
-    : tr(`${browsersCount(total)} от 1990 года до наших дней. Ныряйте глубже, читайте истории и запускайте любой прямо здесь.`, `${total} browsers from 1990 to today. Dive deeper, read their stories and launch any of them right here.`));
+    ? tr(`${browsersCount(total)} для телефонов от 1996 года до наших дней. Выберите любой, и он откроется.`, `${total} phone browsers from 1996 to today. Pick one and it opens.`)
+    : tr(`${browsersCount(total)} от 1990 года до наших дней. Выберите любой, и он откроется.`, `${total} browsers from 1990 to today. Pick one and it opens.`));
   // The other iceberg, named on the first screen: on phones its switch sits at the bottom and
   // looks like an app's tab bar, so people who came for Netscape did not find it.
   const FAMOUS: Record<Mode, string[]> = { desktop: ["netscape", "ie", "arc"], mobile: ["safari-ios", "blackberry", "operamini"] };
@@ -316,7 +316,6 @@
                 <span><b>{other === "desktop" ? tr(`Ещё ${browsersCount(otherCount)} для компьютеров`, `${otherCount} more for computers`) : tr(`Ещё ${browsersCount(otherCount)} для телефонов`, `${otherCount} more for phones`)}</b><small>{famous} {tr("и другие", "and more")}</small></span>
                 <Icon name="arrow-right" size="20px" />
               </button>
-              <p class="hint">{tr("Наведите на браузер, чтобы увидеть родню", "Hover a browser to see its relatives")}</p>
             </div>
           {:else}
             <div class="l"><div class="th">
@@ -358,7 +357,7 @@
         <h2>{look ? tr("Дно. Здесь только ты.", "The seabed. Nothing here but you.") : tr("Дно. Глубже браузеров нет.", "The seabed. No browsers go deeper.")}</h2>
         <button class="cta" onclick={home}><Icon name="arrow-up" size="20px" /><span>{tr("Всплыть", "Surface")}</span></button>
         <button class="cta two" onclick={curse}><Icon name={look ? "sun" : "skull"} size="20px" /><span>{look ? tr("Вернуть как было", "Make it normal") : tr("Ещё глубже", "Go deeper")}</span></button>
-        <p>{tr("Интерфейсы воссозданы упрощённо по скриншотам и описаниям, логотипы заменены монограммами. Сайты внутри вымышленные, факты по открытым источникам на декабрь 2026 года.", "Interfaces are simplified recreations based on screenshots and descriptions; logos are replaced with monograms. The sites inside are fictional; facts come from public sources as of December 2026.")}</p>
+        <p>{tr("Интерфейсы воссозданы упрощённо, сайты внутри вымышленные. Проект не связан с создателями браузеров.", "The interfaces are simplified recreations and the sites inside are made up. Not affiliated with the makers of the browsers.")}</p>
         <p>{tr("Шрифт терминалов: PxPlus IBM VGA 8x16, автор VileR,", "Terminal font: PxPlus IBM VGA 8x16 by VileR,")} <a href="https://int10h.org/oldschool-pc-fonts/">int10h.org</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
         <p><a href={REPO} target="_blank" rel="noopener">{tr("Исходный код на GitHub", "Source code on GitHub")}</a> · <a href="https://gamrevinu.com/">gamrevinu.com</a></p>
       </div>
@@ -462,7 +461,6 @@
   .cta:active { transform: scale(.98); }
   .two { background: var(--panel); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-soft), var(--shadow-s); }
   /* On wide screens this link is in the header. */
-  .hint { margin: 18px 0 0; font-size: 13px; color: var(--muted); }
   /* Where the iceberg switch is small or far away: under 1041px, and on touch screens. */
   .other { display: none; align-items: center; gap: 14px; width: 100%; max-width: 440px; min-height: 64px; margin-top: 16px; padding: 10px 16px; border: 1px solid var(--line-soft); border-radius: 18px;
     background: color-mix(in srgb, var(--panel) 72%, transparent); color: var(--ink); text-align: left; font: inherit; cursor: pointer; backdrop-filter: blur(8px); }
@@ -472,7 +470,6 @@
   .other:active { transform: scale(.98); }
   .other:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
   @media (max-width: 1040px), (hover: none) { .other { display: flex; } }
-  @media (hover: none) { .hint { display: none; } }
   .tag { display: flex; gap: 10px; align-items: baseline; width: fit-content; margin: 0 auto 8px; padding: 6px 14px; border-radius: 999px; font-size: 14px; background: var(--chip-bg); color: var(--chip-sub); box-shadow: inset 0 0 0 1px var(--chip-line); }
   .tag b { font: 600 14px/1.4 var(--font-m); color: var(--ink); }
 

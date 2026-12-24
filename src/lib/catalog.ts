@@ -139,7 +139,7 @@ const KEEP: Record<string, Keep> = {
   chrome: { engines: [["blink", 2008]], skin: "Chromium", desk: "win11" },
   safari: { engines: [["webkit", 2003]], skin: "Safari", desk: "macos" },
   firefox: { engines: [["gecko", 2004]], skin: "Firefox", desk: "win11" },
-  edge: { engines: [["edgehtml", 2015], ["blink", 2020]], skin: "Edge", desk: "win11" },
+  edge: { engines: [["blink", 2020]], skin: "Edge", desk: "win11" },
   yandex: { engines: [["blink", 2012]], skin: "Yandex", desk: "win11" },
   opera: { engines: [["blink", 2013]], skin: "Opera", desk: "win11" },
   brave: { engines: [["blink", 2016]], skin: "Brave", desk: "win11" },
@@ -154,8 +154,8 @@ const KEEP: Record<string, Keep> = {
   qutebrowser: { engines: [["webkit", 2014], ["blink", 2017]], skin: "Qute", desk: "linux" },
 };
 
-// The v1 entry "opera" told Opera's whole story from 1995; on the iceberg it is the Blink-era browser.
-const BORN: Record<string, number> = { opera: 2013 };
+// The v1 entries told the whole story, Opera's from 1995 and Edge's from 2015; on the iceberg they are the Chromium browsers.
+const BORN: Record<string, number> = { opera: 2013, edge: 2020 };
 
 type Pop = { bracket?: number; evidence?: string; source?: string };
 const POP = popularity as Record<string, Pop>;

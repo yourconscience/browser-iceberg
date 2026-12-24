@@ -6,13 +6,13 @@
   import { onMount, tick } from "svelte";
   import { fly } from "svelte/transition";
   import type { Browser } from "$lib/catalog";
-  import { browsersOf, editionsOf, EXTERNAL, NOTES, KINDS, childrenOf, descendants, engineById, field, mainLine, nameOf, parentsOf, years } from "$lib/catalog";
+  import { editionsOf, EXTERNAL, NOTES, KINDS, childrenOf, engineById, field, mainLine, nameOf, parentsOf, years } from "$lib/catalog";
   import { prefs, tr } from "$lib/prefs.svelte";
   import { play } from "$lib/audio";
   import { mark } from "$lib/icons.js";
   import Icon from "$lib/Icon.svelte";
   import { orderOf, tierOf } from "./tiers";
-  import { bracketText, browsersCount, host, statusText, unmeasured } from "./text";
+  import { bracketText, host, popularityNote, statusText, unmeasured } from "./text";
 
   interface Props { b: Browser; overlay?: boolean; onlaunch: (id: string) => void; onclose: () => void; onnav: (id: string) => void }
   let { b, overlay = false, onlaunch, onclose, onnav }: Props = $props();
@@ -35,8 +35,8 @@
   const cs = $derived(childrenOf(b.id));
   const ext = $derived(EXTERNAL[b.id] || []);
   const eds = $derived(editionsOf(b));
-  const total = $derived(descendants(b.id).size);
   const noMeasure = $derived(unmeasured(b));
+  const popNote = $derived(popularityNote(b));
   const wiki = $derived(
     L === "ru"
       ? `https://ru.wikipedia.org/w/index.php?search=${encodeURIComponent(nameOf(b, "ru") + " браузер")}`
@@ -137,7 +137,7 @@
         <Icon name="arrow-right" size="15px" />
       </button>
     {/each}
-    <p class="sim">{tr("Симуляция", "Simulation")}: {b.sim.ver}, {b.sim.year}</p>
+    {#if b.sim.year < 2026 || /\d/.test(b.sim.ver)}<p class="sim">{tr("Симуляция", "Simulation")}: {b.sim.ver}, {b.sim.year}</p>{/if}
 
     <p class="lead">{t.h}</p>
     {#each t.s as p}<p class="story">{p}</p>{/each}
@@ -153,19 +153,23 @@
       <a class="src" href={n.source} target="_blank" rel="noopener">{tr("Источник", "Source")}: {host(n.source)}<Icon name="arrow-square-out" size="13px" /></a>
     {/each}
 
-    <h3>{tr("Популярность", "Popularity")}</h3>
-    <div class="pop">
-      <div class="meter" role="img" aria-label={noMeasure ? tr("Не измерено", "Unmeasured") : `${b.bracket} / 5: ${bracketText(b.bracket)}`}>
-        {#each [1, 2, 3, 4, 5] as n}<i class:on={!noMeasure && n <= b.bracket}></i>{/each}
-      </div>
-      <b>{noMeasure ? tr("не измерено", "unmeasured") : bracketText(b.bracket) + tr(" пользователей", " users")}</b>
-    </div>
-    {#if b.evidence}<p class="ev">{b.evidence}</p>{:else}<p class="ev">{tr("Свежих данных о пользователях нет.", "No current user numbers.")}</p>{/if}
-    {#if b.evidenceSource}
-      <a class="src" href={b.evidenceSource} target="_blank" rel="noopener">{tr("Источник", "Source")}: {host(b.evidenceSource)}<Icon name="arrow-square-out" size="13px" /></a>
+    {#if popNote || !noMeasure}
+      <h3>{tr("Популярность", "Popularity")}</h3>
+      {#if !noMeasure}
+        <div class="pop">
+          <div class="meter" role="img" aria-label="{b.bracket} / 5: {bracketText(b.bracket)}">
+            {#each [1, 2, 3, 4, 5] as n}<i class:on={n <= b.bracket}></i>{/each}
+          </div>
+          <b>{bracketText(b.bracket) + tr(" пользователей", " users")}</b>
+        </div>
+      {/if}
+      <p class="ev">{popNote}</p>
+      {#if b.evidenceSource}
+        <a class="src" href={b.evidenceSource} target="_blank" rel="noopener">{tr("Источник", "Source")}: {host(b.evidenceSource)}<Icon name="arrow-square-out" size="13px" /></a>
+      {/if}
     {/if}
 
-    <h3>{tr("Родословная", "Family")}</h3>
+    {#if chain.length > 1 || cs.length || ext.length || ps.length > 1}<h3>{tr("Родословная", "Family")}</h3>{/if}
     {#if chain.length > 1}
       <p class="lab">{tr("Главная линия", "Main line")}</p>
       <ol class="chain">
@@ -190,20 +194,16 @@
       </div>
     {/if}
     {#if cs.length}
-      <p class="lab">{tr("Потомки", "Children")}</p>
+      <p class="lab">{tr("Потомки", "Children")} ({cs.length})</p>
       <div class="chips">
         {#each cs as c (c.b.id)}
           <button class="chip" onclick={() => nav(c.b.id)}>{@html mark(c.b, "cm")}<span>{nameOf(c.b, L)}</span><small>{KINDS[c.kind][L]}</small></button>
         {/each}
       </div>
-      {#if total > cs.length}<p class="note">{tr("Всего потомков на айсберге", "Descendants on the iceberg")}: {total}</p>{/if}
     {/if}
     {#if ext.length}
       <p class="lab">{tr("За пределами айсберга", "Beyond the iceberg")}</p>
       <div class="chips">{#each ext as e}<span class="chip ext">{e}</span>{/each}</div>
-    {/if}
-    {#if chain.length <= 1 && !cs.length && !ext.length && ps.length <= 1}
-      <p class="note">{tr("Самостоятельная ветка: ни родителей, ни потомков на айсберге.", "A branch of its own: no parents or children on the iceberg.")}</p>
     {/if}
 
     <dl class="kv">
@@ -221,7 +221,6 @@
       </ul>
     {/if}
     <a class="wiki" href={wiki} target="_blank" rel="noopener"><Icon name="book-open" size="17px" />{tr("Википедия", "Wikipedia")}<Icon name="arrow-square-out" size="13px" /></a>
-    <p class="foot">{browsersCount(browsersOf(b.form).length)} {tr("на айсберге. Интерфейсы воссозданы по скриншотам и описаниям, логотипы заменены монограммами.", "on the iceberg. Interfaces are recreated from screenshots and descriptions; logos are replaced with monograms.")}</p>
   </div>
 </div>
 
@@ -304,7 +303,6 @@
   .chip small { font: 500 11px/1 var(--font-m); color: var(--muted); }
   .chip.ext { padding: 4px 12px; cursor: default; color: var(--muted); border-style: dashed; }
   .sheet :global(.cm) { --s: 28px; border-radius: 50%; }
-  .note { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
   .kv { margin: 24px 0 0; display: grid; gap: 8px; padding: 14px; border-radius: 14px; background: var(--chip); }
   .kv div { display: grid; grid-template-columns: 110px 1fr; gap: 10px; }
   dt { font-size: 12.5px; color: var(--muted); }
@@ -315,7 +313,6 @@
   .sources span { font-size: 13.5px; font-weight: 600; color: var(--link); }
   .sources small { font: 500 11px/1.35 var(--font-m); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .wiki { margin: 18px 0 0; }
-  .foot { margin: 22px 0 0; font-size: 12px; color: var(--muted); line-height: 1.45; }
   @keyframes fade { from { opacity: 0; } }
 
   @media (max-width: 820px) {
