@@ -17,9 +17,11 @@ export type Fetched = { url: string; status: number; type: string; body: string;
 export interface Bridge {
   /** Running under tools/live-check.mjs. */
   test: boolean;
-  /** Major version of the Chromium inside the app. */
+  /** Major version of the Chromium inside the app; empty on the private web version (server/), which has no engine to lend. */
   chromium: string;
   fetch(profile: string, url: string): Promise<Fetched>;
+  /** Where to load a picture of a period page from, when not from its own address. */
+  picture?(url: string): string;
   /** Load `url`, or step to it when it is entry `index` of the guest's history. "moved" then carries `n`. */
   go(to: { tab: number; url: string; index: number | null; n: number }): Promise<void>;
   stop(tab: number): Promise<void>;

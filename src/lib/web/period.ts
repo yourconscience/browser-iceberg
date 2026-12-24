@@ -4,7 +4,7 @@
 // Content-Security-Policy (electron/main.mjs) would stop a script that got through.
 import DOMPurify from "dompurify";
 import type { Page } from "../sim.svelte";
-import { fromLink } from "./real";
+import { bridge, fromLink } from "./real";
 
 const TAGS = ("a abbr acronym address article aside b big blockquote br button caption center cite code col colgroup dd del details dfn dir div dl dt em fieldset " +
   "figcaption figure font footer form h1 h2 h3 h4 h5 h6 header hr i img input ins kbd label legend li main mark marquee menu nav ol optgroup option p pre q s samp " +
@@ -16,6 +16,8 @@ export const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "
 
 /** Before every id of a real page. */
 export const ID = "real-";
+
+const picture = (u: string) => bridge?.picture?.(u) ?? u;
 
 export interface PeriodOpts {
   /** Address the document came from; relative links start here. */
@@ -62,7 +64,7 @@ export function periodPage(html: string, { base, images }: PeriodOpts): Page {
   for (const f of doc.querySelectorAll("form")) f.setAttribute("action", fromLink(abs(f.getAttribute("action")) ?? base));
   for (const i of doc.querySelectorAll("img")) {
     const u = images ? abs(i.getAttribute("src") || i.getAttribute("data-src")) : null;
-    if (u) { i.setAttribute("src", u); i.setAttribute("loading", "lazy"); } else i.removeAttribute("src");
+    if (u) { i.setAttribute("src", picture(u)); i.setAttribute("loading", "lazy"); } else i.removeAttribute("src");
   }
   // The only addresses left are http(s) ones, with the scheme or as "host.name/path".
   const clean = DOMPurify.sanitize(doc.body?.innerHTML ?? "", {
@@ -82,7 +84,7 @@ export function answerPage(r: { url: string; type: string; body: string; cut: bo
   const more = cutNote(r, t);
   if (/html|xml$/.test(r.type)) { const p = periodPage(r.body, { base: r.url, images }); return { ...p, html: p.html + more }; }
   const name = r.url.split("/").pop() || r.url;
-  if (r.type.startsWith("image/")) return { title: name, html: `<div class="real"><img src="${images ? esc(r.url) : ""}" alt="${esc(name)}"></div>`, kind: "page" };
+  if (r.type.startsWith("image/")) return { title: name, html: `<div class="real"><img src="${images ? esc(picture(r.url)) : ""}" alt="${esc(name)}"></div>`, kind: "page" };
   if (r.body) return { title: name, html: `<div class="real"><pre>${esc(r.body)}</pre></div>${more}`, kind: "page" };
   return { title: name, html: `<div class="real"><h1>${esc(name)}</h1><p>${t(`Этот браузер не умеет показывать ${esc(r.type)}.`, `This browser cannot show ${esc(r.type)}.`)}</p></div>`, kind: "page" };
 }

@@ -11,7 +11,7 @@ export type Engine = "full" | "period";
 /** Terminals draw characters and keypad phones walk from link to link with their own pointer: a guest
     would have no page area there, or no way to press anything. */
 const KEYS = new Set<string>(["terminal", "wapphone", "featurephone", "j2me", "symbian", "blackberry", "kaios"]);
-export const canFull = (b: Browser) => !KEYS.has(b.sim.desk);
+export const canFull = (b: Browser) => !!bridge?.chromium && !KEYS.has(b.sim.desk);
 /** Browsers that know style sheets get the whole page; for older ones today's page is markup. */
 export const defaultEngine = (b: Browser): Engine => (canFull(b) && capsOf(b).css ? "full" : "period");
 

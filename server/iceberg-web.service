@@ -1,0 +1,24 @@
+[Unit]
+Description=The Browser Iceberg with the real web, for the tailnet only (behind Tailscale Serve)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/opt/iceberg-web/server -addr 127.0.0.1:4180 -dist /opt/iceberg-web/dist
+Restart=on-failure
+RestartSec=2
+MemoryMax=512M
+DynamicUser=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+# A second wall behind public() in main.go: this service has no business in private networks.
+IPAddressAllow=localhost
+IPAddressDeny=10.0.0.0/8 100.64.0.0/10 169.254.0.0/16 172.16.0.0/12 192.168.0.0/16 fc00::/7 fe80::/10
+
+[Install]
+WantedBy=multi-user.target

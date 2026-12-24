@@ -32,6 +32,24 @@ files are artifacts of the run, kept for 14 days. A tag `v` + the version in `pa
 of `docs/release-notes.md`; it is published by hand. Proper signing needs an Apple Developer ID and a Windows certificate, as secrets of the repository
 ([electron-builder](https://www.electron.build/docs/mac)). There are no automatic updates: a new Chromium means a new download.
 
+## On a phone
+
+Electron does not run on iOS. `server/` is a small Go server with the same site and a bridge of its own: it fetches the
+documents, and every browser draws them the **period** way (below), because there is no Chromium to lend. Pictures from
+http sites go through the server too, since a page that came over https cannot show them.
+
+```bash
+npm run build
+cd server && go run . -dist ../dist                    # http://127.0.0.1:4180
+tailscale serve --bg --https=8443 http://127.0.0.1:4180   # for your own devices only
+```
+
+Open the address in Safari and add it to the home screen: it then runs full screen. `server/iceberg-web.service` is a unit for a Linux server.
+
+**Never put it on the open internet.** It fetches any public address for whoever reaches it. It listens on loopback only
+and refuses private networks and the machine's own addresses, checked on the address it really connects to. Cookies live
+for one request, so there is no signing in, and forms that post do not work.
+
 ## Options
 
 | Way | Any site? | Verdict |
